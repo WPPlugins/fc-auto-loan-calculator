@@ -105,7 +105,7 @@
   font-size: 85%;
 }
 .fc-calculator .mono {
-  font-family: 'Source Code Pro', monospace;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
 }
 @media (max-width: 480px) {
   body.fc-calculator {
@@ -137,6 +137,7 @@
     display: table-cell;
   }
 }
+.fc-widget #hShow.hidden,
 .fc-calculator #zoomer.hidden,
 #calc-wrap > .calculator .hidden {
   display: none !important;
@@ -152,7 +153,7 @@
   }
 }
 #calc-wrap > .calculator {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   width: 100%;
   color: #333;
   font-size: 12px;
@@ -263,7 +264,7 @@
 }
 #calc-wrap > .calculator .control {
   font: inherit;
-  font-family: 'Source Code Pro', monospace;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
   font-weight: normal;
   color: #555;
   padding-left: 10px;
@@ -485,7 +486,7 @@
  * Date: 2016-10-15T04:28:09.384Z
  */
 .fc-calculator .datepicker-container {
-  font-family: roboto;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 12px;
   line-height: 30px;
   position: fixed;
@@ -669,7 +670,7 @@
   position: absolute;
   z-index: 1070;
   display: block;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-style: normal;
   font-weight: normal;
   letter-spacing: normal;
@@ -799,7 +800,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1040;
+  z-index: 99998;
   background-color: #000000;
 }
 .fc-calculator .modal-backdrop.fade {
@@ -824,7 +825,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1050;
+  z-index: 99999;
   -webkit-overflow-scrolling: touch;
   outline: 0;
 }
@@ -1115,8 +1116,8 @@
 }
 @font-face {
   font-family: "Flaticon";
-  src: url("/fonts/flaticon.eot");
-  src: url("/fonts/flaticon.eot#iefix") format("embedded-opentype"), url("/fonts/flaticon.woff") format("woff"), url("/fonts/flaticon.ttf") format("truetype"), url("/fonts/flaticon.svg") format("svg");
+  src: url("fonts/flaticon.eot");
+  src: url("fonts/flaticon.eot#iefix") format("embedded-opentype"), url("fonts/flaticon.woff") format("woff"), url("fonts/flaticon.ttf") format("truetype"), url("fonts/flaticon.svg") format("svg");
   font-weight: normal;
   font-style: normal;
 }

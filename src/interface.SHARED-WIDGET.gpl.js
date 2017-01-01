@@ -24,6 +24,11 @@ var GUI$ = (function ($, LIB) {
 	$(document.body).addClass("fc-calculator");
 
 
+	// [KT] 12/31/2016 - initialize help text, already defined in HTML
+	// $('#hShow').addClass("init");
+
+	// [KT] 01/01/2017 - modal must be appended to body tag for z-index to work with background
+	$("#fc-modals").appendTo("body");
 
 	/**
 	* Lightbox help event handler.
@@ -178,6 +183,11 @@ var GUI$ = (function ($, LIB) {
 	if (document.getElementById("pop-up-help")) {
 		$('#pop-up-help').addClass('pop-up');
 	}
+
+//	$(document).ready(function () {
+//		// [KT] 01/01/2017 - modal must be appended to body tag for z-index to work with background
+//		$("#fc-modals").appendTo("body");
+//	}); // $(document).ready
 
 	return GUI;
 

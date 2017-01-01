@@ -4,11 +4,11 @@ Donate link: nada
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 2.0.1
 Tested up to: 4.7
-Stable tag: 1.1
+Stable tag: 1.1.1
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-A full-featured, auto loan calculator plugin by financial-calculators.com. Includes an amortization schedule and charts. Supports international conventions.
+Calculates loan payment and downpayment or affordable car price. Prepares an amortization schedule and charts. Supports international conventions.
 
 == Description ==
 
@@ -22,13 +22,12 @@ As of this writing, financial-calculators.com has seven plugins listed in the Wo
 
 Below links take you to the indicated WordPress Plugin Directory page.
 
-1. [Auto Loan Calculator](https://wordpress.org/plugins/fc-auto-loan-calculator/) - solves for several unknowns and creates a payment schedule.
-2. [Loan Calculator](https://wordpress.org/plugins/fc-loan-calculator/) - a general purpose loan calculator with amortization schedule and charts.
-3. [Mortgage Calculator](https://wordpress.org/plugins/fc-mortgage-calculator/) - optionally incorporates points and insurance and creates a payment schedule
-4. [Retirement Age Calculator](https://wordpress.org/plugins/fc-retirement-age-calculator/) - answers, at what age will I be able to retire given my investment plan?
-5. [Retirement Nest Egg Calculator](https://wordpress.org/plugins/fc-retirement-nest-egg-calculator/) - answers, what will be the value of my retirement fund when I retire?
-6. [Retirement Savings Calculator](https://wordpress.org/plugins/fc-retirement-savings-calculator/) - how much do I have to invest periodically to reach my retirement goal?
-7. [Savings Calculator](https://wordpress.org/plugins/fc-savings-calculator/) - calculates the results of regular savings and investing
+1. [Loan Calculator](https://wordpress.org/plugins/fc-loan-calculator/) - a general purpose loan calculator with amortization schedule and charts.
+1. [Mortgage Calculator](https://wordpress.org/plugins/fc-mortgage-calculator/) - optionally incorporates points and insurance and creates a payment schedule
+1. [Retirement Age Calculator](https://wordpress.org/plugins/fc-retirement-age-calculator/) - answers, at what age will I be able to retire given my investment plan?
+1. [Retirement Nest Egg Calculator](https://wordpress.org/plugins/fc-retirement-nest-egg-calculator/) - answers, what will be the value of my retirement fund when I retire?
+1. [Retirement Savings Calculator](https://wordpress.org/plugins/fc-retirement-savings-calculator/) - how much do I have to invest periodically to reach my retirement goal?
+1. [Savings Calculator](https://wordpress.org/plugins/fc-savings-calculator/) - calculates the results of regular savings and investing
 
 == Installation ==
 
@@ -148,13 +147,18 @@ Yes. While this is a new plugin, the calculator has been used on my site for yea
 
 == Changelog ==
 
-__1.0__
+= 1.1.1 =
+* Fixed - some installations the currency / date dialog was not accessible because the background overlay was on top of the dialog.
+* Fixed - some installations the Help text was visible on the main page and not just when the Help button was clicked
+* Fixed - missing "+" "-" signs for the optional resizing feature
 
-	First Release
+= 1.1 =
+* Improved styling
+* Converted project to use a single file CSS regardless of calculator size selected. Single file will be compatible across all financial-calculator.com plugins so site owners can modify style once and copy to all other plugins.
 
-__1.1__
-
-	1. Improved styling, and converted project to use a single file CSS regardless of calculator size selected. Single file will be compatible across all financial-calculator.com plugins so site owners can modify style once and copy to all other plugins.
+= 1.0 =
+*	First release
 
 == Upgrade Notice ==
 No upgrades.
+

@@ -545,7 +545,7 @@ if (strtolower($size) == 'tiny'){
 			</div>
 		</div>
 	</div>
-</div> 
+</div>
 <!--</div>-->
 <!--CURRENCYDATE modal-->
 
