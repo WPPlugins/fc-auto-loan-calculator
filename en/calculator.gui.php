@@ -288,6 +288,7 @@ if (strtolower($size) == 'tiny'){
 				</div>
 
 
+<!--				<div class="input-group" style="display:none">-->
 				<div class="input-group">
 					<label class= "control-label" for="selPmtMthd">Payment Method?:</label>
 
@@ -499,14 +500,10 @@ if (strtolower($size) == 'tiny'){
 <!--- end of help text -->
 
 
-
-
 <!-- start dialog code -->
 <div id="fc-modals">
 <!-- currency date options -->
-<!-- no Bootstrap -->
-<!--<div class="fc-widget">-->
-<div class="modal fade" id="CURRENCYDATE" role="dialog">
+<div class="modal fade" id="CURRENCYDATE" role="dialog" tabindex="-1">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header bg-modal">
@@ -516,25 +513,25 @@ if (strtolower($size) == 'tiny'){
 			<div class="modal-body">
 					<form>
 						<div class="modal-group">
-							<div class="radio-group clear-fix"><label class="radio-label" for="ccyUSD"><input type="radio" name="ccy_grp" id="ccyUSD" class="radio-input">$1,234.56</label></div>
-							<div class="radio-group"><label class="radio-label" for="ccyUSD2"><input type="radio" name="ccy_grp" id="ccyUSD2" class="radio-input">$1.234,56</label></div>
-							<div class="radio-group clear-fix"><label class="radio-label" for="ccyGBH"><input type="radio" name="ccy_grp" id="ccyGBH" class="radio-input">£1,234.56</label></div>
-							<div class="radio-group"><label class="radio-label" for="ccyNone"><input type="radio" name="ccy_grp" id="ccyNone" class="radio-input">1,234.56</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyUSD"><input type="radio" name="ccy_grp" id="ccyUSD" class="radio-input">$1,234.56</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyUSD2"><input type="radio" name="ccy_grp" id="ccyUSD2" class="radio-input">$1.234,56</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyGBH"><input type="radio" name="ccy_grp" id="ccyGBH" class="radio-input">£1,234.56</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyNone"><input type="radio" name="ccy_grp" id="ccyNone" class="radio-input">1,234.56</label></div>
 
-							<div class="radio-group clear-fix"><label class="radio-label" for="ccyEUR1"><input type="radio" name="ccy_grp" id="ccyEUR1" class="radio-input">€1,234.56</label></div>
-							<div class="radio-group"><label class="radio-label" for="ccyEUR2"><input type="radio" name="ccy_grp" id="ccyEUR2" class="radio-input">€1.234,56</label></div>
-							<div class="radio-group clear-fix"><label class="radio-label" for="ccyEUR3"><input type="radio" name="ccy_grp" id="ccyEUR3" class="radio-input">1 234,56 €</label></div>
-							<div class="radio-group"><label class="radio-label" for="ccyEUR4"><input type="radio" name="ccy_grp" id="ccyEUR4" class="radio-input">1.234,56 €</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyEUR1"><input type="radio" name="ccy_grp" id="ccyEUR1" class="radio-input">€1,234.56</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyEUR2"><input type="radio" name="ccy_grp" id="ccyEUR2" class="radio-input">€1.234,56</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyEUR3"><input type="radio" name="ccy_grp" id="ccyEUR3" class="radio-input">1 234,56 €</label></div>
+							<div class="radio-group pct50"><label class="radio-label" for="ccyEUR4"><input type="radio" name="ccy_grp" id="ccyEUR4" class="radio-input">1.234,56 €</label></div>
 						</div>
 
 						<div class="modal-group">
-							<div class="radio-group clear-fix"><label class="radio-label" for="MMDDYY"><input type="radio" name="date_grp" id="MMDDYY" class="radio-input">mm/dd/yyyy</label></div>
-							<div class="radio-group clear-fix"><label class="radio-label" for="DDMMYY"><input type="radio" name="date_grp" id="DDMMYY" class="radio-input">dd/mm/yyyy</label></div>
-							<div class="radio-group clear-fix"><label class="radio-label" for="YYMMDD"><input type="radio" name="date_grp" id="YYMMDD" class="radio-input">yyyy-mm-dd</label></div>
+							<div class="radio-group"><label class="radio-label" for="MMDDYY"><input type="radio" name="date_grp" id="MMDDYY" class="radio-input">mm/dd/yyyy</label></div>
+							<div class="radio-group"><label class="radio-label" for="DDMMYY"><input type="radio" name="date_grp" id="DDMMYY" class="radio-input">dd/mm/yyyy</label></div>
+							<div class="radio-group"><label class="radio-label" for="YYMMDD"><input type="radio" name="date_grp" id="YYMMDD" class="radio-input">yyyy-mm-dd</label></div>
 						</div>
 
 						<div class="modal-text">
-							<div>Clicking &quot;Save changes&quot; will cause the calculator to reload. Your edits will be lost.</div>
+							<div>Clicking <b>&quot;Save changes&quot;</b> will cause the calculator to reload. Your edits will be lost.</div>
 						</div>
 					</form>
 
@@ -545,8 +542,7 @@ if (strtolower($size) == 'tiny'){
 			</div>
 		</div>
 	</div>
-</div>
-<!--</div>-->
+</div> 
 <!--CURRENCYDATE modal-->
 
 <!-- end currency date options options -->

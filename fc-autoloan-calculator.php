@@ -25,7 +25,7 @@
 Plugin Name: FC Auto Loan Calculator
 Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
 Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-Version: 1.1.1
+Version: 1.1.2
 Author: financial-calculators.com
 Author URI: https://financial-calculators.com
 License: GPL2
@@ -568,4 +568,3 @@ add_shortcode( 'fcautoloanplugin', 'show_fcautoloan_plugin' );
 
 
 /* end of file */
-

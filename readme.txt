@@ -1,10 +1,10 @@
 === FC's Auto Loan Calculator ===
 Contributors: financialcalculators
-Donate link: nada
+Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 2.0.1
 Tested up to: 4.7
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -18,25 +18,15 @@ Calculates loan payment and downpayment or affordable car price. Prepares an amo
 
 The plugin may be used (a) in a post or page's content area via a *shortcode*; or (b) used in a *sidebar widget area*; or (c) called from any template file. See __usage__ under installation for details.
 
-As of this writing, financial-calculators.com has seven plugins listed in the WordPress Plugin Directory with several more available on the website. All plugins have the same general feature set and are consistent in their styling and the way they work. This means you can install all these plugins and maintain a consistent look and feel across your website or blog. If you blog about money, you are encouraged to install all the plugins on your site. It's simple. The more pages, the more opportunity.
 
-Below links take you to the indicated WordPress Plugin Directory page.
-
-1. [Loan Calculator](https://wordpress.org/plugins/fc-loan-calculator/) - a general purpose loan calculator with amortization schedule and charts.
-1. [Mortgage Calculator](https://wordpress.org/plugins/fc-mortgage-calculator/) - optionally incorporates points and insurance and creates a payment schedule
-1. [Retirement Age Calculator](https://wordpress.org/plugins/fc-retirement-age-calculator/) - answers, at what age will I be able to retire given my investment plan?
-1. [Retirement Nest Egg Calculator](https://wordpress.org/plugins/fc-retirement-nest-egg-calculator/) - answers, what will be the value of my retirement fund when I retire?
-1. [Retirement Savings Calculator](https://wordpress.org/plugins/fc-retirement-savings-calculator/) - how much do I have to invest periodically to reach my retirement goal?
-1. [Savings Calculator](https://wordpress.org/plugins/fc-savings-calculator/) - calculates the results of regular savings and investing
-
-== Installation ==
+**Installation**
 
 Either (a) upload the *fc-auto-loan-calculator* folder with all its files to the */wp-content/plugins/* folder or (b) unzip the plugin's zip file in the */wp-content/plugins/* folder.
 
 Activate the plugin through the *Plugins -> Installed Plugins* menu in WordPress
 
 
-= Usage =
+*Usage*
 
 There are 3 mutually exclusive ways you can deploy the calculator to an individual page (though you can use all three methods on different pages within a site):
 
@@ -83,19 +73,35 @@ Valid values for options are the same as the shortcode above.
 
 *Notes:*
 
-	1. If you want to add your brand to the calculator, the *_add_link
-	option must be set to "Yes" (i.e. create a subtle follow link to
-	financial-calculators.com). 
-	2. When branding, the brand name will be added before "Auto Loan
-	Calculator".
-	3. If _custom_style is set to "Yes", the plugin will load
-	fin-calc-widgets-custom.css located in the plugin's CSS folder.
-	If you set the option to "Yes" without making any changes, the
-	calculator will change to a horrendous red which indicates the
-	custom css is being used.
-	4. The plugin is built and tested on HTML5/CSS3 pages.
-	5. size (max-width): large: 440px, medium: 340px, small: 290px,
-	tiny: 150px
+1. If you want to add your brand to the calculator, the	*_add_link option must be set to "Yes" (i.e. create a subtle follow link to financial-calculators.com).
+1. When branding, the brand name will be added before "Auto Loan Calculator".
+1. If _custom_style is set to "Yes", the plugin will load fin-calc-widgets-custom.css located in the plugin's CSS folder.
+If you set the option to "Yes" without making any changes, the calculator will change to a horrendous red which indicates the custom css is being used.
+1. The plugin is built and tested on HTML5/CSS3 pages.
+1. size (max-width): large: 440px, medium: 340px, small: 290px, tiny: 150px
+1. Currently, it is not possible to use more than one of my calculators on a single web page. Putting more than one calculator on a page will cause conflicts.
+
+*Roadmap:*
+
+1. Redesign that allows multiple calculators to work on the same web page.
+1. Allow website owner to select a default currency and date format. (This can now be done by patching the code.)
+1. Give website owners the ability to not let their visitors change the default date format or currency.
+	
+Contact me if you would like to help test any of these new features.
+
+*Other Calculators*
+
+As of this writing, financial-calculators.com has seven plugins listed in the WordPress Plugin Directory with several more available on the website. All plugins have the same general feature set and are consistent in their styling and the way they work. This means you can install all these plugins and maintain a consistent look and feel across your website or blog. If you blog about money, you are encouraged to install all the plugins on your site. It's simple. The more pages, the more opportunity.
+
+Below links take you to the indicated WordPress Plugin Directory page.
+
+1. [Loan Calculator](https://wordpress.org/plugins/fc-loan-calculator/) - a general purpose loan calculator with amortization schedule and charts.
+1. [Mortgage Calculator](https://wordpress.org/plugins/fc-mortgage-calculator/) - optionally incorporates points and insurance and creates a payment schedule
+1. [Retirement Age Calculator](https://wordpress.org/plugins/fc-retirement-age-calculator/) - answers, at what age will I be able to retire given my investment plan?
+1. [Retirement Nest Egg Calculator](https://wordpress.org/plugins/fc-retirement-nest-egg-calculator/) - answers, what will be the value of my retirement fund when I retire?
+1. [Retirement Savings Calculator](https://wordpress.org/plugins/fc-retirement-savings-calculator/) - how much do I have to invest periodically to reach my retirement goal?
+1. [Savings Calculator](https://wordpress.org/plugins/fc-savings-calculator/) - calculates the results of regular savings and investing
+
 
 == Frequently Asked Questions ==
 
@@ -133,9 +139,6 @@ __I like your plugin and I'd like to contribute something but I notice you don't
 
 Thank you. That's very kind of you. Actually, you can contribute, and it won't cost you a cent. Please stop by my [website](https://financial-calculators.com) and check it out. In addition to providing some very advanced calculators, I think that I'm the only one who hosts a public question and answer site to provide support for their calculators. Take a look, and if you like what you see, please spread the word. That's better than any monetary compensation.
 
-__The plugin version indicates it is new. Can I trust it?__
-
-Yes. While this is a new plugin, the calculator has been used on my site for years. It has been used by literally 100,000's of users. Any issues you might encounter would most likely be around installing it on a site. Should you run into an problem, I'm happy to help resolve it.
 
 
 == Screenshots ==
@@ -147,8 +150,12 @@ Yes. While this is a new plugin, the calculator has been used on my site for yea
 
 == Changelog ==
 
+= 1.1.2 =
+* Updated the CSS so as to resolve a few reported compatibility issues with some sites.
+* Improved layout of international date and currency selection dialogue.
+
 = 1.1.1 =
-* Fixed - some installations the currency / date dialog was not accessible because the background overlay was on top of the dialog.
+* Fixed - in some installations the currency / date dialogue was not accessible because the background overlay was on top of the dialogue.
 * Fixed - some installations the Help text was visible on the main page and not just when the Help button was clicked
 * Fixed - missing "+" "-" signs for the optional resizing feature
 
@@ -161,4 +168,3 @@ Yes. While this is a new plugin, the calculator has been used on my site for yea
 
 == Upgrade Notice ==
 No upgrades.
-
