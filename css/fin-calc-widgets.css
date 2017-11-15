@@ -80,12 +80,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215, U+E0FF, U+EFFD, U+F000;
 }
 /*// Import the fonts*/
-@font-face {
-  font-family: 'Glyphicons Halflings';
-  src: url(glyphicons-halflings-regular.eot);
-  src: url(fonts/glyphicons-halflings-regular.eot?#iefix) format('embedded-opentype'), url(fonts/glyphicons-halflings-regular.woff2) format('woff2'), url(fonts/glyphicons-halflings-regular.woff) format('woff'), url(fonts/glyphicons-halflings-regular.ttf) format('truetype'), url(fonts/glyphicons-halflings-regular.svg#glyphicons_halflingsregular) format('svg');
-}
-/*// #calc-wrap catchall baseclass*/
+/*// .calc-wrap catchall baseclass*/
 /* hacks */
 /* Firefox hack http://stackoverflow.com/questions/17408815/fieldset-resizes-wrong-appears-to-have-unremovable-min-width-min-content/17863685#17863685 */
 @-moz-document url-prefix() {
@@ -95,7 +90,7 @@
 }
 /*
 	// iphone 5 css pixels: 320×568
-	#calc-wrap > .calculator-wide .form-control {
+	.calc-wrap > .calculator-wide .form-control {
 		@media screen and (max-width: 767px) {
 			font-size: 16px !important;
 			padding-top: 2px !important;
@@ -103,7 +98,7 @@
 	}
 */
 #fc-modals .clearfix:after,
-#calc-wrap .clearfix:after {
+.calc-wrap .clearfix:after {
   content: "";
   display: table;
   clear: both;
@@ -121,49 +116,35 @@
     margin-right: 0;
   }
 }
-#calc-wrap {
+.calc-wrap {
   margin: 1px auto;
   max-width: 440px;
 }
-#calc-wrap .glyphicon {
-  position: relative;
-  top: 1px;
-  display: inline-block;
-  font-family: 'Glyphicons Halflings';
-  font-style: normal;
-  font-weight: normal;
-  line-height: 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-#calc-wrap .glyphicon-th:before {
-  content: "\e011";
-}
-#calc-wrap > #zoomer {
+.calc-wrap > .zoomer {
   color: #303e64;
   text-align: center;
   cursor: pointer;
 }
-#calc-wrap.tiny {
+.calc-wrap.tiny {
   max-width: 150px;
 }
-#calc-wrap.small {
+.calc-wrap.small {
   max-width: 290px;
 }
-#calc-wrap.medium {
+.calc-wrap.medium {
   max-width: 340px;
 }
-#calc-wrap.double-wide {
+.calc-wrap.double-wide {
   width: 100%;
   max-width: 840px;
   min-width: 568px;
   /* iPhone 5 CSS width */
 }
-.fc-widget #hShow.hidden,
-.fc-calculator #zoomer.hidden {
+.fc-widget .hShow.hidden,
+.fc-calculator .zoomer.hidden {
   display: none !important;
 }
-#calc-wrap > form.calculator * {
+.calc-wrap > form.calculator * {
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   box-sizing: border-box;
@@ -179,7 +160,7 @@
   }
 }
 #fc-modals > .modal,
-#calc-wrap > form.calculator {
+.calc-wrap > form.calculator {
   font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   width: 100%;
   color: #333;
@@ -197,21 +178,21 @@
   /* IE hack to remove clear "X" on inputs */
 }
 #fc-modals > .modal small,
-#calc-wrap > form.calculator small,
+.calc-wrap > form.calculator small,
 #fc-modals > .modal .small,
-#calc-wrap > form.calculator .small {
+.calc-wrap > form.calculator .small {
   font-size: 85%;
 }
 #fc-modals > .modal ::-ms-clear,
-#calc-wrap > form.calculator ::-ms-clear {
+.calc-wrap > form.calculator ::-ms-clear {
   display: none;
 }
 #fc-modals > .modal .hidden,
-#calc-wrap > form.calculator .hidden {
+.calc-wrap > form.calculator .hidden {
   display: none !important;
 }
 #fc-modals > .modal .input-group,
-#calc-wrap > form.calculator .input-group {
+.calc-wrap > form.calculator .input-group {
   width: 90%;
   margin: 0 auto 10px auto;
   position: relative;
@@ -221,47 +202,47 @@
   line-height: 30px;
 }
 #fc-modals > .modal .input-group-sm,
-#calc-wrap > form.calculator .input-group-sm {
+.calc-wrap > form.calculator .input-group-sm {
   font-size: 12px;
   height: 25px;
   line-height: 25px;
   margin-bottom: 6px;
 }
 #fc-modals > .modal .input-group-md,
-#calc-wrap > form.calculator .input-group-md {
+.calc-wrap > form.calculator .input-group-md {
   font-size: 13px;
   height: 30px;
   line-height: 30px;
   margin-bottom: 10px;
 }
 #fc-modals > .modal .input-group-lg,
-#calc-wrap > form.calculator .input-group-lg {
+.calc-wrap > form.calculator .input-group-lg {
   font-size: 14px;
   height: 34px;
   line-height: 34px;
   margin-bottom: 14px;
 }
 #fc-modals > .modal .input-group > .left,
-#calc-wrap > form.calculator .input-group > .left {
+.calc-wrap > form.calculator .input-group > .left {
   width: 49%;
   float: left;
   height: inherit;
 }
 #fc-modals > .modal .input-group > .right,
-#calc-wrap > form.calculator .input-group > .right {
+.calc-wrap > form.calculator .input-group > .right {
   width: 49%;
   float: right;
   height: inherit;
 }
 #fc-modals > .modal .date-control-group,
-#calc-wrap > form.calculator .date-control-group {
+.calc-wrap > form.calculator .date-control-group {
   width: 50%;
   display: inline-block;
   float: left;
   height: inherit;
 }
 #fc-modals > .modal .input-group-addon,
-#calc-wrap > form.calculator .input-group-addon {
+.calc-wrap > form.calculator .input-group-addon {
   display: table-cell;
   padding: 6px 12px;
   font-size: 14px;
@@ -278,20 +259,20 @@
   cursor: pointer;
 }
 #fc-modals > .modal .input-group-addon.sm,
-#calc-wrap > form.calculator .input-group-addon.sm {
+.calc-wrap > form.calculator .input-group-addon.sm {
   padding: 3px 12px;
   height: 25px;
 }
 #fc-modals > .modal .input-group-addon:last-child,
-#calc-wrap > form.calculator .input-group-addon:last-child {
+.calc-wrap > form.calculator .input-group-addon:last-child {
   border-left: 0;
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
 #fc-modals > .modal .control-label,
-#calc-wrap > form.calculator .control-label,
+.calc-wrap > form.calculator .control-label,
 #fc-modals > .modal .control,
-#calc-wrap > form.calculator .control {
+.calc-wrap > form.calculator .control {
   width: 50%;
   float: left;
   display: inline-block;
@@ -299,12 +280,16 @@
   line-height: inherit;
 }
 #fc-modals > .modal select::-ms-expand,
-#calc-wrap > form.calculator select::-ms-expand {
+.calc-wrap > form.calculator select::-ms-expand {
   background-color: transparent;
   border: 0;
 }
+#fc-modals > .modal select,
+.calc-wrap > form.calculator select {
+  padding-top: 0;
+}
 #fc-modals > .modal .control-label,
-#calc-wrap > form.calculator .control-label {
+.calc-wrap > form.calculator .control-label {
   font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   display: table-cell;
   vertical-align: middle;
@@ -312,7 +297,7 @@
   font-weight: normal;
 }
 #fc-modals > .modal .control,
-#calc-wrap > form.calculator .control {
+.calc-wrap > form.calculator .control {
   font-family: 'Source Code Pro', 'Courier New', monospace;
   font-size: 16px !important;
   font-weight: normal;
@@ -331,7 +316,7 @@
   transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
 }
 #fc-modals > .modal .control:focus,
-#calc-wrap > form.calculator .control:focus {
+.calc-wrap > form.calculator .control:focus {
   background-color: #ffffee;
   border-color: #b4c1e6;
   outline: 0;
@@ -339,24 +324,24 @@
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(127, 140, 178, 0.6);
 }
 #fc-modals > .modal fieldset[disabled],
-#calc-wrap > form.calculator fieldset[disabled],
+.calc-wrap > form.calculator fieldset[disabled],
 #fc-modals > .modal .control[disabled],
-#calc-wrap > form.calculator .control[disabled] {
+.calc-wrap > form.calculator .control[disabled] {
   cursor: not-allowed;
 }
 #fc-modals > .modal .control[disabled],
-#calc-wrap > form.calculator .control[disabled],
+.calc-wrap > form.calculator .control[disabled],
 #fc-modals > .modal .control[readonly],
-#calc-wrap > form.calculator .control[readonly] {
+.calc-wrap > form.calculator .control[readonly] {
   background-color: #eee;
   opacity: 1;
 }
 #fc-modals > .modal .control.num,
-#calc-wrap > form.calculator .control.num {
+.calc-wrap > form.calculator .control.num {
   text-align: right;
 }
 #fc-modals > .modal .control.calendar,
-#calc-wrap > form.calculator .control.calendar {
+.calc-wrap > form.calculator .control.calendar {
   width: 75%;
   text-align: right;
   border-right-width: 1px;
@@ -364,11 +349,11 @@
   border-bottom-right-radius: 0;
 }
 #fc-modals > .modal .tail,
-#calc-wrap > form.calculator .tail {
+.calc-wrap > form.calculator .tail {
   margin-bottom: 25px;
 }
 #fc-modals > .modal .btn-group,
-#calc-wrap > form.calculator .btn-group {
+.calc-wrap > form.calculator .btn-group {
   padding: 0;
   width: 90%;
   margin: 0 auto 15px;
@@ -376,34 +361,34 @@
   clear: both;
 }
 #fc-modals > .modal .btn-group .btn-row,
-#calc-wrap > form.calculator .btn-group .btn-row {
+.calc-wrap > form.calculator .btn-group .btn-row {
   padding: 0;
   margin: 0;
   width: 100%;
 }
 #fc-modals > .modal .btn-group .btn-row:first-child,
-#calc-wrap > form.calculator .btn-group .btn-row:first-child {
+.calc-wrap > form.calculator .btn-group .btn-row:first-child {
   margin-bottom: 5px;
 }
 #fc-modals > .modal .btn-row:after,
-#calc-wrap > form.calculator .btn-row:after {
+.calc-wrap > form.calculator .btn-row:after {
   content: " ";
   display: table;
   clear: both;
 }
 #fc-modals > .modal .cb input[type=checkbox],
-#calc-wrap > form.calculator .cb input[type=checkbox] {
+.calc-wrap > form.calculator .cb input[type=checkbox] {
   -webkit-appearance: checkbox;
   width: 16px;
   margin: 6px 0 6px 80px;
   height: 16px;
 }
 #fc-modals > .modal .cb label,
-#calc-wrap > form.calculator .cb label {
+.calc-wrap > form.calculator .cb label {
   width: 90%;
 }
 #fc-modals > .modal .btn,
-#calc-wrap > form.calculator .btn {
+.calc-wrap > form.calculator .btn {
   font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   cursor: pointer;
   display: inline-block;
@@ -425,131 +410,131 @@
   user-select: none;
 }
 #fc-modals > .modal .btn-primary,
-#calc-wrap > form.calculator .btn-primary {
+.calc-wrap > form.calculator .btn-primary {
   color: #ffffff;
   background-color: #303e64;
   border-color: #283353;
 }
 #fc-modals > .modal .btn-primary:hover,
-#calc-wrap > form.calculator .btn-primary:hover {
+.calc-wrap > form.calculator .btn-primary:hover {
   color: #ffffff;
   background-color: #286090;
   border-color: #204d74;
 }
 #fc-modals > .modal .btn-primary:focus,
-#calc-wrap > form.calculator .btn-primary:focus,
+.calc-wrap > form.calculator .btn-primary:focus,
 #fc-modals > .modal .btn-primary:active,
-#calc-wrap > form.calculator .btn-primary:active,
+.calc-wrap > form.calculator .btn-primary:active,
 #fc-modals > .modal .btn-primary:active:focus,
-#calc-wrap > form.calculator .btn-primary:active:focus {
+.calc-wrap > form.calculator .btn-primary:active:focus {
   color: #ffffff;
   background-color: #286090;
   border-color: #122b40;
 }
 #fc-modals > .modal .btn-default,
-#calc-wrap > form.calculator .btn-default {
+.calc-wrap > form.calculator .btn-default {
   color: #333;
   background-color: #ffffff;
   border-color: #ccc;
 }
 #fc-modals > .modal .btn-default:hover,
-#calc-wrap > form.calculator .btn-default:hover {
+.calc-wrap > form.calculator .btn-default:hover {
   color: #333;
   background-color: #e6e6e6;
   border-color: #adadad;
 }
 #fc-modals > .modal .btn-default:focus,
-#calc-wrap > form.calculator .btn-default:focus,
+.calc-wrap > form.calculator .btn-default:focus,
 #fc-modals > .modal .btn-default:active,
-#calc-wrap > form.calculator .btn-default:active,
+.calc-wrap > form.calculator .btn-default:active,
 #fc-modals > .modal .btn-default:active.focus,
-#calc-wrap > form.calculator .btn-default:active.focus {
+.calc-wrap > form.calculator .btn-default:active.focus {
   color: #333;
   background-color: #d4d4d4;
   border-color: #8c8c8c;
 }
 #fc-modals > .modal .btn-calculator,
-#calc-wrap > form.calculator .btn-calculator {
+.calc-wrap > form.calculator .btn-calculator {
   width: 100%;
   padding: 6px 0;
   float: left;
 }
 #fc-modals > .modal .btn-calculator.group,
-#calc-wrap > form.calculator .btn-calculator.group {
+.calc-wrap > form.calculator .btn-calculator.group {
   border-radius: 0;
 }
 #fc-modals > .modal .btn-calculator.group:first-child,
-#calc-wrap > form.calculator .btn-calculator.group:first-child {
+.calc-wrap > form.calculator .btn-calculator.group:first-child {
   border-top-left-radius: 4px;
   border-bottom-left-radius: 4px;
 }
 #fc-modals > .modal .btn-calculator.group:last-child,
-#calc-wrap > form.calculator .btn-calculator.group:last-child {
+.calc-wrap > form.calculator .btn-calculator.group:last-child {
   border-top-right-radius: 4px;
   border-bottom-right-radius: 4px;
 }
 #fc-modals > .modal .btn-calculator.pct50,
-#calc-wrap > form.calculator .btn-calculator.pct50 {
+.calc-wrap > form.calculator .btn-calculator.pct50 {
   width: 50%;
 }
 #fc-modals > .modal .btn-calculator.pct33,
-#calc-wrap > form.calculator .btn-calculator.pct33 {
+.calc-wrap > form.calculator .btn-calculator.pct33 {
   width: 33.333333332%;
 }
 #fc-modals > .modal .btn-wrapper-6,
-#calc-wrap > form.calculator .btn-wrapper-6 {
+.calc-wrap > form.calculator .btn-wrapper-6 {
   padding: 0;
   float: left;
   width: 15%;
   margin-right: 2%;
 }
 #fc-modals > .modal .btn-wrapper-5,
-#calc-wrap > form.calculator .btn-wrapper-5 {
+.calc-wrap > form.calculator .btn-wrapper-5 {
   padding: 0;
   float: left;
   width: 19%;
   margin-right: 1.25%;
 }
 #fc-modals > .modal .btn-wrapper-4,
-#calc-wrap > form.calculator .btn-wrapper-4 {
+.calc-wrap > form.calculator .btn-wrapper-4 {
   padding: 0;
   float: left;
   width: 24.25%;
   margin-right: 1.0%;
 }
 #fc-modals > .modal .btn-wrapper-3,
-#calc-wrap > form.calculator .btn-wrapper-3 {
+.calc-wrap > form.calculator .btn-wrapper-3 {
   padding: 0;
   float: left;
   width: 32%;
   margin-right: 2.0%;
 }
 #fc-modals > .modal .btn-wrapper-2,
-#calc-wrap > form.calculator .btn-wrapper-2 {
+.calc-wrap > form.calculator .btn-wrapper-2 {
   padding: 0;
   float: left;
   width: 49.5%;
   margin-right: 1%;
 }
 #fc-modals > .modal .btn-wrapper-2:last-child,
-#calc-wrap > form.calculator .btn-wrapper-2:last-child,
+.calc-wrap > form.calculator .btn-wrapper-2:last-child,
 #fc-modals > .modal .btn-wrapper-3:last-child,
-#calc-wrap > form.calculator .btn-wrapper-3:last-child,
+.calc-wrap > form.calculator .btn-wrapper-3:last-child,
 #fc-modals > .modal .btn-wrapper-4:last-child,
-#calc-wrap > form.calculator .btn-wrapper-4:last-child,
+.calc-wrap > form.calculator .btn-wrapper-4:last-child,
 #fc-modals > .modal .btn-wrapper-5:last-child,
-#calc-wrap > form.calculator .btn-wrapper-5:last-child,
+.calc-wrap > form.calculator .btn-wrapper-5:last-child,
 #fc-modals > .modal .btn-wrapper-6:last-child,
-#calc-wrap > form.calculator .btn-wrapper-6:last-child {
+.calc-wrap > form.calculator .btn-wrapper-6:last-child {
   margin-right: 0;
 }
 #fc-modals > .modal a,
-#calc-wrap > form.calculator a {
+.calc-wrap > form.calculator a {
   color: #333333;
   text-decoration: none;
 }
 #fc-modals > .modal .calc-name,
-#calc-wrap > form.calculator .calc-name {
+.calc-wrap > form.calculator .calc-name {
   font-family: inherit;
   width: 90%;
   margin: 0 auto 15px;
@@ -557,13 +542,13 @@
   text-align: center;
 }
 #fc-modals > .modal .msg,
-#calc-wrap > form.calculator .msg {
+.calc-wrap > form.calculator .msg {
   font-family: inherit;
   text-align: center;
   font-style: italic;
 }
 #fc-modals > .modal .bar,
-#calc-wrap > form.calculator .bar {
+.calc-wrap > form.calculator .bar {
   width: 80%;
   margin: 20px auto;
   text-align: center;
@@ -575,60 +560,60 @@
   border-top: 1px solid #eee;
 }
 #fc-modals > .modal .foot,
-#calc-wrap > form.calculator .foot {
+.calc-wrap > form.calculator .foot {
   display: table;
   height: 11px;
   width: 90%;
   margin: 0 auto;
 }
 #fc-modals > .modal .cr,
-#calc-wrap > form.calculator .cr,
-#fc-modals > .modal #CCY,
-#calc-wrap > form.calculator #CCY {
+.calc-wrap > form.calculator .cr,
+#fc-modals > .modal .ccy,
+.calc-wrap > form.calculator .ccy {
   font-family: inherit;
   float: left;
   font-size: 10px;
   font-style: italic;
 }
 #fc-modals > .modal .cr,
-#calc-wrap > form.calculator .cr {
+.calc-wrap > form.calculator .cr {
   width: 75%;
 }
-#fc-modals > .modal #CCY,
-#calc-wrap > form.calculator #CCY {
+#fc-modals > .modal .ccy,
+.calc-wrap > form.calculator .ccy {
   width: 25%;
   cursor: pointer;
   text-align: right;
 }
 @media (min-width: 768px) {
   #fc-modals > .modal .control,
-  #calc-wrap > form.calculator .control {
+  .calc-wrap > form.calculator .control {
     font-size: inherit !important;
   }
 }
-#calc-wrap.tiny > form.calculator .control-label,
-#calc-wrap.tiny > form.calculator .control {
+.calc-wrap.tiny > form.calculator .control-label,
+.calc-wrap.tiny > form.calculator .control {
   width: 100%;
   margin-bottom: 0;
 }
-#calc-wrap.small > form.calculator .btn,
-#calc-wrap.tiny > form.calculator .btn {
+.calc-wrap.small > form.calculator .btn,
+.calc-wrap.tiny > form.calculator .btn {
   padding: 6px 0;
 }
-#calc-wrap.medium > form.calculator .cr,
-#calc-wrap.medium > form.calculator #CCY,
-#calc-wrap.small > form.calculator .cr,
-#calc-wrap.small > form.calculator #CCY,
-#calc-wrap.tiny > form.calculator .cr,
-#calc-wrap.tiny > form.calculator #CCY {
+.calc-wrap.medium > form.calculator .cr,
+.calc-wrap.medium > form.calculator .ccy,
+.calc-wrap.small > form.calculator .cr,
+.calc-wrap.small > form.calculator .ccy,
+.calc-wrap.tiny > form.calculator .cr,
+.calc-wrap.tiny > form.calculator .ccy {
   font-size: 8px;
 }
-#calc-wrap.tiny > form.calculator .cr,
-#calc-wrap.tiny > form.calculator #CCY {
+.calc-wrap.tiny > form.calculator .cr,
+.calc-wrap.tiny > form.calculator .ccy {
   width: 100%;
   text-align: center;
 }
-#calc-wrap.tiny > form.calculator .cr {
+.calc-wrap.tiny > form.calculator .cr {
   margin-bottom: 10px;
 }
 #fc-modals > .modal .input-group input[type="checkbox"],
@@ -645,7 +630,7 @@
 /*! 
  * Modified Bootstrap 3.x TOOLTIPS 
  */
-#calc-wrap > form.calculator .tooltip {
+.calc-wrap > form.calculator .tooltip {
   position: absolute;
   z-index: 1070;
   display: block;
@@ -668,27 +653,27 @@
   opacity: 0;
   filter: alpha(opacity=0);
 }
-#calc-wrap > form.calculator .tooltip.in {
+.calc-wrap > form.calculator .tooltip.in {
   opacity: 0.9;
   filter: alpha(opacity=90);
 }
-#calc-wrap > form.calculator .tooltip.top {
+.calc-wrap > form.calculator .tooltip.top {
   margin-top: -3px;
   padding: 5px 0;
 }
-#calc-wrap > form.calculator .tooltip.right {
+.calc-wrap > form.calculator .tooltip.right {
   margin-left: 3px;
   padding: 0 5px;
 }
-#calc-wrap > form.calculator .tooltip.bottom {
+.calc-wrap > form.calculator .tooltip.bottom {
   margin-top: 3px;
   padding: 5px 0;
 }
-#calc-wrap > form.calculator .tooltip.left {
+.calc-wrap > form.calculator .tooltip.left {
   margin-left: -3px;
   padding: 0 5px;
 }
-#calc-wrap > form.calculator .tooltip-inner {
+.calc-wrap > form.calculator .tooltip-inner {
   max-width: 200px;
   padding: 3px 8px;
   color: #ffffff;
@@ -696,63 +681,63 @@
   background-color: #000000;
   border-radius: 4px;
 }
-#calc-wrap > form.calculator .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip-arrow {
   position: absolute;
   width: 0;
   height: 0;
   border-color: transparent;
   border-style: solid;
 }
-#calc-wrap > form.calculator .tooltip.top .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.top .tooltip-arrow {
   bottom: 0;
   left: 50%;
   margin-left: -5px;
   border-width: 5px 5px 0;
   border-top-color: #000000;
 }
-#calc-wrap > .calculator .tooltip.top-left .tooltip-arrow {
+.calc-wrap > .calculator .tooltip.top-left .tooltip-arrow {
   bottom: 0;
   right: 5px;
   margin-bottom: -5px;
   border-width: 5px 5px 0;
   border-top-color: #000000;
 }
-#calc-wrap > form.calculator .tooltip.top-right .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.top-right .tooltip-arrow {
   bottom: 0;
   left: 5px;
   margin-bottom: -5px;
   border-width: 5px 5px 0;
   border-top-color: #000000;
 }
-#calc-wrap > form.calculator .tooltip.right .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.right .tooltip-arrow {
   top: 50%;
   left: 0;
   margin-top: -5px;
   border-width: 5px 5px 5px 0;
   border-right-color: #000000;
 }
-#calc-wrap > form.calculator .tooltip.left .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.left .tooltip-arrow {
   top: 50%;
   right: 0;
   margin-top: -5px;
   border-width: 5px 0 5px 5px;
   border-left-color: #000000;
 }
-#calc-wrap > form.calculator .tooltip.bottom .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.bottom .tooltip-arrow {
   top: 0;
   left: 50%;
   margin-left: -5px;
   border-width: 0 5px 5px;
   border-bottom-color: #000000;
 }
-#calc-wrap > form.calculator .tooltip.bottom-left .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.bottom-left .tooltip-arrow {
   top: 0;
   right: 5px;
   margin-top: -5px;
   border-width: 0 5px 5px;
   border-bottom-color: #000000;
 }
-#calc-wrap > form.calculator .tooltip.bottom-right .tooltip-arrow {
+.calc-wrap > form.calculator .tooltip.bottom-right .tooltip-arrow {
   top: 0;
   left: 5px;
   margin-top: -5px;
@@ -1094,19 +1079,19 @@
   font-weight: normal;
   font-style: normal;
 }
-#calc-wrap [class^="flaticon-"]:before,
-#calc-wrap [class*=" flaticon-"]:before,
-#calc-wrap [class^="flaticon-"]:after,
-#calc-wrap [class*=" flaticon-"]:after {
+.calc-wrap [class^="flaticon-"]:before,
+.calc-wrap [class*=" flaticon-"]:before,
+.calc-wrap [class^="flaticon-"]:after,
+.calc-wrap [class*=" flaticon-"]:after {
   font-family: Flaticon;
   font-size: 1.2em;
   text-decoration: none;
   font-style: normal;
 }
-#calc-wrap .flaticon-add73:before {
+.calc-wrap .flaticon-add73:before {
   content: "\e002";
 }
-#calc-wrap .flaticon-minussign7:before {
+.calc-wrap .flaticon-minussign7:before {
   content: "\e02b";
 }
 .featherlight .featherlight-content,

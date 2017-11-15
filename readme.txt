@@ -2,9 +2,9 @@
 Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
-Requires at least: 2.0.1
-Tested up to: 4.7
-Stable tag: 1.1.2
+Requires at least: 2.9.0
+Tested up to: 4.8
+Stable tag: 1.2.0
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -79,12 +79,11 @@ Valid values for options are the same as the shortcode above.
 If you set the option to "Yes" without making any changes, the calculator will change to a horrendous red which indicates the custom css is being used.
 1. The plugin is built and tested on HTML5/CSS3 pages.
 1. size (max-width): large: 440px, medium: 340px, small: 290px, tiny: 150px
-1. Currently, it is not possible to use more than one of my calculators on a single web page. Putting more than one calculator on a page will cause conflicts.
 
 *Roadmap:*
 
-1. Redesign that allows multiple calculators to work on the same web page.
-1. Allow website owner to select a default currency and date format. (This can now be done by patching the code.)
+1. Redesign that allows multiple calculators to work on the same web page - completed v.1.2.0.
+1. Allow website owner to select a default currency and date format. (This can now be done by patching the code - contact me.)
 1. Give website owners the ability to not let their visitors change the default date format or currency.
 	
 Contact me if you would like to help test any of these new features.
@@ -121,7 +120,7 @@ Yes. 100% of the plugin is installed on your server. There are no external depen
 
 __Does the plugin include any backlinks?__
 
-No, not by default. If you decide to brand the calculator with your brand and / or set the *add_link* option to *Yes*, two very discreet links are added to my site. (User will not know there are links unless their mouse passes over one.) One anchor is around the copyright in the lower left. The other around the title. Of course you are free to set the *_add_link* option to *Yes* even if you don't rebrand the calculator. :)
+No, not by default. If you decide to brand the calculator with your brand and / or set the *add_link* option to *Yes*, one discreet link is added to my site. (User will not know there is a link unless their mouse passes over it.) The link is around the copyright in the lower left. :)
 
 __Is the calculator plugin responsive?__
 
@@ -149,6 +148,11 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+
+= 1.2.0 =
+* Multiple fc calculators can now be used on a single web page.
+* On a few sites, the text in the dropdowns was cut off - fixed.
+* Previously, if site had opted to allow backlinks, 2 had been inserted. Now one is inserted.
 
 = 1.1.2 =
 * Updated the CSS so as to resolve a few reported compatibility issues with some sites.

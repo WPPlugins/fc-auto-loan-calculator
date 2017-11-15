@@ -25,7 +25,7 @@
 Plugin Name: FC Auto Loan Calculator
 Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
 Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-Version: 1.1.2
+Version: 1.2.0
 Author: financial-calculators.com
 Author URI: https://financial-calculators.com
 License: GPL2
@@ -495,7 +495,7 @@ function fcautoloanplugin_options() {
 
 
 		<p>
-			<label for="fcautocalc-op_add_link"><?php _e( 'Allow plugin to add links to financial-calculators.com?:' ); ?>
+			<label for="fcautocalc-op_add_link"><?php _e( 'Allow plugin to add a link to financial-calculators.com?:' ); ?>
 				<select name="fcautocalc-op_add_link" id="fcautocalc-op_add_link" class="widefat">
 					<option value="No"<?php selected( $options['op_add_link'], 'No' ); ?>><?php _e('No'); ?></option>
 					<option value="Yes"<?php selected( $options['op_add_link'], 'Yes' ); ?>><?php _e('Yes'); ?></option>
@@ -503,7 +503,7 @@ function fcautoloanplugin_options() {
 			</label>
 		</p>
 		<p>
-			If &quot;Yes&quot;, two very discreet follow links will be inserted in the calculator. If you allow the links, you can rebrand the calculator to include your name or that of your business. Resetting this option to &quot;No&quot; at any time will remove the links. See FAQ's for details.
+			If &quot;Yes&quot;, one discreet follow link will be inserted in the calculator. If you allow the link, you can rebrand the calculator to include your name or that of your business. Resetting this option to &quot;No&quot; at any time will remove the links. See FAQ's for details.
 		</p>
 
 
@@ -511,7 +511,7 @@ function fcautoloanplugin_options() {
 		<p><label for="fcautocalc-op_brand_name"><?php _e('Add Your Brand Name:'); ?> <input class="widefat" id="fcautocalc-op_brand_name" name="fcautocalc-op_brand_name" type="text" value="<?php echo $brand_name; ?>" /></label>
 		</p>
 		<p>
-		You may brand this widget with your brand. <b>Example: &quot;<b>Abe's Auto</b>&quot;</b> will be preappended to &quot;Auto Loan Calculator&quot; For this to work, the above &quot;add links&quot; option must be set to &quot;Yes&quot;.
+		You may brand this widget with your brand. <b>Example: &quot;<b>Abe's Auto</b>&quot;</b> will be preappended to &quot;Auto Loan Calculator&quot; For this to work, the above &quot;add link&quot; option must be set to &quot;Yes&quot;.
 		</p>
 
 
