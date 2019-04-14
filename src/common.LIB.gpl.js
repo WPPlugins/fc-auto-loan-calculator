@@ -1,14 +1,14 @@
 /**
-* -----------------------------------------------------------------------------
-* (c) 2005-2014 Pine Grove Software, LLC -- All rights reserved.
-* Contact: webmaster@financial-calculators.com
-* License: GPL2
-* www.financial-calculators.com
-* -----------------------------------------------------------------------------
-* Common code and global variables.
-* -----------------------------------------------------------------------------
-* compiled at: http://closure-compiler.appspot.com/home
-*/
+ * -----------------------------------------------------------------------------
+ * (c) 2005-2014 Pine Grove Software, LLC -- All rights reserved.
+ * Contact: webmaster@financial-calculators.com
+ * License: GPL2
+ * www.financial-calculators.com
+ * -----------------------------------------------------------------------------
+ * Common code and global variables.
+ * -----------------------------------------------------------------------------
+ * compiled at: http://closure-compiler.appspot.com/home
+ */
 
 /* required for JSLint processing */
 /*global alert: false, Cookies: false */
@@ -17,20 +17,20 @@
 
 
 /** 
-* @preserve Copyright 2016 Pine Grove Software, LLC
-* financial-calculators.com
-* common.LIB.js
-*/
+ * @preserve Copyright 2018 Pine Grove Software, LLC
+ * financial-calculators.com
+ * common.LIB.js
+ */
 
 
 /** @typedef {{fltNominalRate: (number|undefined|null)}} */
 var inputType;
 
 /** 
-* @expose
-* @const
-* @return {Object}
-*/
+ * @nocollapse
+ * @const
+ * @return {Object}
+ */
 var LIB$ = (function () {
 	'use strict';
 
@@ -40,8 +40,8 @@ var LIB$ = (function () {
 	var calcRates = {};
 
 	/**
-	* Error messages for numeric text input
-	*/
+	 * Error messages for numeric text input
+	 */
 	LIB.ERR_MSGS = {
 		noDelKey: "Please use the backspace key to delete.",
 		noCurKeys: "Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn keys.\n\nUse backspace to delete.\n\nIf value is selected, just start typing new value to clear prior value.\n\nWhen a number is selected (value shown in inverse), use right arrow key to clear selection without clearing value. Then backspace to edit.\n\nTIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one input to the next or previous input.\n\nTIP 2: Generally, editing a value is inefficient. Since values are auto selected, just type the number you want.",
@@ -49,7 +49,7 @@ var LIB$ = (function () {
 	};
 
 	// error strings
-	var esInvalidDateMath = "An unknown date calculation error occured.\nPlease provide us with your inputs and settings so that we can fix this. Thank you.";
+	var esInvalidDateMath = "An unknown date calculation error occurred.\nPlease provide us with your inputs and settings so that we can fix this. Thank you.";
 	var esInvalidMonth = "Date is not valid - bad month.";
 	var esInvalidDay = "Date is not valid - bad day.";
 	var esInvalidYear = "Date is not valid - bad year.";
@@ -80,24 +80,24 @@ var LIB$ = (function () {
 	var DELETE = 46;
 
 	/**
-	* A calculator's zoom size - used for CSS scaling
-	* @type {number}
-	* @expose
-	*/
+	 * A calculator's zoom size - used for CSS scaling
+	 * @type {number}
+	 * @nocollapse
+	 */
 	LIB.zoomLevel = 1;
 
 	/**
-	* @enum {number}
-	* @expose
-	*/
+	 * @enum {number}
+	 * @nocollapse
+	 */
 	LIB.AMORT_MTHD = {
 		AM_NORMAL: 0
 	};
 
 
 	/**
-	* Currency formats
-	*/
+	 * Currency formats
+	 */
 	LIB.CCY_FORMATS = {
 		USD1: 0,
 		USD2: 1,
@@ -106,24 +106,93 @@ var LIB$ = (function () {
 		EUR1: 4,
 		EUR2: 5,
 		EUR3: 6,
-		EUR4: 7
+		EUR4: 7,
+		RND: 8, // [KT] 12/15/2018 - South African Rand
+		NOK: 9, // [KT] 12/15/2018 - Norwegian krone, kr
+		NGN: 10, // [KT] 12/15/2018 - Nigerian naira
+		THB: 11 // [KT] 12/15/2018 - Thai Baht
 	};
 
 	/**
-	* Currency, number and rate conventions
-	*/
-	LIB.CCY_CONVENTIONS = [{"sep": ',', "dPnt": '.', "ccy": '$', "ccy_r": ''},
-							{"sep": '.', "dPnt": ',', "ccy": '$', "ccy_r": ''},
-							{"sep": ',', "dPnt": '.', "ccy": '£', "ccy_r": ''}, // CCY_FORMATS.GBH
-							{"sep": ',', "dPnt": '.', "ccy": '', "ccy_r": ''}, // CCY_FORMATS.NON
-							{"sep": ',', "dPnt": '.', "ccy": '€', "ccy_r": ''}, // CCY_FORMATS.EUR1
-							{"sep": '.', "dPnt": ',', "ccy": '€', "ccy_r": ''}, // CCY_FORMATS.EUR2
-							{"sep": ' ', "dPnt": ',', "ccy": '', "ccy_r": '€'}, // CCY_FORMATS.EUR3
-							{"sep": '.', "dPnt": ',', "ccy": '', "ccy_r": '€'}]; // CCY_FORMATS.EUR4
+	 * Currency, number and rate conventions
+	 */
+	LIB.CCY_CONVENTIONS = [{
+			"sep": ',',
+			"dPnt": '.',
+			"ccy": '$',
+			"ccy_r": ''
+		},
+		{
+			"sep": '.',
+			"dPnt": ',',
+			"ccy": '$',
+			"ccy_r": ''
+		},
+		{
+			"sep": ',',
+			"dPnt": '.',
+			"ccy": '£',
+			"ccy_r": ''
+		}, // CCY_FORMATS.GBH
+		{
+			"sep": ',',
+			"dPnt": '.',
+			"ccy": '',
+			"ccy_r": ''
+		}, // CCY_FORMATS.NON
+		{
+			"sep": ',',
+			"dPnt": '.',
+			"ccy": '€',
+			"ccy_r": ''
+		}, // CCY_FORMATS.EUR1
+		{
+			"sep": '.',
+			"dPnt": ',',
+			"ccy": '€',
+			"ccy_r": ''
+		}, // CCY_FORMATS.EUR2
+		{
+			"sep": ' ',
+			"dPnt": ',',
+			"ccy": '',
+			"ccy_r": '€'
+		}, // CCY_FORMATS.EUR3
+		{
+			"sep": '.',
+			"dPnt": ',',
+			"ccy": '',
+			"ccy_r": '€'
+		},
+		{
+			"sep": ' ',
+			"dPnt": '.',
+			"ccy": 'R',
+			"ccy_r": ''
+		}, // CCY_FORMATS.RND // [KT] 12/15/2018
+		{
+			"sep": ' ',
+			"dPnt": ',',
+			"ccy": 'kr',
+			"ccy_r": ''
+		}, // CCY_FORMATS.NOK // [KT] 12/15/2018
+		{
+			"sep": ',',
+			"dPnt": '.',
+			"ccy": '₦',
+			"ccy_r": ''
+		}, // CCY_FORMATS.NGN // [KT] 12/15/2018, Nigerian naira
+		{
+			"sep": ',',
+			"dPnt": '.',
+			"ccy": '฿',
+			"ccy_r": ''
+		} // CCY_FORMATS.THB // [KT] 12/15/2018, Thai Baht
+	]; // CCY_FORMATS.EUR4
 
 	/**
-	* Date formats - ordinal value for selecting a date_mask
-	*/
+	 * Date formats - ordinal value for selecting a date_mask
+	 */
 	LIB.DATE_FORMATS = {
 		MDY: 0,
 		DMY: 1,
@@ -132,18 +201,34 @@ var LIB$ = (function () {
 
 
 	/**
-	* Date formats
-	*/
+	 * Date formats
+	 */
 	LIB.DATE_FORMAT_STRS = ['MM/DD/YYYY', 'DD/MM/YYYY', 'YYYY-MM-DD'];
 
-	LIB.DATE_CONVENTIONS = [{"date_mask": 'MM/DD/YYYY', "date_sep": '/', "sep_pos1": 2, "sep_pos2": 5},
-							 {"date_mask": 'DD/MM/YYYY', "date_sep": '/', "sep_pos1": 2, "sep_pos2": 5},
-							 {"date_mask": 'YYYY-MM-DD', "date_sep": '-', "sep_pos1": 4, "sep_pos2": 7}];
+	LIB.DATE_CONVENTIONS = [{
+			"date_mask": 'MM/DD/YYYY',
+			"date_sep": '/',
+			"sep_pos1": 2,
+			"sep_pos2": 5
+		},
+		{
+			"date_mask": 'DD/MM/YYYY',
+			"date_sep": '/',
+			"sep_pos1": 2,
+			"sep_pos2": 5
+		},
+		{
+			"date_mask": 'YYYY-MM-DD',
+			"date_sep": '-',
+			"sep_pos1": 4,
+			"sep_pos2": 7
+		}
+	];
 
 	/**
-	* @enum {number}
-	* @expose
-	*/
+	 * @enum {number}
+	 * @nocollapse
+	 */
 	LIB.ROW_TYPES = {
 		DETAIL: 0,
 		ANNUAL_TOTALS: 1,
@@ -151,15 +236,15 @@ var LIB$ = (function () {
 	};
 
 
-	/** @expose */
+	/** @nocollapse */
 	LIB.STR_FREQUENCIES = [];
 	LIB.STR_FREQUENCIES[6] = "Monthly";
 
 
 	/**
-	* Currency symbols see: http://www.xe.com/symbols.php
-	* @expose
-	*/
+	 * Currency symbols see: http://www.xe.com/symbols.php
+	 * @nocollapse
+	 */
 	LIB.CURRENCIES = {
 		"EUR": "\u20ac", // Euro  Optionally: " \u20AC" note initial space for right aligned symbol.
 		"GBP": "\u00a3", // Pound
@@ -173,7 +258,7 @@ var LIB$ = (function () {
 	/**
 	 * Enum for Initial Period Types. Cash flow at start is a "regular" type.
 	 * @enum {number}
-	 * @expose
+	 * @nocollapse
 	 */
 	LIB.INITIAL_PERIOD_TYPE = {
 		REGULAR: 1
@@ -181,9 +266,9 @@ var LIB$ = (function () {
 
 
 	/**
-	* global default values, constants
-	*/
-	LIB.EMPTY_STR = "";  // eliminate JSLint warnings
+	 * global default values, constants
+	 */
+	LIB.EMPTY_STR = ""; // eliminate JSLint warnings
 	LIB.PCT = "%";
 	LIB.US_DECIMAL = ".";
 	LIB.MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
@@ -199,7 +284,7 @@ var LIB$ = (function () {
 
 
 	// global default long initial period interest payment method
-	LIB.LIPM = 2;  // with first LIB.LONG_INTEREST_PMT_MTHD.AMORTIZED;
+	LIB.LIPM = 2; // with first LIB.LONG_INTEREST_PMT_MTHD.AMORTIZED;
 	// global default short initial period interest payment method
 	LIB.SIPM = 2; // LIB.SHORT_INTEREST_PMT_MTHD.REDUCEALL;
 	// LIB.UNKNOWN_STR = "";
@@ -207,24 +292,24 @@ var LIB$ = (function () {
 
 
 	/**
-	* global shared methods
-	*/
+	 * global shared methods
+	 */
 	LIB.displayExceptionMsg = function (e) {
 		alert(e);
 	};
 
 
 	/**
-	* Simple Print Routine
-	*/
+	 * Simple Print Routine
+	 */
 	LIB.print_calc = function () {
 		window.print();
 	};
 
 	/**
-	* Select text in element. Usually <textarea>
-	* http://stackoverflow.com/questions/5797539/jquery-select-all-text-from-a-textarea
-	*/
+	 * Select text in element. Usually <textarea>
+	 * http://stackoverflow.com/questions/5797539/jquery-select-all-text-from-a-textarea
+	 */
 	LIB.focusSelect = function (el) {
 		el.onfocus = function () {
 			el.select();
@@ -257,59 +342,48 @@ var LIB$ = (function () {
 
 	//!!.02 [BJ] 09/28/2010 - string buffer for string management.
 	/**
-	* StringBuffer is a wrapper around an array.
-	* @constructor
-	* @expose
-	*/
+	 * StringBuffer is a wrapper around an array.
+	 * @constructor
+	 */
 	LIB.StringBuffer = function () {
 		this.buffer = [];
 	};
 
-
-	/**
-	* @expose
-	*/
 	LIB.StringBuffer.prototype.append = function append(string) {
 		this.buffer.push(string);
 		return this;
 	};
 
-
-	/**
-	* @expose
-	*/
 	LIB.StringBuffer.prototype.toString = function toString() {
 		return this.buffer.join("");
 	};
 
 
 	/**
-	* @constructor
-	* @expose
-	* @param {number=} ccy_format
-	*/
+	 * @constructor
+	 * @param {number=} ccy_format
+	 */
 	LIB.LocalConventions = function (ccy_format) {
 		if (!ccy_format) {
 			ccy_format = LIB.CCY_FORMATS.USD1;
 		}
-		/** @expose */
+		/** @nocollapse */
 		this.ccy_format = ccy_format;
-		/** @expose */
+		/** @nocollapse */
 		this.sep = LIB.CCY_CONVENTIONS[ccy_format].sep;
-		/** @expose */
+		/** @nocollapse */
 		this.dPnt = LIB.CCY_CONVENTIONS[ccy_format].dPnt;
-		/** @expose */
+		/** @nocollapse */
 		this.ccy = LIB.CCY_CONVENTIONS[ccy_format].ccy;
-		/** @expose */
+		/** @nocollapse */
 		this.ccy_r = LIB.CCY_CONVENTIONS[ccy_format].ccy_r;
 	};
 
 
 	/**
-	* Allocate and initialize numeric conventions without currency 
-	* based on local currency conventions.
-	* @expose
-	*/
+	 * Allocate and initialize numeric conventions without currency 
+	 * based on local currency conventions.
+	 */
 	LIB.LocalConventions.prototype.numConvention = function () {
 		var c = new LIB.LocalConventions(this.ccy_format);
 		c.ccy = '';
@@ -319,10 +393,9 @@ var LIB$ = (function () {
 
 
 	/**
-	* Allocate and initialize rate conventions without currency 
-	* based on local currency conventions.
-	* @expose
-	*/
+	 * Allocate and initialize rate conventions without currency 
+	 * based on local currency conventions.
+	 */
 	LIB.LocalConventions.prototype.rateConvention = function () {
 		var c = new LIB.LocalConventions(this.ccy_format);
 		c.ccy = '';
@@ -332,31 +405,31 @@ var LIB$ = (function () {
 
 
 	/**
-	* @constructor
-	* @expose
-	* @param {number=} date_format
-	*/
+	 * @constructor
+	 * @nocollapse
+	 * @param {number=} date_format
+	 */
 	LIB.LocalDateConventions = function (date_format) {
 		if (!date_format || date_format === null) {
 			date_format = LIB.DATE_FORMATS.MDY;
 		}
 
-		/** @expose */
+		/** @nocollapse */
 		this.date_format = date_format;
-		/** @expose */
+		/** @nocollapse */
 		this.date_mask = LIB.DATE_CONVENTIONS[date_format].date_mask;
-		/** @expose */
+		/** @nocollapse */
 		this.date_sep = LIB.DATE_CONVENTIONS[date_format].date_sep;
-		/** @expose */
+		/** @nocollapse */
 		this.sep_pos1 = LIB.DATE_CONVENTIONS[date_format].sep_pos1;
-		/** @expose */
+		/** @nocollapse */
 		this.sep_pos2 = LIB.DATE_CONVENTIONS[date_format].sep_pos2;
 	};
 
 
 	/**
-	* global default values, "now" string variables for building a guaranteed valid date string, NOT '0' based month.
-	*/
+	 * global default values, "now" string variables for building a guaranteed valid date string, NOT '0' based month.
+	 */
 	LIB.dateNow = new Date();
 	LIB.yearNow = LIB.dateNow.getFullYear().toString();
 	// when no date parameter, date defaults to 1, valid date is always 1st of next month
@@ -373,71 +446,75 @@ var LIB$ = (function () {
 
 
 	/**
-	* object for localized currency conventions
-	* @expose
-	*/
+	 * object for localized currency conventions
+	 * @nocollapse
+	 */
 	LIB.moneyConventions = new LIB.LocalConventions(); // set defaults
 
 
 	/**
-	* object for localized rate/percentage conventions
-	* @expose
-	*/
-	LIB.rateConventions = LIB.moneyConventions.rateConvention();  // clones moneyConventions and sets percent sign
+	 * object for localized rate/percentage conventions
+	 * @nocollapse
+	 */
+	LIB.rateConventions = LIB.moneyConventions.rateConvention(); // clones moneyConventions and sets percent sign
 
 
 	/**
-	* object for localized number conventions (no currency symbol)
-	* @expose
-	*/
+	 * object for localized number conventions (no currency symbol)
+	 * @nocollapse
+	 */
 	LIB.numConventions = LIB.moneyConventions.numConvention(); // clones moneyConventions and removes currency symbol
 
 
 	/**
-	* When user changes conventions, attributes of money, rate and number have to be updated
-	* @expose
-	*/
+	 * When user changes conventions, attributes of money, rate and number have to be updated
+	 * @nocollapse
+	 */
 	LIB.resetNumConventions = function (ccy_format) {
 		if (ccy_format !== LIB.moneyConventions.ccy_format) {
 			LIB.moneyConventions = new LIB.LocalConventions(parseInt(Cookies.get('ccy_format'), 10));
 			LIB.rateConventions = LIB.moneyConventions.rateConvention(); // clones currency conventions with '%' symbol
 			LIB.numConventions = LIB.moneyConventions.numConvention(); // clones currency conventions without currency
-			Cookies.set('ccy_format', parseInt(ccy_format, 10), {expires: Infinity});
+			Cookies.set('ccy_format', parseInt(ccy_format, 10), {
+				expires: Infinity
+			});
 		}
 	};
 
 
 	/**
-	* object for localized date conventions
-	* @expose
-	*/
+	 * object for localized date conventions
+	 * @nocollapse
+	 */
 	LIB.dateConventions = new LIB.LocalDateConventions();
 
 	/**
-	* YYYY-MM-DD date convention for sorting
-	* @expose
-	*/
+	 * YYYY-MM-DD date convention for sorting
+	 * @nocollapse
+	 */
 	LIB.sortConventions = new LIB.LocalDateConventions(LIB.DATE_FORMATS.YMD);
 
 
 	/**
-	* When user changes conventions, attributes of money, rate and number have to be updated
-	* @expose
-	*/
+	 * When user changes conventions, attributes of money, rate and number have to be updated
+	 * @nocollapse
+	 */
 	LIB.resetDateConventions = function (date_format) {
 		if (date_format !== LIB.dateConventions.date_format) {
 			LIB.dateConventions = new LIB.LocalDateConventions(date_format);
-			Cookies.set('date_format', parseInt(date_format, 10), {expires: Infinity});
+			Cookies.set('date_format', parseInt(date_format, 10), {
+				expires: Infinity
+			});
 		}
 	};
 
 
 
 	/**
-	* Banker's rounding
-	* src: http://stackoverflow.com/questions/3108986/gaussian-bankers-rounding-in-javascript
-	* Google search: "javascript bankers rounding example" -- lots of info function evenRound(num, decimalPlaces) {
-	*/
+	 * Banker's rounding
+	 * src: http://stackoverflow.com/questions/3108986/gaussian-bankers-rounding-in-javascript
+	 * Google search: "javascript bankers rounding example" -- lots of info function evenRound(num, decimalPlaces) {
+	 */
 	LIB.evenRound = function (num, decimalPlaces) {
 		var d = decimalPlaces || 0,
 			m = Math.pow(10, d),
@@ -451,14 +528,14 @@ var LIB$ = (function () {
 
 
 
-	/** @expose */
+	/** @nocollapse */
 	LIB.roundMoney = function (n, digits, isBankersRounding) {
 		// TODO: raise an exception if digits > 10
 
 		var precision = Math.pow(10, digits || 2);
 
 		if (n === undefined || n === null || typeof n !== 'number') {
-			return "";  // So that display shows an empty value.
+			return ""; // So that display shows an empty value.
 		}
 		if (isBankersRounding === undefined || !isBankersRounding) {
 			return Math.round(n * precision) / precision;
@@ -468,24 +545,24 @@ var LIB$ = (function () {
 
 
 	/**
-	* Is a string an integer?
-	* See also: http://surf11.com/entry/157/javascript-isinteger-function
-	* @param {string} s
-	* @return {boolean}
-	*/
+	 * Is a string an integer?
+	 * See also: http://surf11.com/entry/157/javascript-isinteger-function
+	 * @param {string} s
+	 * @return {boolean}
+	 */
 	function isInteger(s) {
 		return (s.toString().search(/^-?[0-9]+$/) === 0);
 	}
 
 
 	/**
-	* Add new formatting
-	* @param {string} nStr
-	* @param {string} sep
-	* @param {string} dPnt
-	* @param {number} precision
-	* @return {string}
-	*/
+	 * Add new formatting
+	 * @param {string} nStr
+	 * @param {string} sep
+	 * @param {string} dPnt
+	 * @param {number} precision
+	 * @return {string}
+	 */
 	LIB.addSeparators = function (nStr, sep, dPnt, precision) {
 		var dpos = nStr.indexOf(dPnt),
 			rgx = /(\d+)(\d{3})/,
@@ -494,7 +571,7 @@ var LIB$ = (function () {
 			i;
 
 		// remove formatting
-		for (i = 0;	i < nStr.length; i += 1) {
+		for (i = 0; i < nStr.length; i += 1) {
 			if (nStr.charAt(i) !== sep) {
 				numText += nStr.charAt(i);
 			}
@@ -510,7 +587,7 @@ var LIB$ = (function () {
 				numText = numText.replace(rgx, "$1" + sep + "$2");
 			}
 			return numText;
-		// [KT] 04/20/2012 new condition, don't add decimal char if 0 precision
+			// [KT] 04/20/2012 new condition, don't add decimal char if 0 precision
 		}
 		if ((dpos === -1) && (precision === 0)) {
 			// [KT] 05/28/2012 - was only adding one separator
@@ -535,12 +612,12 @@ var LIB$ = (function () {
 
 
 	/**
-	* number to conform to local conventions.
-	* @param {?number} nNum
-	* @param {string} dPnt
-	* @return {string}
-	* @expose
-	*/
+	 * number to conform to local conventions.
+	 * @param {?number} nNum
+	 * @param {string} dPnt
+	 * @return {string}
+	 * @nocollapse
+	 */
 	LIB.getLocalNumStr = function (nNum, dPnt) {
 		if (nNum === null) {
 			return "";
@@ -555,16 +632,16 @@ var LIB$ = (function () {
 
 
 	/**
-	* formatFloat(value, sep, dPnt, precision)
-	* Called by the form when it is being initialized.
-	* Generic numeric format w/o currency or '%'.
-	* @param {number} value
-	* @param {string} sep
-	* @param {string} dPnt
-	* @param {number} precision
-	* @return {string}
-	* @expose
-	*/
+	 * formatFloat(value, sep, dPnt, precision)
+	 * Called by the form when it is being initialized.
+	 * Generic numeric format w/o currency or '%'.
+	 * @param {number} value
+	 * @param {string} sep
+	 * @param {string} dPnt
+	 * @param {number} precision
+	 * @return {string}
+	 * @nocollapse
+	 */
 	LIB.formatFloat = function (value, sep, dPnt, precision) {
 		var numText = LIB.getLocalNumStr(value, dPnt),
 			dpos = numText.indexOf(dPnt);
@@ -589,14 +666,14 @@ var LIB$ = (function () {
 
 
 	/**
-	* Formats float with local currency conventions or PCT if ccy_r = PCT
-	* @param {number} value
-	* @param {Object} conventions
-	* @param {number} precision
-	* @param {(number|undefined)} maxLength
-	* @return {string}
-	* @expose
-	*/
+	 * Formats float with local currency conventions or PCT if ccy_r = PCT
+	 * @param {number} value
+	 * @param {Object} conventions
+	 * @param {number} precision
+	 * @param {(number|undefined)} maxLength
+	 * @return {string}
+	 * @nocollapse
+	 */
 	LIB.formatLocalFloat = function (value, conventions, precision, maxLength) {
 		// value, as a number, will always have US decimal, convert to a local number string
 		var numText = LIB.getLocalNumStr(value, conventions.dPnt),
@@ -637,10 +714,10 @@ var LIB$ = (function () {
 
 
 	/**
-	* Converts any valid number string to a US numeric string
-	* @expose
-	* @return {string}
-	*/
+	 * Converts any valid number string to a US numeric string
+	 * @nocollapse
+	 * @return {string}
+	 */
 	LIB.getUSNumStr = function (sNum, sep, dPnt, ccy, ccy_r) {
 		if (sNum !== LIB.UNKNOWN_STR) {
 			var regExp, Separator;
@@ -652,7 +729,7 @@ var LIB$ = (function () {
 				sNum = sNum.replace(dPnt, LIB.US_DECIMAL); // must use US decimal point convention
 			}
 			if (sNum.charAt(sNum.length - 1) === LIB.PCT) {
-				sNum = sNum.slice(0, -1);  // remove percent sign
+				sNum = sNum.slice(0, -1); // remove percent sign
 			}
 		} else {
 			sNum = '0';
@@ -663,9 +740,9 @@ var LIB$ = (function () {
 
 
 	/**
-	* Converts numeric string to number.
-	* @return {number}
-	*/
+	 * Converts numeric string to number.
+	 * @return {number}
+	 */
 	LIB.getUSNum = function (sNum, conventions, precision) {
 		var n = LIB.getUSNumStr(sNum, conventions.sep, conventions.dPnt, conventions.ccy, conventions.ccy_r);
 		if (precision) {
@@ -676,15 +753,15 @@ var LIB$ = (function () {
 
 
 	/**
-	* Numeric Editor - custom text input
-	* @constructor
-	* @param {string} id
-	* @param {Object} conventions
-	* @param {number} precision
-	* @param {boolean} isTableEditor
-	* @return {Object}
-	* @expose
-	*/
+	 * Numeric Editor - custom text input
+	 * @constructor
+	 * @param {string} id
+	 * @param {Object} conventions
+	 * @param {number} precision
+	 * @param {boolean} isTableEditor
+	 * @return {Object}
+	 * @nocollapse
+	 */
 	var NE = function (id, conventions, precision) {
 		var num;
 
@@ -722,18 +799,18 @@ var LIB$ = (function () {
 
 
 	/**
-	* Numeric Editor - change field to interest rate editor
-	* this preserves the local setting for sep & dPnt
-	*/
+	 * Numeric Editor - change field to interest rate editor
+	 * this preserves the local setting for sep & dPnt
+	 */
 	NE.prototype.initRateEditor = function () {
 		this.ccy = '';
 		this.ccy_r = '%';
 	};
 
 	/**
-	* change field to be a plain number editor
-	* preserves the local setting for sep & dPnt
-	*/
+	 * change field to be a plain number editor
+	 * preserves the local setting for sep & dPnt
+	 */
 	NE.prototype.initNumEditor = function () {
 		this.ccy = '';
 		this.ccy_r = '';
@@ -741,17 +818,21 @@ var LIB$ = (function () {
 
 
 	/**
-	* Initialize an event listener
-	*/
+	 * Initialize an event listener
+	 */
 	NE.prototype.addEvent = function (event, callback, caller) {
 		// check for modern browsers first
 		var handler;
 		if (typeof window.addEventListener === 'function') {
-			handler = function (event) {callback.call(caller, event); };
+			handler = function (event) {
+				callback.call(caller, event);
+			};
 			this.element.addEventListener(event, handler, false);
 		} else {
 			// then for older versions of IE
-			handler = function (e) {callback.call(caller, window.event); };
+			handler = function (e) {
+				callback.call(caller, window.event);
+			};
 			this.element.attachEvent('on' + event, handler);
 		}
 		return handler;
@@ -759,8 +840,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* init object
-	*/
+	 * init object
+	 */
 	NE.prototype.init = function () {
 		if (!this.isTableEditor) {
 			this.customBlurHandler = this.addEvent('blur', this.onCustomBlur, this);
@@ -774,8 +855,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* detach event
-	*/
+	 * detach event
+	 */
 	NE.prototype.removeEvent = function (event, handler) {
 		if (typeof window.addEventListener === 'function') {
 			this.element.removeEventListener(event, handler, false);
@@ -787,8 +868,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* deallocate object 
-	*/
+	 * deallocate object 
+	 */
 	NE.prototype.destroy = function () {
 		this.removeEvent('mouseup', this.customMouseUpHandler);
 		this.removeEvent('touchend', this.customMouseUpHandler);
@@ -808,12 +889,16 @@ var LIB$ = (function () {
 
 
 	/**
-	* keydown event handler responds to arrow keys
-	*/
+	 * keydown event handler responds to arrow keys
+	 */
 	NE.prototype.onCustomKeyDown = function onCustomKeyDown(e) {
 		// console.log("keypress event handler");
 		// [KT] 12/12/2011 - handling of delete key added.
-		if (e.keyCode === 46) { e.preventDefault(); alert(LIB.ERR_MSGS.noDelKey); return false; }
+		if (e.keyCode === 46) {
+			e.preventDefault();
+			alert(LIB.ERR_MSGS.noDelKey);
+			return false;
+		}
 		// this blocks left cursor key, "pgup", "pgdn", "home" or "end" keys
 		// in IE but not Mozilla/Firefox
 		// note: r. cursor key, #39, can be used to clear a selection without clearing the selected text itself
@@ -830,8 +915,8 @@ var LIB$ = (function () {
 			}
 			return false;
 		}
-		if (((e.keyCode === 188) && (this.sep === ',')) || (((e.keyCode === 110) || (e.keyCode === 190)) && (this.sep === '.'))
-				|| ((e.keyCode === 32) && (this.sep === " "))) {
+		if (((e.keyCode === 188) && (this.sep === ',')) || (((e.keyCode === 110) || (e.keyCode === 190)) && (this.sep === '.')) ||
+			((e.keyCode === 32) && (this.sep === " "))) {
 			// [KT] 04/22/2012 -- new message. NOTE: period key and decimal point key on numeric keypad return different keycode values
 			alert(LIB.ERR_MSGS.noSeparators);
 			if (e.preventDefault) {
@@ -847,8 +932,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* onKeypress event handler -- allows only digits and decimal
-	*/
+	 * onKeypress event handler -- allows only digits and decimal
+	 */
 	NE.prototype.onCustomKeyPress = function onCustomKeyPress(e) {
 		// alert("keypress event handler");
 		var key,
@@ -894,8 +979,8 @@ var LIB$ = (function () {
 
 		// if a number, negative sign (-), backspace or decimal char, then we are good
 		// for decimal char to be valid, precision has to be > 0
-		isValid = (reg.test(keychar) || key === 8 || (keychar === this.dPnt && !hasDecimal && this.precision > 0)
-			|| ((key === 45) && ((this.element.value.length === 0) || isSelected)));
+		isValid = (reg.test(keychar) || key === 8 || (keychar === this.dPnt && !hasDecimal && this.precision > 0) ||
+			((key === 45) && ((this.element.value.length === 0) || isSelected)));
 
 		//[KT] 2009-03-07, special handling for "u" or "U"
 		if (isValid && !isSelected && (key !== 8) && (this.element.value.length < this.element.maxLength) && (key !== 85) && (key !== 117)) {
@@ -910,7 +995,7 @@ var LIB$ = (function () {
 			} else {
 				// required to eliminate leading zeros
 				this.element.value = keychar;
-				isValid = false;  // block further events
+				isValid = false; // block further events
 			}
 		}
 
@@ -929,8 +1014,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* onblur event handler -- format number, append currency symbol
-	*/
+	 * onblur event handler -- format number, append currency symbol
+	 */
 	NE.prototype.onCustomBlur = function onCustomBlur(e) {
 		if (this.element.value.length === 0) {
 			this.element.value = 0; // so edit control is never left with null value
@@ -944,8 +1029,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* mouseup event hander - select content of input
-	*/
+	 * mouseup event hander - select content of input
+	 */
 	NE.prototype.onCustomMouseUp = function onCustomMouseUp(e) {
 		//console.log("mouseup event handler");
 		// value in editor is selected
@@ -963,9 +1048,9 @@ var LIB$ = (function () {
 
 
 	/**
-	* Converts a US number to local number.
-	* @param {number} v
-	*/
+	 * Converts a US number to local number.
+	 * @param {number} v
+	 */
 	NE.prototype.setValue = function (v) {
 		this.element.value = LIB.formatLocalFloat(v, this.conventions, this.precision, this.element.maxLength);
 	};
@@ -973,9 +1058,9 @@ var LIB$ = (function () {
 
 
 	/**
-	* Remove local conventions from input's value. Return number with US decimal ('.').
-	* @return {number}
-	*/
+	 * Remove local conventions from input's value. Return number with US decimal ('.').
+	 * @return {number}
+	 */
 	NE.prototype.getUSNumber = function () {
 		var n = LIB.getUSNumStr(this.element.value, this.sep, this.dPnt, this.ccy, this.ccy_r);
 		if (this.precision !== 0) {
@@ -986,14 +1071,14 @@ var LIB$ = (function () {
 
 
 	/**
-	* Date routines.
-	* @expose
-	*/
+	 * Date routines.
+	 * @nocollapse
+	 */
 	LIB.dateMath = (function () {
 		var FEB = 1, // JavaScript ordinal value for Feb.
 			// refDate is used by addPeriods_() to implement rules for determining next month in cash flow if day is >= 28
 			// Used to answer question is one month from April 30th May 30th or May 31st.
-			/** @expose */
+			/** @nocollapse */
 			refDate = new Date(), // refDate earliest date of a regular cash flow
 			// number of days between 2 dates
 			days = 0,
@@ -1005,11 +1090,11 @@ var LIB$ = (function () {
 			isForce30th = false,
 			isLastDayFeb = false,
 			term = {
-				/** @expose */
+				/** @nocollapse */
 				days: null,
-				/** @expose */
+				/** @nocollapse */
 				periods: null,
-				/** @expose */
+				/** @nocollapse */
 				oddDays: null
 			},
 
@@ -1022,18 +1107,18 @@ var LIB$ = (function () {
 			};
 
 
-			/**
-			* @param {Date} aDate
-			* @param {number} n periods
-			*/
+		/**
+		 * @param {Date} aDate
+		 * @param {number} n periods
+		 */
 		var addPeriods_ = function (aDate, n) {
-				// preserve value of 'aDate'
-				var d = new Date();
-				d.setTime(aDate.getTime());
-				d.setHours(0, 0, 0, 0);
-				addMonths_(d, n);
-				return d.getTime();
-			}; // addPeriods_
+			// preserve value of 'aDate'
+			var d = new Date();
+			d.setTime(aDate.getTime());
+			d.setHours(0, 0, 0, 0);
+			addMonths_(d, n);
+			return d.getTime();
+		}; // addPeriods_
 
 
 		// call to addPeriods_() resets 'dat' member
@@ -1042,7 +1127,7 @@ var LIB$ = (function () {
 				var tempDate = new Date(),
 					fTempDate = new Date(),
 					lTempDate = new Date(),
-					indx = 0;  // used to avoid infinite loops - should not be needed
+					indx = 0; // used to avoid infinite loops - should not be needed
 
 				fTempDate.setTime(fDate.getTime());
 				lTempDate.setTime(lDate.getTime());
@@ -1052,9 +1137,9 @@ var LIB$ = (function () {
 				do {
 					periods += 1;
 					// Needs to preserve last date. If we go too far, for example, from Dec 31 and went to Nov 30th, then when adding back below, we end up on Dec 30th and one too few odd days
-					tempDate.setTime(lTempDate.getTime());  // save current date
+					tempDate.setTime(lTempDate.getTime()); // save current date
 					lTempDate.setTime(addMonths_(lTempDate, -1));
- 
+
 					indx += 1;
 					if (indx === 10000) {
 						throw erInvalidDateMath;
@@ -1102,10 +1187,10 @@ var LIB$ = (function () {
 
 
 			/**
-			* isValidDate - given a year, month, day
-			* month is not a JavaScript month, month range 1..12
-			* @expose
-			*/
+			 * isValidDate - given a year, month, day
+			 * month is not a JavaScript month, month range 1..12
+			 * @nocollapse
+			 */
 			isValidDate = function (y, m, d) {
 				var isValid = true;
 
@@ -1134,12 +1219,14 @@ var LIB$ = (function () {
 			};
 
 		/**
-		* dateStrToDate
-		* If successful, returns Date obj otherwise returns null.
-		* @expose
-		*/
+		 * dateStrToDate
+		 * If successful, returns Date obj otherwise returns null.
+		 * @nocollapse
+		 */
 		var dateStrToDate = function (dateStr, dateConventions) {
-				var sep, date_format, datePartsStr = [], dateParts = [], dt = new Date();
+				var sep, date_format, datePartsStr = [],
+					dateParts = [],
+					dt = new Date();
 
 				if (dateConventions) {
 					date_format = dateConventions.date_format;
@@ -1157,35 +1244,35 @@ var LIB$ = (function () {
 
 				// isValidDate takes month range 1..12
 				switch (date_format) {
-				//		case "MM/DD/YYYY":
-				case LIB.DATE_FORMATS.MDY:
-					if (isValidDate(dateParts[2], dateParts[0], dateParts[1])) {
-						dt = new Date(dateParts[2], dateParts[0] - 1, dateParts[1], 0, 0, 0, 0);
-					}
-					break;
-				//		case "DD/MM/YYYY":
-				case LIB.DATE_FORMATS.DMY:
-					if (isValidDate(dateParts[2], dateParts[1], dateParts[0])) {
-						dt = new Date(dateParts[2], dateParts[1] - 1, dateParts[0], 0, 0, 0, 0);
-					}
-					break;
-				//		case "YYYY-MM-DD":
-				case LIB.DATE_FORMATS.YMD:
-					if (isValidDate(dateParts[0], dateParts[1], dateParts[2])) {
-						dt = new Date(dateParts[0], dateParts[1] - 1, dateParts[2], 0, 0, 0, 0);
-					}
-					break;
+					//		case "MM/DD/YYYY":
+					case LIB.DATE_FORMATS.MDY:
+						if (isValidDate(dateParts[2], dateParts[0], dateParts[1])) {
+							dt = new Date(dateParts[2], dateParts[0] - 1, dateParts[1], 0, 0, 0, 0);
+						}
+						break;
+						//		case "DD/MM/YYYY":
+					case LIB.DATE_FORMATS.DMY:
+						if (isValidDate(dateParts[2], dateParts[1], dateParts[0])) {
+							dt = new Date(dateParts[2], dateParts[1] - 1, dateParts[0], 0, 0, 0, 0);
+						}
+						break;
+						//		case "YYYY-MM-DD":
+					case LIB.DATE_FORMATS.YMD:
+						if (isValidDate(dateParts[0], dateParts[1], dateParts[2])) {
+							dt = new Date(dateParts[0], dateParts[1] - 1, dateParts[2], 0, 0, 0, 0);
+						}
+						break;
 				}
 				return dt;
 			},
 
 
 			/**
-			* dateToDateStr
-			* Validate date within range and return string based on date_format.
-			* TODO: If invalid, return today's date as string?
-			* @expose
-			*/
+			 * dateToDateStr
+			 * Validate date within range and return string based on date_format.
+			 * TODO: If invalid, return today's date as string?
+			 * @nocollapse
+			 */
 			dateToDateStr = function (date, dateConventions) {
 				var sep, date_format, dateStr, d, m, y = date.getFullYear();
 
@@ -1206,15 +1293,15 @@ var LIB$ = (function () {
 				d = ("0" + date.getDate()).slice(-2);
 
 				switch (date_format) {
-				case LIB.DATE_FORMATS.MDY:
-					dateStr = m + sep + d + sep + y;
-					break;
-				case LIB.DATE_FORMATS.DMY:
-					dateStr = d + sep + m + sep + y;
-					break;
-				case LIB.DATE_FORMATS.YMD:
-					dateStr = y + sep + m + sep + d;
-					break;
+					case LIB.DATE_FORMATS.MDY:
+						dateStr = m + sep + d + sep + y;
+						break;
+					case LIB.DATE_FORMATS.DMY:
+						dateStr = d + sep + m + sep + y;
+						break;
+					case LIB.DATE_FORMATS.YMD:
+						dateStr = y + sep + m + sep + d;
+						break;
 				}
 				return dateStr;
 			}; // dateToDateStr
@@ -1226,17 +1313,17 @@ var LIB$ = (function () {
 		};
 
 		return {
-			/** @expose */
+			/** @nocollapse */
 			addPeriods: addPeriods_,
-			/** @expose */
+			/** @nocollapse */
 			countPeriods: countPeriods_,
-			/** @expose */
+			/** @nocollapse */
 			isValidDate: isValidDate,
-			/** @expose */
+			/** @nocollapse */
 			dateStrToDate: dateStrToDate,
-			/** @expose */
+			/** @nocollapse */
 			dateToDateStr: dateToDateStr,
-			/** @expose */
+			/** @nocollapse */
 			getFirstNextMonth: getFirstNextMonth_
 		};
 
@@ -1251,16 +1338,20 @@ var LIB$ = (function () {
 		LIB.rateConventions = LIB.moneyConventions.rateConvention(); // clones currency conventions with'%' symbol
 		LIB.numConventions = LIB.moneyConventions.numConvention(); // clones currency conventions without currency
 	} else if (Cookies.enabled) {
-		Cookies.set('ccy_format', LIB.moneyConventions.ccy_format, {expires: Infinity}).set('date_format', LIB.dateConventions.date_format, {expires: Infinity});
+		Cookies.set('ccy_format', LIB.moneyConventions.ccy_format, {
+			expires: Infinity
+		}).set('date_format', LIB.dateConventions.date_format, {
+			expires: Infinity
+		});
 	}
 
 
 	/**
-	* Constructs the object
-	* @constructor
-	* @param {number} inc
-	* @return {Object}
-	*/
+	 * Constructs the object
+	 * @constructor
+	 * @param {number} inc
+	 * @return {Object}
+	 */
 	var Vector = function (inc) {
 		if (inc === undefined || inc === 0) {
 			inc = 100;
@@ -1282,7 +1373,6 @@ var LIB$ = (function () {
 	};
 
 	// Current size of the vector
-	/** @expose */
 	Vector.prototype.getSize = function () {
 		return this.size;
 	};
@@ -1311,18 +1401,17 @@ var LIB$ = (function () {
 
 
 
-	/** @expose @type {function(number):(Object|string)} */
+	/** @type {function(number):(Object|string)} */
 	Vector.prototype.getElementAt = function (i) {
 		try {
 			return this.data[i];
 		} catch (e) {
 			// exception
-			return "Exception " + e + " occured when accessing " + i;
+			return "Exception " + e + " occurred when accessing " + i;
 		}
 	};
 
 
-	/** @expose */
 	Vector.prototype.addElement = function (obj) {
 		this.data[this.size] = obj; // 2 line construct replaces original to eliminate JSLint error
 		this.size += 1;
@@ -1413,7 +1502,7 @@ var LIB$ = (function () {
 		var i,
 			newData = [];
 
-		for  (i = 0; i < this.data.length; i += 1) {
+		for (i = 0; i < this.data.length; i += 1) {
 			newData[i] = this.data[i];
 		}
 
@@ -1466,8 +1555,8 @@ var LIB$ = (function () {
 
 
 	/**
-	* A deep cloning
-	*/
+	 * A deep cloning
+	 */
 	Vector.prototype.clone = function () {
 		var i, newVector = new LIB.Vector(this.size);
 
@@ -1509,5 +1598,3 @@ var LIB$ = (function () {
 
 	return LIB;
 }());
-
-

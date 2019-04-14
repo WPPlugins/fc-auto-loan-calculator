@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 2.9.0
-Tested up to: 4.8
-Stable tag: 1.2.0
+Tested up to: 5.1
+Stable tag: 1.3
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -79,6 +79,7 @@ Valid values for options are the same as the shortcode above.
 If you set the option to "Yes" without making any changes, the calculator will change to a horrendous red which indicates the custom css is being used.
 1. The plugin is built and tested on HTML5/CSS3 pages.
 1. size (max-width): large: 440px, medium: 340px, small: 290px, tiny: 150px
+1. The modal dialog that allows users to select a default currency and date format is NOT compatible with some other dialogs. If you have a modeal on the webpage you want to install this calculator on, either your modal or the calculator's modal may not work.
 
 *Roadmap:*
 
@@ -148,6 +149,16 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.3.1 =
+* Changelog tweak.
+
+= 1.3 =
+* Slight style changes
+* Tweaks to work better with WordPress 5.0
+* Since there are no user enhancements, I would only upgrade if you have experienced a style issue.
+
+= 1.2.1 =
+* Fixed bug that prevented the help text from being hidden.
 
 = 1.2.0 =
 * Multiple fc calculators can now be used on a single web page.

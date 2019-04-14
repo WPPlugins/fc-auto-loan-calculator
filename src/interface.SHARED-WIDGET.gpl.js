@@ -3,14 +3,14 @@
 
 
 /** 
-* @preserve Copyright 2016 Pine Grove Software, LLC
+* @preserve Copyright 2018 Pine Grove Software, LLC
 * financial-calculators.com
 * interface.SHARED.js
 */
 
 /** 
 * @const 
-* @expose
+* @nocollapse
 */
 var GUI$ = (function ($, LIB) {
 	'use strict';
@@ -33,8 +33,8 @@ var GUI$ = (function ($, LIB) {
 	/**
 	* Lightbox help event handler.
 	*/
-	GUI.show_help = function () {
-		$.featherlight('#hText', {beforeOpen: function () {$("body").css({"overflow-y" : "hidden"}); }, afterClose : function () {$("body").css({"overflow-y": "scroll"}); } });
+	GUI.show_help = function (helpDiv) {
+		$.featherlight(helpDiv, {beforeOpen: function () {$("body").css({"overflow-y" : "hidden"}); }, afterClose : function () {$("body").css({"overflow-y": "scroll"}); } });
 		$(".featherlight-content").css("overflow-y", "auto");
 	};
 
@@ -50,7 +50,7 @@ var GUI$ = (function ($, LIB) {
 			LIB.zoomLevel = (LIB.zoomLevel + zoom > 0.50 && LIB.zoomLevel + zoom < 1.50) ? LIB.zoomLevel + zoom : LIB.zoomLevel;
 		}
 
-		$('#calc-wrap').css({
+		$('.calc-wrap').css({
 			//transform-origin: top left,
 			//zoom: zoomLevel,
 			'-webkit-transform': 'scale(' + LIB.zoomLevel + ')',
@@ -62,15 +62,15 @@ var GUI$ = (function ($, LIB) {
 	}; // updateZoom = function (zoom)
 
 
-	$('#grow').click(function () {
+	$('#grow-al, #grow-ln, #grow-mtg, #grow-ra, #grow-ne, #grow-rs, #grow-sv').click(function () {
 		updateZoom(0.1);
 	});
 
-	$('#shrink').click(function () {
+	$('#shrink-al, #shrink-ln, #shrink-mtg, #shrink-ra, #shrink-ne, #shrink-rs, #shrink-sv').click(function () {
 		updateZoom(-0.1);
 	});
 
-	$('#original').click(function () {
+	$('#original-al, #original-ln, #original-mtg, #original-ra, #original-ne, #original-rs, #original-sv').click(function () {
 		updateZoom(); // no parameter - resets to original size
 	});
 
@@ -84,7 +84,7 @@ var GUI$ = (function ($, LIB) {
 	*/
 	GUI.init_CURRENCYDATE_Dlg = function () {
 
-		switch (LIB.moneyConventions.ccy_format) {
+	switch (LIB.moneyConventions.ccy_format) {
 		case 0:
 			document.getElementById("ccyUSD").checked = true;
 			break;
@@ -109,6 +109,21 @@ var GUI$ = (function ($, LIB) {
 		case 7:
 			document.getElementById("ccyEUR4").checked = true;
 			break;
+		case 8:
+			document.getElementById("ccyRND").checked = true;
+			break;
+		case 9:
+			document.getElementById("ccyNOK").checked = true;
+			break;
+		case 10:
+			document.getElementById("ccyNGN").checked = true;
+			break;
+		case 11:
+			document.getElementById("ccyTHB").checked = true;
+			break;
+//		default
+//			document.getElementById("ccyUSD").checked = true;
+//			break;
 		}
 
 
@@ -133,6 +148,7 @@ var GUI$ = (function ($, LIB) {
 	$('#CURRENCYDATE_save').click(function (e) {
 		e.preventDefault();
 
+
 		if (document.getElementById("ccyUSD").checked) {
 			LIB.resetNumConventions(LIB.CCY_FORMATS.USD1);
 		} else if (document.getElementById("ccyUSD2").checked) {
@@ -149,7 +165,16 @@ var GUI$ = (function ($, LIB) {
 			LIB.resetNumConventions(LIB.CCY_FORMATS.EUR3);
 		} else if (document.getElementById("ccyEUR4").checked) {
 			LIB.resetNumConventions(LIB.CCY_FORMATS.EUR4);
+		} else if (document.getElementById("ccyRND").checked) {
+			LIB.resetNumConventions(LIB.CCY_FORMATS.RND);  // [KT] 12/15/2018, South African Rand
+		} else if (document.getElementById("ccyNOK").checked) {
+			LIB.resetNumConventions(LIB.CCY_FORMATS.NOK);  // [KT] 12/15/2018, Norwegian krone
+		} else if (document.getElementById("ccyNGN").checked) {
+			LIB.resetNumConventions(LIB.CCY_FORMATS.NGN);   // [KT] 12/15/2018, Nigerian naira
+		} else if (document.getElementById("ccyTHB").checked) {
+			LIB.resetNumConventions(LIB.CCY_FORMATS.THB);   // [KT] 12/15/2018, Thai Baht 
 		}
+
 
 		if (document.getElementById("MMDDYY").checked) {
 			LIB.resetDateConventions(LIB.DATE_FORMATS.MDY);
@@ -170,6 +195,16 @@ var GUI$ = (function ($, LIB) {
 		$('[data-toggle="tooltip"]').tooltip();
 	});
 
+	// https://stackoverflow.com/questions/41602487/bootstrap-tooltip-in-wrong-position-on-initial-hover-then-in-correct-position
+	// $(function(){
+	// 	$('[data-toggle="tooltip"]').tooltip({
+	// 	 container: 'body'
+	// 	});
+	//   });
+	// {
+	// 	container: 'body',
+	// 	// boundary: 'viewport'
+	// }
 
 	// resolves a focus() event problem on iOS devices
 	$("input").focus(

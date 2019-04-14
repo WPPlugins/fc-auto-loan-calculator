@@ -1,7 +1,7 @@
 <?php
 // financial-calculators.com auto loan calculator plugin
 //
-// Copyright (c) 2016 financial-calculators.com
+// Copyright (c) 2019 financial-calculators.com
 // https://financial-calculators.com
 //
 // This is an add-on for WordPress
@@ -25,7 +25,7 @@
 Plugin Name: FC Auto Loan Calculator
 Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
 Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-Version: 1.2.0
+Version: 1.3
 Author: financial-calculators.com
 Author URI: https://financial-calculators.com
 License: GPL2
@@ -270,7 +270,8 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 	// REGISTER STYLES
 	//
 
-
+	// fc-reboot is in fin-calc-widgets.min.css
+	//wp_register_style( 'bootstrap-reboot', plugins_url('css/fc-reboot.min.css', __FILE__), array(), false, 'all' );
 	wp_register_style( 'fc-featherlight', plugins_url('css/featherlight.min.css', __FILE__), array(), false, 'screen' );
 
 	wp_register_style( 'fincalcs-style', plugins_url('css/fin-calc-widgets.min.css', __FILE__), array(), false, 'screen' );
@@ -282,7 +283,7 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 
 	wp_register_style( 'fc-printer-style', plugins_url('css/printer.widget.min.css', __FILE__), array(), false, 'print');
 
-
+	// wp_enqueue_style( 'bootstrap-reboot' );
 	wp_enqueue_style( 'fc-featherlight' );
 	wp_enqueue_style( 'fc-printer-style' );
 	wp_enqueue_style( 'fincalcs-style' );

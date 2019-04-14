@@ -4,7 +4,7 @@
 
 
 /** 
-* @preserve Copyright 2016 Pine Grove Software, LLC
+* @preserve Copyright 2018 Pine Grove Software, LLC
 * financial-calculators.com
 * pine-grove.com
 * interface.AUTO-LOAN.js
@@ -13,7 +13,7 @@
 	'use strict';
 
 	// don't try to initialize the wrong calculator
-	if (!document.getElementById('autoloan')) {
+	if (!document.getElementById('autoloan-plugin')) {
 		return;
 	}
 
@@ -43,10 +43,10 @@
 		numPmtsInput.setValue(numPmtsInput.getUSNumber());
 		rateInput.setValue(rateInput.getUSNumber());
 
-		document.getElementById("edPmt").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edDwnPmtPct").value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
-		document.getElementById("edInterest").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edTotalPI").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById("edPmt-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById("edDwnPmtPct-al").value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
+		document.getElementById("edInterest-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById("edTotalPI-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
 
 	} // initGUI
 
@@ -64,12 +64,12 @@
 		numPmtsInput.setValue(0);
 		rateInput.setValue(0.0);
 
-		document.getElementById("edPmt").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edDwnPmtPct").value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
-		document.getElementById("edInterest").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edTotalPI").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById("edPmt-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById("edDwnPmtPct-al").value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
+		document.getElementById("edInterest-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById("edTotalPI-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
 
-	} 
+	}
 
 	/**
 	* getInputs() -- get user inputs and initialize obj equation interface object
@@ -137,7 +137,7 @@
 		obj.pmtFreq = 6;
 		obj.cmpFreq = 6;
 
-		selPmtMthd = document.getElementById('selPmtMthd');
+		selPmtMthd = document.getElementById('selPmtMthd-al');
 		obj.pmtMthd = parseInt(selPmtMthd.value, 10);
 		obj.amortMthd = 0; // normal
 
@@ -179,71 +179,14 @@
 
 		if (obj.cf !== 0) {
 			// these are approximate values - could calculate a complete schedule and pickup running totals after rounding
-			document.getElementById("edDwnPmtPct").value = GUI.formatLocalFloat(dwnPmtPct, GUI.rateConventions, 1);
-			document.getElementById("edInterest").value = GUI.formatLocalFloat((obj.n * Math.abs(obj.cf)) - obj.pv, GUI.moneyConventions, 2);
-			document.getElementById("edTotalPI").value = GUI.formatLocalFloat(obj.n * Math.abs(obj.cf), GUI.moneyConventions, 2);
+			document.getElementById("edDwnPmtPct-al").value = GUI.formatLocalFloat(dwnPmtPct, GUI.rateConventions, 1);
+			document.getElementById("edInterest-al").value = GUI.formatLocalFloat((obj.n * Math.abs(obj.cf)) - obj.pv, GUI.moneyConventions, 2);
+			document.getElementById("edTotalPI-al").value = GUI.formatLocalFloat(obj.n * Math.abs(obj.cf), GUI.moneyConventions, 2);
 		}
 
 	} // function calc()
 
 
-
-	/**
-	* Initialize modal dialogs
-	*/
-
-
-	/**
-	* initialize CURRENCYDATE -- currency dialog
-	*/
-	var init_CURRENCYDATE_Dlg = function () {
-		switch (GUI.moneyConventions.ccy_format) {
-		case 0:
-			document.getElementById("ccyUSD").checked = true;
-			break;
-		case 1:
-			document.getElementById("ccyUSD2").checked = true;
-			break;
-		case 2:
-			document.getElementById("ccyGBH").checked = true;
-			break;
-		case 3:
-			document.getElementById("ccyNone").checked = true;
-			break;
-		case 4:
-			document.getElementById("ccyEUR1").checked = true;
-			break;
-		case 5:
-			document.getElementById("ccyEUR2").checked = true;
-			break;
-		case 6:
-			document.getElementById("ccyEUR3").checked = true;
-			break;
-		case 7:
-			document.getElementById("ccyEUR4").checked = true;
-			break;
-		//default
-		//	document.getElementById("ccyUSD").checked = true;
-		//	break;
-		}
-
-		switch (GUI.dateConventions.date_format) {
-		case 0:
-			document.getElementById("MMDDYY").checked = true;
-			break;
-		case 1:
-			document.getElementById("DDMMYY").checked = true;
-			break;
-		case 2:
-			document.getElementById("YYMMDD").checked = true;
-			break;
-		}
-		$('#CURRENCYDATE').modal();
-	};
-
-//
-//	End initialize modal dialogs
-//
 
 	$(document).ready(function () {
 		//
@@ -268,33 +211,33 @@
 		$('.postform').addClass('form-control');
 
 		// main window
-		priceInput = new GUI.NE('edPrice', GUI.moneyConventions, 2);
+		priceInput = new GUI.NE('edPrice-al', GUI.moneyConventions, 2);
 
-		dwnPmtInput = new GUI.NE('edDwnPmt', GUI.moneyConventions, 2);
+		dwnPmtInput = new GUI.NE('edDwnPmt-al', GUI.moneyConventions, 2);
 			
-		pvInput = new GUI.NE('edPV', GUI.moneyConventions, 2);
+		pvInput = new GUI.NE('edPV-al', GUI.moneyConventions, 2);
 
-		numPmtsInput = new GUI.NE('edNumPmts', GUI.numConventions, 0);
+		numPmtsInput = new GUI.NE('edNumPmts-al', GUI.numConventions, 0);
 
-		rateInput = new GUI.NE('edRate', GUI.rateConventions, 4);
+		rateInput = new GUI.NE('edRate-al', GUI.rateConventions, 4);
 
-		pmtInput = new GUI.NE('edPmt', GUI.moneyConventions, 2);
+		pmtInput = new GUI.NE('edPmt-al', GUI.moneyConventions, 2);
 
 		initGUI();
 
-		$('#btnCalc').click(function () {
+		$('#btnCalc-al').click(function () {
 			if (getInputs()) {
 				calc();
 			}
 		});
 
 
-		$('#btnClear').click(function () {
+		$('#btnClear-al').click(function () {
 			clearGUI();  // clear and reset GUI's values
 		}); // '#btnClear
 
 
-		$('#btnPrint').click(function () {
+		$('#btnPrint-al').click(function () {
 			//alert("print");
 			getInputs();
 			calc();
@@ -302,12 +245,12 @@
 		}); // '#btnPrint
 
 
-		$('#btnHelp').click(function () {
-			GUI.show_help();
+		$('#btnHelp-al').click(function () {
+			GUI.show_help('#hText-autoloan');
 		});
 
 
-		$('#btnSchedule').click(function () {
+		$('#btnSchedule-al').click(function () {
 			var schedule;
 			GUI.summary.cashFlowType = 0; // loan
 			getInputs();
@@ -316,7 +259,7 @@
 		});
 
 
-		$('#btnCharts').click(function () {
+		$('#btnCharts-al').click(function () {
 			var schedule;
 			GUI.summary.cashFlowType = 0; // loan
 			getInputs();
@@ -324,7 +267,7 @@
 			GUI.showLoanCharts(GUI.LOAN_SCHEDULE.calc(obj, schedule));
 		});
 
-		$('#CCY').click(function () {
+		$('#CCY-al').click(function () {
 			GUI$.init_CURRENCYDATE_Dlg();
 		});
 
