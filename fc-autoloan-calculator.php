@@ -1,7 +1,7 @@
 <?php
 // financial-calculators.com auto loan calculator plugin
 //
-// Copyright (c) 2019 financial-calculators.com
+// Copyright (c) 2020 financial-calculators.com
 // https://financial-calculators.com
 //
 // This is an add-on for WordPress
@@ -25,12 +25,13 @@
 Plugin Name: FC Auto Loan Calculator
 Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
 Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-Version: 1.3
+Version: 1.4.0
 Author: financial-calculators.com
 Author URI: https://financial-calculators.com
 License: GPL2
 */
 
+// [KT] 02/05/2020 - added options for website owner to set default currency and date mask 
 
 /*
 	Prefixes:
@@ -48,10 +49,13 @@ License: GPL2
 		'op_dwn_pmt' => "2000.0",
 		'op_loan_amt' => "0.0",
 		'op_n_months' => "48",
-		'op_rate' => "5.5")
+		'op_rate' => "5.5"
+		// [KT] 02/05/2020 - new options below
+		'op_currency' => "0",
+		'op_date_mask' => "0")
 
 	Shortcode - all options:
-	[fcautoloanplugin sc_size="medium" sc_custom_style="No" sc_add_link="No" sc_brand_name="" sc_hide_resize="No" sc_price="35500.0" sc_dwn_pmt="1500.0" sc_loan_amt="0.0" sc_n_months="60" sc_rate="5.5"]
+	[fcautoloanplugin sc_size="medium" sc_custom_style="No" sc_add_link="No" sc_brand_name="" sc_hide_resize="No" sc_price="35500.0" sc_dwn_pmt="1500.0" sc_loan_amt="0.0" sc_n_months="60" sc_rate="5.5", sc_currency="999", sc_date_mask="999"]
 
 	Function call:
 	<?php show_fcautoloan_plugin(<option array>); ?>
@@ -81,8 +85,10 @@ function activate_fcautoloan_plugin() {
 		'op_dwn_pmt' => "2000.0",
 		'op_loan_amt' => "0.0",
 		'op_n_months' => "60",
-		'op_rate' => "5.5"
-		));
+		'op_rate' => "5.5",
+		'op_currency' => "999",
+		'op_date_mask' => "999"
+	));
 
 }
 register_activation_hook( __FILE__, 'activate_fcautoloan_plugin' );
@@ -150,7 +156,9 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 			'sc_dwn_pmt' => "2000.0",
 			'sc_loan_amt' => "0.0",
 			'sc_n_months' => "48",
-			'sc_rate' => "5.5"
+			'sc_rate' => "5.5",
+			'sc_currency' => "999",
+			'sc_date_mask' => "999"
 		), $options ) );
 
 		$size = $sc_size;
@@ -163,6 +171,9 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 		$loan_amt = $sc_loan_amt;
 		$n_months = $sc_n_months;
 		$rate = $sc_rate;
+		// [KT] 02/05/2020
+		$currency = $sc_currency;
+		$date_mask = $sc_date_mask;
 
 		if (!is_numeric($price)) {
 			$price = '0';
@@ -184,6 +195,14 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 			$rate = '0';
 			echo('Please enter a valid number for "sc_rate".'."<br>");
 		}
+		// [KT] 02/05/2020 - added validation checks for new options
+		if (!is_numeric($currency)) { 
+			$currency = '999';
+		}
+		if (!is_numeric($date_mask)) {
+			$date_mask = '999';
+		}
+		// [KT] - end change
 		if (strtolower($add_link) != 'yes') {
 			$brand_name = '';
 		}
@@ -203,6 +222,9 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 		$loan_amt = empty( $options['op_loan_amt'] ) ? null : strip_tags(stripslashes($options['op_loan_amt']));
 		$n_months = empty( $options['op_n_months'] ) ? null : strip_tags(stripslashes($options['op_n_months']));
 		$rate = empty( $options['op_rate'] ) ? null : strip_tags(stripslashes($options['op_rate']));
+		// [KT] 02/05/2020
+		$currency = empty( $options['op_currency'] ) ? null : strip_tags(stripslashes($options['op_currency']));
+		$date_mask = empty( $options['op_date_mask'] ) ? null : strip_tags(stripslashes($options['op_date_mask']));
 
 		// pickup plugin's stored settings and use only if not a function parameter
 		$options = get_option( 'fcautocalc_plugin' );
@@ -251,6 +273,13 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 		}
 		if (strtolower($add_link) != 'yes') {
 			$brand_name = '';
+		}
+		// [KT] 02/05/2020 - checks added
+		if ($currency == null) {
+			$currency = empty( $options['op_currency'] ) ? '999' : $options['op_currency'];
+		}
+		if ($date_mask == null) {
+			$date_mask = empty( $options['op_date_mask'] ) ? '999' : $options['op_date_mask'];
 		}
 
 		//echo "<br>" . "not a shortcode";
@@ -348,8 +377,9 @@ function fcautoloanplugin_options() {
 	// financial-calculators.com loan calculator widget options
 	$options = $newoptions = get_option('fcautocalc_plugin');
 
+	// [KT] 02/05/2020 - updated for 2 new parameters op_currency, op_date_mask
 	// in event admin updated plugin but did not deactivate / activate, pickup possible new options
-	if (!array_key_exists('op_size', $options) || !array_key_exists('op_custom_style', $options) || !array_key_exists('op_add_link', $options) || !array_key_exists('op_brand_name', $options) || !array_key_exists('op_hide_resize', $options) || !array_key_exists('op_price', $options) || !array_key_exists('op_dwn_pmt', $options) || !array_key_exists('op_loan_amt', $options) || !array_key_exists('op_n_months', $options) || !array_key_exists('op_rate', $options)) {
+	if (!array_key_exists('op_size', $options) || !array_key_exists('op_custom_style', $options) || !array_key_exists('op_add_link', $options) || !array_key_exists('op_brand_name', $options) || !array_key_exists('op_hide_resize', $options) || !array_key_exists('op_price', $options) || !array_key_exists('op_dwn_pmt', $options) || !array_key_exists('op_loan_amt', $options) || !array_key_exists('op_n_months', $options) || !array_key_exists('op_rate', $options) || !array_key_exists('op_currency', $options) || !array_key_exists('op_date_mask', $options)) {
 		// echo('Updated options'. implode(" ", $options));
 		update_option('fcautocalc_plugin', array(
 			'op_size' => null,
@@ -361,8 +391,10 @@ function fcautoloanplugin_options() {
 			'op_dwn_pmt' => "2000.0",
 			'op_loan_amt' => "0.0",
 			'op_n_months' => "60",
-			'op_rate' => "5.5"
-			));
+			'op_rate' => "5.5",
+			'op_currency' => '999',
+			'op_date_mask' => '999'
+		));
 		$options = $newoptions = get_option('fcautocalc_plugin'); // keep everything in sync
 	}
 
@@ -395,6 +427,9 @@ function fcautoloanplugin_options() {
 		$newoptions['op_loan_amt'] = strip_tags(stripslashes($_POST['fcautocalc-op_loan_amt']));
 		$newoptions['op_n_months'] = strip_tags(stripslashes($_POST['fcautocalc-op_n_months']));
 		$newoptions['op_rate'] = strip_tags(stripslashes($_POST['fcautocalc-op_rate']));
+		// [KT] 02/05/2020 - new options
+		$newoptions['op_currency'] = strip_tags(stripslashes($_POST['fcautocalc-op_currency']));
+		$newoptions['op_date_mask'] = strip_tags(stripslashes($_POST['fcautocalc-op_date_mask']));
 
 		//////////ctype_digit
 		//echo(is_numeric($newoptions['op_loan_amt']));
@@ -419,6 +454,15 @@ function fcautoloanplugin_options() {
 		if (!is_numeric($newoptions['op_rate'])) {
 			$newoptions['op_rate'] = '0';
 			echo('Please enter a valid number for "Default interest rate".'."<br>");
+		}
+		// [KT] 02/05/2020 - new options
+		if (!is_numeric($newoptions['op_currency'])) {
+			$newoptions['op_currency'] = '999';
+			echo('Please enter a valid value for "Default Currency".'."<br>");
+		}
+		if (!is_numeric($newoptions['op_date_mask'])) {
+			$newoptions['op_date_mask'] = '999';
+			echo('Please enter a valid number for "Default Default Date Format".'."<br>");
 		}
 	} 
 	//debug
@@ -447,6 +491,10 @@ function fcautoloanplugin_options() {
 	$loan_amt = esc_attr($options['op_loan_amt']);
 	$n_months = esc_attr($options['op_n_months']);
 	$rate = esc_attr($options['op_rate']);
+	// [KT] 02/05/2020
+	$currency = esc_attr($options['op_currency']);
+	$date_mask = esc_attr($options['op_date_mask']);
+
 
 	//echo empty( $options['op_size']) . "<br>";
 	//echo empty( $options['op_custom_style']) . "<br>";
@@ -483,6 +531,152 @@ function fcautoloanplugin_options() {
 		<p>
 			If &quot;Yes&quot; loads &lt;site&gt;\wp-content\plugins\fc-auto-loan-calculator\css\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom.css</b> modify the widget's look. Editing the provided custom stylesheet is the best way to change colors.
 		</p>
+
+
+		<!--[KT] 02/05/2020 new options-->
+		<p>
+				<!--select default currency-->
+				<label for="fcautocalc-op_currency"><?php _e( 'Set a default currency?:' ); ?>
+				<select name="fcautocalc-op_currency" id="fcautocalc-op_currency" class="widefat">
+<option value="999"<?php selected($options['op_currency'], '999'); ?>><?php _e('Use visitor\'s browser\'s settings to set currency - do not override.'); ?></option>
+<option value="59"<?php selected($options['op_currency'], '59'); ?>><?php _e('Albania&nbsp;&nbsp;&nbsp;&nbsp;(Lek)&nbsp;&nbsp;&nbsp;&nbsp;Lek12,345,678.99'); ?></option>
+<option value="90"<?php selected($options['op_currency'], '90'); ?>><?php _e('Algeria&nbsp;&nbsp;&nbsp;&nbsp;(Algerian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;DZD12,345,678.99'); ?></option>
+<option value="36"<?php selected($options['op_currency'], '36'); ?>><?php _e('Argentina&nbsp;&nbsp;&nbsp;&nbsp;(Argentine Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99'); ?></option>
+<option value="88"<?php selected($options['op_currency'], '88'); ?>><?php _e('Armenia&nbsp;&nbsp;&nbsp;&nbsp;(Armenian Dram)&nbsp;&nbsp;&nbsp;&nbsp;AMD12,345,678.99'); ?></option>
+<option value="49"<?php selected($options['op_currency'], '49'); ?>><?php _e('Australia&nbsp;&nbsp;&nbsp;&nbsp;(Australian Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="43"<?php selected($options['op_currency'], '43'); ?>><?php _e('Austria&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99'); ?></option>
+<option value="84"<?php selected($options['op_currency'], '84'); ?>><?php _e('Azerbaijan&nbsp;&nbsp;&nbsp;&nbsp;(Manat)&nbsp;&nbsp;&nbsp;&nbsp;₼12,345,678.99'); ?></option>
+<option value="89"<?php selected($options['op_currency'], '89'); ?>><?php _e('Bahrain&nbsp;&nbsp;&nbsp;&nbsp;(Bahraini Dinar)&nbsp;&nbsp;&nbsp;&nbsp;BHD12,345,678.994'); ?></option>
+<option value="54"<?php selected($options['op_currency'], '54'); ?>><?php _e('Belarus&nbsp;&nbsp;&nbsp;&nbsp;(Ruble)&nbsp;&nbsp;&nbsp;&nbsp;Br12,345,678.99'); ?></option>
+<option value="18"<?php selected($options['op_currency'], '18'); ?>><?php _e('Belgium&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="42"<?php selected($options['op_currency'], '42'); ?>><?php _e('Belgium&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99'); ?></option>
+<option value="53"<?php selected($options['op_currency'], '53'); ?>><?php _e('Belize&nbsp;&nbsp;&nbsp;&nbsp;(Belize Dollar)&nbsp;&nbsp;&nbsp;&nbsp;BZ$12,345,678.99'); ?></option>
+<option value="38"<?php selected($options['op_currency'], '38'); ?>><?php _e('Bolivia&nbsp;&nbsp;&nbsp;&nbsp;(Boliviano)&nbsp;&nbsp;&nbsp;&nbsp;$b12.345.678,99'); ?></option>
+<option value="28"<?php selected($options['op_currency'], '28'); ?>><?php _e('Bosnia/Herzegovina&nbsp;&nbsp;&nbsp;&nbsp;(Mark)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99KM'); ?></option>
+<option value="40"<?php selected($options['op_currency'], '40'); ?>><?php _e('Brazil&nbsp;&nbsp;&nbsp;&nbsp;(Brazilian Real)&nbsp;&nbsp;&nbsp;&nbsp;R$12.345.678,99'); ?></option>
+<option value="49"<?php selected($options['op_currency'], '49'); ?>><?php _e('Brunei&nbsp;&nbsp;&nbsp;&nbsp;(Brunei Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="27"<?php selected($options['op_currency'], '27'); ?>><?php _e('Bulgaria&nbsp;&nbsp;&nbsp;&nbsp;(Bulgarian Lev)&nbsp;&nbsp;&nbsp;&nbsp;12345678,99лв'); ?></option>
+<option value="50"<?php selected($options['op_currency'], '50'); ?>><?php _e('Canada&nbsp;&nbsp;&nbsp;&nbsp;(Canadian Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="13"<?php selected($options['op_currency'], '13'); ?>><?php _e('Canada&nbsp;&nbsp;&nbsp;&nbsp;(Canadian Dollar)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99$'); ?></option>
+<option value="35"<?php selected($options['op_currency'], '35'); ?>><?php _e('Chile&nbsp;&nbsp;&nbsp;&nbsp;(Chilean Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.679'); ?></option>
+<option value="73"<?php selected($options['op_currency'], '73'); ?>><?php _e('China&nbsp;&nbsp;&nbsp;&nbsp;(Yuan Renminbi)&nbsp;&nbsp;&nbsp;&nbsp;¥12,345,678.99'); ?></option>
+<option value="36"<?php selected($options['op_currency'], '36'); ?>><?php _e('Colombia&nbsp;&nbsp;&nbsp;&nbsp;(Colombian Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99'); ?></option>
+<option value="26"<?php selected($options['op_currency'], '26'); ?>><?php _e('Costa Rica&nbsp;&nbsp;&nbsp;&nbsp;(Colon)&nbsp;&nbsp;&nbsp;&nbsp;₡12 345 678,99'); ?></option>
+<option value="29"<?php selected($options['op_currency'], '29'); ?>><?php _e('Croatia&nbsp;&nbsp;&nbsp;&nbsp;(Kuna)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99kn'); ?></option>
+<option value="15"<?php selected($options['op_currency'], '15'); ?>><?php _e('Czechia&nbsp;&nbsp;&nbsp;&nbsp;(Czech Koruna)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99Kč'); ?></option>
+<option value="30"<?php selected($options['op_currency'], '30'); ?>><?php _e('Denmark&nbsp;&nbsp;&nbsp;&nbsp;(Danish Krone)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99kr'); ?></option>
+<option value="63"<?php selected($options['op_currency'], '63'); ?>><?php _e('Dominican Republic&nbsp;&nbsp;&nbsp;&nbsp;(DR Peso)&nbsp;&nbsp;&nbsp;&nbsp;RD$1,234.99'); ?></option>
+<option value="36"<?php selected($options['op_currency'], '36'); ?>><?php _e('Ecuador&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99'); ?></option>
+<option value="70"<?php selected($options['op_currency'], '70'); ?>><?php _e('Egypt&nbsp;&nbsp;&nbsp;&nbsp;(Egyptian Pound)&nbsp;&nbsp;&nbsp;&nbsp;£12,345,678.99'); ?></option>
+<option value="49"<?php selected($options['op_currency'], '49'); ?>><?php _e('El Salvador&nbsp;&nbsp;&nbsp;&nbsp;(El Salvador Colon)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="20"<?php selected($options['op_currency'], '20'); ?>><?php _e('Estonia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="68"<?php selected($options['op_currency'], '68'); ?>><?php _e('Faroe Islands&nbsp;&nbsp;&nbsp;&nbsp;(Danish Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,678.99'); ?></option>
+<option value="20"<?php selected($options['op_currency'], '20'); ?>><?php _e('Finland&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="18"<?php selected($options['op_currency'], '18'); ?>><?php _e('France&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="91"<?php selected($options['op_currency'], '91'); ?>><?php _e('Georgia&nbsp;&nbsp;&nbsp;&nbsp;(Lari)&nbsp;&nbsp;&nbsp;&nbsp;GEL12,345,678.99'); ?></option>
+<option value="34"<?php selected($options['op_currency'], '34'); ?>><?php _e('Germany&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="33"<?php selected($options['op_currency'], '33'); ?>><?php _e('Greece&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="61"<?php selected($options['op_currency'], '61'); ?>><?php _e('Guatemala&nbsp;&nbsp;&nbsp;&nbsp;(Quetzal)&nbsp;&nbsp;&nbsp;&nbsp;Q12,345,678.99'); ?></option>
+<option value="58"<?php selected($options['op_currency'], '58'); ?>><?php _e('Honduras&nbsp;&nbsp;&nbsp;&nbsp;(Lempira)&nbsp;&nbsp;&nbsp;&nbsp;L12,345,678.99'); ?></option>
+<option value="56"<?php selected($options['op_currency'], '56'); ?>><?php _e('Hong Kong&nbsp;&nbsp;&nbsp;&nbsp;(HK Dollar)&nbsp;&nbsp;&nbsp;&nbsp;HK$12,345,678.99'); ?></option>
+<option value="14"<?php selected($options['op_currency'], '14'); ?>><?php _e('Hungary&nbsp;&nbsp;&nbsp;&nbsp;(Forint)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99Ft'); ?></option>
+<option value="67"<?php selected($options['op_currency'], '67'); ?>><?php _e('Iceland&nbsp;&nbsp;&nbsp;&nbsp;(Iceland Krona)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,679'); ?></option>
+<option value="83"<?php selected($options['op_currency'], '83'); ?>><?php _e('India&nbsp;&nbsp;&nbsp;&nbsp;(Indian Rupee)&nbsp;&nbsp;&nbsp;&nbsp;₹12,345,678.99'); ?></option>
+<option value="41"<?php selected($options['op_currency'], '41'); ?>><?php _e('Indonesia&nbsp;&nbsp;&nbsp;&nbsp;(Rupiah)&nbsp;&nbsp;&nbsp;&nbsp;Rp12.345.678,99'); ?></option>
+<option value="85"<?php selected($options['op_currency'], '85'); ?>><?php _e('Iran&nbsp;&nbsp;&nbsp;&nbsp;(Iranian Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99'); ?></option>
+<option value="92"<?php selected($options['op_currency'], '92'); ?>><?php _e('Iraq&nbsp;&nbsp;&nbsp;&nbsp;(Iraqi Dinar)&nbsp;&nbsp;&nbsp;&nbsp;IQD12,345,678.994'); ?></option>
+<option value="80"<?php selected($options['op_currency'], '80'); ?>><?php _e('Ireland&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12,345,678.99'); ?></option>
+<option value="78"<?php selected($options['op_currency'], '78'); ?>><?php _e('Israel&nbsp;&nbsp;&nbsp;&nbsp;(Sheqel)&nbsp;&nbsp;&nbsp;&nbsp;₪12,345,678.99'); ?></option>
+<option value="33"<?php selected($options['op_currency'], '33'); ?>><?php _e('Italy&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="57"<?php selected($options['op_currency'], '57'); ?>><?php _e('Jamaica&nbsp;&nbsp;&nbsp;&nbsp;(Jamaican Dollar)&nbsp;&nbsp;&nbsp;&nbsp;J$12,345,678.99'); ?></option>
+<option value="72"<?php selected($options['op_currency'], '72'); ?>><?php _e('Japan&nbsp;&nbsp;&nbsp;&nbsp;(Yen)&nbsp;&nbsp;&nbsp;&nbsp;¥12,345,679'); ?></option>
+<option value="93"<?php selected($options['op_currency'], '93'); ?>><?php _e('Jordan&nbsp;&nbsp;&nbsp;&nbsp;(Jordanian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;JOD12,345,678.994'); ?></option>
+<option value="74"<?php selected($options['op_currency'], '74'); ?>><?php _e('Kazakhstan&nbsp;&nbsp;&nbsp;&nbsp;(Tenge)&nbsp;&nbsp;&nbsp;&nbsp;лв12,345,678.99'); ?></option>
+<option value="94"<?php selected($options['op_currency'], '94'); ?>><?php _e('Kenya&nbsp;&nbsp;&nbsp;&nbsp;(Kenyan Shilling)&nbsp;&nbsp;&nbsp;&nbsp;KES12,345,678.99'); ?></option>
+<option value="77"<?php selected($options['op_currency'], '77'); ?>><?php _e('Korea (South)&nbsp;&nbsp;&nbsp;&nbsp;(Won)&nbsp;&nbsp;&nbsp;&nbsp;₩12,345,679'); ?></option>
+<option value="95"<?php selected($options['op_currency'], '95'); ?>><?php _e('Kuwait&nbsp;&nbsp;&nbsp;&nbsp;(Kuwaiti Dinar)&nbsp;&nbsp;&nbsp;&nbsp;KWD12,345,678.994'); ?></option>
+<option value="74"<?php selected($options['op_currency'], '74'); ?>><?php _e('Kyrgyzstan&nbsp;&nbsp;&nbsp;&nbsp;(Som)&nbsp;&nbsp;&nbsp;&nbsp;лв12,345,678.99'); ?></option>
+<option value="21"<?php selected($options['op_currency'], '21'); ?>><?php _e('Latvia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="70"<?php selected($options['op_currency'], '70'); ?>><?php _e('Lebanon&nbsp;&nbsp;&nbsp;&nbsp;(Lebanese Pound)&nbsp;&nbsp;&nbsp;&nbsp;£12,345,678.99'); ?></option>
+<option value="96"<?php selected($options['op_currency'], '96'); ?>><?php _e('Libya&nbsp;&nbsp;&nbsp;&nbsp;(Libyan Dinar)&nbsp;&nbsp;&nbsp;&nbsp;LYD12,345,678.994'); ?></option>
+<option value="103"<?php selected($options['op_currency'], '103'); ?>><?php _e('Liechtenstein&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;CHF12’345’678.99'); ?></option>
+<option value="19"<?php selected($options['op_currency'], '19'); ?>><?php _e('Lithuania&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="34"<?php selected($options['op_currency'], '34'); ?>><?php _e('Luxembourg&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="33"<?php selected($options['op_currency'], '33'); ?>><?php _e('Luxembourg&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="98"<?php selected($options['op_currency'], '98'); ?>><?php _e('Macao&nbsp;&nbsp;&nbsp;&nbsp;(Pataca)&nbsp;&nbsp;&nbsp;&nbsp;MOP12,345,678.99'); ?></option>
+<option value="64"<?php selected($options['op_currency'], '64'); ?>><?php _e('Malaysia&nbsp;&nbsp;&nbsp;&nbsp;(Ringgit)&nbsp;&nbsp;&nbsp;&nbsp;RM12,345,678.99'); ?></option>
+<option value="99"<?php selected($options['op_currency'], '99'); ?>><?php _e('Maldives&nbsp;&nbsp;&nbsp;&nbsp;(Rufiyaa)&nbsp;&nbsp;&nbsp;&nbsp;MVR12,345,678.99'); ?></option>
+<option value="79"<?php selected($options['op_currency'], '79'); ?>><?php _e('Malta&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12,345,678.99'); ?></option>
+<option value="49"<?php selected($options['op_currency'], '49'); ?>><?php _e('Mexico&nbsp;&nbsp;&nbsp;&nbsp;(Mexican Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="18"<?php selected($options['op_currency'], '18'); ?>><?php _e('Monaco&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="81"<?php selected($options['op_currency'], '81'); ?>><?php _e('Mongolia&nbsp;&nbsp;&nbsp;&nbsp;(Tugrik)&nbsp;&nbsp;&nbsp;&nbsp;₮12,345,678.99'); ?></option>
+<option value="97"<?php selected($options['op_currency'], '97'); ?>><?php _e('Morocco&nbsp;&nbsp;&nbsp;&nbsp;(Dirham)&nbsp;&nbsp;&nbsp;&nbsp;MAD12,345,678.99'); ?></option>
+<option value="44"<?php selected($options['op_currency'], '44'); ?>><?php _e('Netherlands&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99'); ?></option>
+<option value="49"<?php selected($options['op_currency'], '49'); ?>><?php _e('New Zealand&nbsp;&nbsp;&nbsp;&nbsp;(NZ Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="55"<?php selected($options['op_currency'], '55'); ?>><?php _e('Nicaragua&nbsp;&nbsp;&nbsp;&nbsp;(Cordoba Oro)&nbsp;&nbsp;&nbsp;&nbsp;C$12,345,678.99'); ?></option>
+<option value="25"<?php selected($options['op_currency'], '25'); ?>><?php _e('Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12 345 678,99'); ?></option>
+<option value="68"<?php selected($options['op_currency'], '68'); ?>><?php _e('Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,678.99'); ?></option>
+<option value="86"<?php selected($options['op_currency'], '86'); ?>><?php _e('Oman&nbsp;&nbsp;&nbsp;&nbsp;(Rial Omani)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.994'); ?></option>
+<option value="76"<?php selected($options['op_currency'], '76'); ?>><?php _e('Pakistan&nbsp;&nbsp;&nbsp;&nbsp;(Pakistan Rupee)&nbsp;&nbsp;&nbsp;&nbsp;₨12,345,678.99'); ?></option>
+<option value="52"<?php selected($options['op_currency'], '52'); ?>><?php _e('Panama&nbsp;&nbsp;&nbsp;&nbsp;(Balboa)&nbsp;&nbsp;&nbsp;&nbsp;B/.12,345,678.99'); ?></option>
+<option value="39"<?php selected($options['op_currency'], '39'); ?>><?php _e('Paraguay&nbsp;&nbsp;&nbsp;&nbsp;(Guarani)&nbsp;&nbsp;&nbsp;&nbsp;Gs12.345.679'); ?></option>
+<option value="65"<?php selected($options['op_currency'], '65'); ?>><?php _e('Peru&nbsp;&nbsp;&nbsp;&nbsp;(Sol)&nbsp;&nbsp;&nbsp;&nbsp;S/.12,345,678.99'); ?></option>
+<option value="82"<?php selected($options['op_currency'], '82'); ?>><?php _e('Philippines&nbsp;&nbsp;&nbsp;&nbsp;(Philippine Peso)&nbsp;&nbsp;&nbsp;&nbsp;₱12,345,678.99'); ?></option>
+<option value="17"<?php selected($options['op_currency'], '17'); ?>><?php _e('Poland&nbsp;&nbsp;&nbsp;&nbsp;(Zloty)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99zł'); ?></option>
+<option value="18"<?php selected($options['op_currency'], '18'); ?>><?php _e('Portugal&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="48"<?php selected($options['op_currency'], '48'); ?>><?php _e('Puerto Rico&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="85"<?php selected($options['op_currency'], '85'); ?>><?php _e('Qatar&nbsp;&nbsp;&nbsp;&nbsp;(Qatari Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99'); ?></option>
+<option value="31"<?php selected($options['op_currency'], '31'); ?>><?php _e('Romania&nbsp;&nbsp;&nbsp;&nbsp;(Romanian Leu)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99lei'); ?></option>
+<option value="23"<?php selected($options['op_currency'], '23'); ?>><?php _e('Russian Federation&nbsp;&nbsp;&nbsp;&nbsp;(Ruble)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99₽'); ?></option>
+<option value="85"<?php selected($options['op_currency'], '85'); ?>><?php _e('Saudi Arabia&nbsp;&nbsp;&nbsp;&nbsp;(Saudi Riyal)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99'); ?></option>
+<option value="51"<?php selected($options['op_currency'], '51'); ?>><?php _e('Singapore&nbsp;&nbsp;&nbsp;&nbsp;(Singapore Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="20"<?php selected($options['op_currency'], '20'); ?>><?php _e('Slovakia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
+<option value="34"<?php selected($options['op_currency'], '34'); ?>><?php _e('Slovenia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="62"<?php selected($options['op_currency'], '62'); ?>><?php _e('South Africa&nbsp;&nbsp;&nbsp;&nbsp;(Rand)&nbsp;&nbsp;&nbsp;&nbsp;R12,345,678.99'); ?></option>
+<option value="62"<?php selected($options['op_currency'], '62'); ?>><?php _e('South Africa&nbsp;&nbsp;&nbsp;&nbsp;(Rand)&nbsp;&nbsp;&nbsp;&nbsp;R12 345 678,99'); ?></option>
+<option value="33"<?php selected($options['op_currency'], '33'); ?>><?php _e('Spain&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€'); ?></option>
+<option value="16"<?php selected($options['op_currency'], '16'); ?>><?php _e('Sweden&nbsp;&nbsp;&nbsp;&nbsp;(Swedish Krona)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99kr'); ?></option>
+<option value="103"<?php selected($options['op_currency'], '103'); ?>><?php _e('Switzerland&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;CHF12’345’678.99'); ?></option>
+<option value="47"<?php selected($options['op_currency'], '47'); ?>><?php _e('Switzerland&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678.99CHF'); ?></option>
+<option value="102"<?php selected($options['op_currency'], '102'); ?>><?php _e('Switzerland&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;CHF12’345’678.99'); ?></option>
+<option value=""<?php selected($options['op_currency'], ''); ?>><?php _e('Syrian Arab Republic&nbsp;&nbsp;&nbsp;&nbsp;(SYP)&nbsp;&nbsp;&nbsp;&nbsp;SYP 12,345,679'); ?></option>
+<option value="60"<?php selected($options['op_currency'], '60'); ?>><?php _e('Taiwan&nbsp;&nbsp;&nbsp;&nbsp;(Taiwan Dollar)&nbsp;&nbsp;&nbsp;&nbsp;NT$12,345,678.99'); ?></option>
+<option value="75"<?php selected($options['op_currency'], '75'); ?>><?php _e('Thailand&nbsp;&nbsp;&nbsp;&nbsp;(Baht)&nbsp;&nbsp;&nbsp;&nbsp;฿12,345,678.99'); ?></option>
+<option value="66"<?php selected($options['op_currency'], '66'); ?>><?php _e('Trinidad & Tobago&nbsp;&nbsp;&nbsp;&nbsp;(T/T Dollar)&nbsp;&nbsp;&nbsp;&nbsp;TT$1,234.99'); ?></option>
+<option value="100"<?php selected($options['op_currency'], '100'); ?>><?php _e('Tunisia&nbsp;&nbsp;&nbsp;&nbsp;(Tunisian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;TND12,345,678.994'); ?></option>
+<option value="45"<?php selected($options['op_currency'], '45'); ?>><?php _e('Turkey&nbsp;&nbsp;&nbsp;&nbsp;(Turkish Lira)&nbsp;&nbsp;&nbsp;&nbsp;₺12.345.678,99'); ?></option>
+<option value="22"<?php selected($options['op_currency'], '22'); ?>><?php _e('Ukraine&nbsp;&nbsp;&nbsp;&nbsp;(Hryvnia)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99₴'); ?></option>
+<option value="87"<?php selected($options['op_currency'], '87'); ?>><?php _e('United Arab Emirates&nbsp;&nbsp;&nbsp;&nbsp;(UAE Dirham)&nbsp;&nbsp;&nbsp;&nbsp;AED12,345,678.99'); ?></option>
+<option value="71"<?php selected($options['op_currency'], '71'); ?>><?php _e('United Kingdom&nbsp;&nbsp;&nbsp;&nbsp;(GBP)&nbsp;&nbsp;&nbsp;&nbsp;£12,345,678.99'); ?></option>
+<option value="48"<?php selected($options['op_currency'], '48'); ?>><?php _e('United States&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
+<option value="37"<?php selected($options['op_currency'], '37'); ?>><?php _e('Uruguay&nbsp;&nbsp;&nbsp;&nbsp;(Peso Uruguayo)&nbsp;&nbsp;&nbsp;&nbsp;$U12.345.678,99'); ?></option>
+<option value="74"<?php selected($options['op_currency'], '74'); ?>><?php _e('Uzbekistan&nbsp;&nbsp;&nbsp;&nbsp;(Uzbekistan Sum)&nbsp;&nbsp;&nbsp;&nbsp;лв12,345,678.99'); ?></option>
+<option value="46"<?php selected($options['op_currency'], '46'); ?>><?php _e('Venezuela&nbsp;&nbsp;&nbsp;&nbsp;(Bolívar Soberano)&nbsp;&nbsp;&nbsp;&nbsp;VES12.345.678,99'); ?></option>
+<option value="32"<?php selected($options['op_currency'], '32'); ?>><?php _e('Viet Nam&nbsp;&nbsp;&nbsp;&nbsp;(Dong)&nbsp;&nbsp;&nbsp;&nbsp;12.345.679₫'); ?></option>
+<option value="85"<?php selected($options['op_currency'], '85'); ?>><?php _e('Yemen&nbsp;&nbsp;&nbsp;&nbsp;(Yemeni Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99'); ?></option>
+<option value="101"<?php selected($options['op_currency'], '101'); ?>><?php _e('Zimbabwe&nbsp;&nbsp;&nbsp;&nbsp;(ZWL)&nbsp;&nbsp;&nbsp;&nbsp;ZWL12,345,678.99'); ?></option>
+	</select>
+		</p>
+	<p>When a user first visits your site, the calculator will use the browser's currency and number formatting conventions. If you wish, you may override the calculator and set a default currency. The user will have the ability to override either setting.
+	</p>
+
+		<!--[KT] 02/05/2020 new options-->
+		<p>
+				<!--select default date format-->
+				<label for="fcautocalc-op_date_mask"><?php _e( 'Set a date format convention?:' ); ?>
+				<select name="fcautocalc-op_date_mask" id="fcautocalc-op_date_mask" class="widefat">
+		<option value="999"<?php selected($options['op_date_mask'], '999'); ?>><?php _e('Use visitor\'s browser\'s settings to set date format - do not override.'); ?></option>
+		<option value="0"<?php selected($options['op_date_mask'], '0'); ?>><?php _e('MM/DD/YYYY'); ?></option>
+		<option value="1"<?php selected($options['op_date_mask'], '1'); ?>><?php _e('DD/MM/YYYY'); ?></option>
+		<option value="2"<?php selected($options['op_date_mask'], '2'); ?>><?php _e('YYYY-MM-DD'); ?></option>
+		<option value="3"<?php selected($options['op_date_mask'], '3'); ?>><?php _e('DD.MM.YYYY'); ?></option>
+		<option value="4"<?php selected($options['op_date_mask'], '4'); ?>><?php _e('DD-MM-YYYY'); ?></option>
+		<option value="5"<?php selected($options['op_date_mask'], '5'); ?>><?php _e('YYYY.MM.DD'); ?></option>
+		<option value="6"<?php selected($options['op_date_mask'], '6'); ?>><?php _e('YYYY/MM/DD'); ?></option>
+	</select>
+	</p>
+
+	<p>When a user first visits your site, the calculator will use the browser's date conventions to set the date format. If you wish, you may override the calculator and set a default format. The user will have the ability to override either setting.</p>
 
 
 		<p>

@@ -1,6 +1,6 @@
 /*!
  * Style sheet for financial-calculators.com WordPress Plugins
- * (c) 2018 Pine Grove Software, LLC
+ * (c) 2020 Pine Grove Software, LLC
  * Licensed under GPL (https://www.gnu.org/licenses/gpl-3.0.en.html)
  * portions copyright as noted.
  */
@@ -240,7 +240,7 @@ form.financial-calculators [hidden] {
   z-index: 1070;
   display: block;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -254,7 +254,7 @@ form.financial-calculators [hidden] {
   word-spacing: normal;
   white-space: normal;
   line-break: auto;
-  font-size: 0.875rem;
+  font-size: 12px;
   word-wrap: break-word;
   opacity: 0;
 }
@@ -310,7 +310,7 @@ form.financial-calculators [hidden] {
 .bs-tooltip-auto[x-placement^="right"] .arrow::before {
   right: 0;
   border-width: 0.4rem 0.4rem 0.4rem 0;
-  border-right-color: #000;
+  border-right-color: #303e64;
 }
 
 .bs-tooltip-bottom,
@@ -346,7 +346,7 @@ form.financial-calculators [hidden] {
 .bs-tooltip-auto[x-placement^="left"] .arrow::before {
   left: 0;
   border-width: 0.4rem 0 0.4rem 0.4rem;
-  border-left-color: #000;
+  border-left-color: #303e64;
 }
 
 .tooltip-inner {
@@ -354,7 +354,7 @@ form.financial-calculators [hidden] {
   padding: 0.25rem 0.5rem;
   color: #fff;
   text-align: center;
-  background-color: #000;
+  background-color: #303e64;
   border-radius: 0.25rem;
 }
 
@@ -600,6 +600,16 @@ form.financial-calculators {
 */
 }
 
+.fc-modals > .modal h4,
+form.financial-calculators h4 {
+  font-size: 18px;
+}
+
+.fc-modals > .modal .text-center,
+form.financial-calculators .text-center {
+  text-align: center;
+}
+
 .fc-modals > .modal .calc-control,
 form.financial-calculators .calc-control {
   font-family: 'Source Code Pro', 'Courier New', monospace;
@@ -614,9 +624,9 @@ form.financial-calculators .calc-name {
 
 .fc-modals > .modal .btn,
 form.financial-calculators .btn {
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   cursor: pointer;
   margin-bottom: 0;
-  font-weight: 600;
   font-weight: normal;
   text-align: center;
   vertical-align: middle;
@@ -714,6 +724,11 @@ form.financial-calculators {
   /* for both checkboxes & radio buttons */
 }
 
+form.financial-calculators a, form.financial-calculators a:hover {
+  color: #333;
+  text-decoration: none;
+}
+
 form.financial-calculators input {
   overflow: visible;
 }
@@ -763,15 +778,10 @@ form.financial-calculators .label {
   display: inline-block;
   cursor: default;
   color: inherit;
-  font-size: 0.875rem;
   font-weight: normal;
+  font-style: normal;
   text-align: left;
-}
-
-@media (min-width: 576px) {
-  form.financial-calculators .label {
-    font-size: inherit;
-  }
+  font-size: 16px;
 }
 
 form.financial-calculators .label.label-sm {
@@ -863,7 +873,7 @@ form.financial-calculators .calc-footer {
   border-top: 1px solid #dfdfdf;
   margin: 0 auto;
   line-height: 1.9rem;
-  font-size: 0.9rem;
+  font-size: 12px;
   cursor: default;
   width: 100%;
 }
@@ -876,22 +886,16 @@ form.financial-calculators .localization {
   cursor: pointer;
 }
 
-form.financial-calculators .cr,
-form.financial-calculators .localization {
+form.financial-calculators .cr {
   display: inline-block;
-  width: 100%;
-  text-align: center;
+  width: 69.5%;
+  text-align: left;
 }
 
-@media (min-width: 576px) {
-  form.financial-calculators .cr {
-    width: 70%;
-    text-align: left;
-  }
-  form.financial-calculators .localization {
-    width: 30%;
-    text-align: right;
-  }
+form.financial-calculators .localization {
+  display: inline-block;
+  width: 29.5%;
+  text-align: right;
 }
 
 form.financial-calculators .nav-tabs .nav-link.active,
@@ -904,16 +908,6 @@ form.financial-calculators .nav-tabs .nav-item.show .nav-link {
 form.financial-calculators .nav-tabs .nav-link:hover,
 form.financial-calculators .nav-tabs .nav-link:focus {
   border-color: #dfdfdf #dfdfdf #dee2e6;
-}
-
-form.financial-calculators a.nav-link:hover:not(.active) {
-  text-decoration: underline;
-  display: block;
-}
-
-form.financial-calculators a.nav-link.active:hover {
-  text-decoration: none;
-  cursor: default;
 }
 
 .tiny > form.financial-calculators {
@@ -940,6 +934,10 @@ form.financial-calculators a.nav-link.active:hover {
 
 .tiny > form.financial-calculators .calc-control {
   padding: 3px 8px;
+}
+
+.tiny > form.financial-calculators .calc-footer {
+  font-size: 9px;
 }
 
 .calc-wrap.tiny .zoomer {
@@ -1301,12 +1299,17 @@ form.financial-calculators a.nav-link.active:hover {
   margin-right: auto;
 }
 
-.calculator .bar {
+.calculator > .bar {
   width: 80%;
   margin: 20px auto;
   border: none;
   height: 2px;
-  background-color: #dfdfdf;
+  background-color: #dfdfdf !important;
+  background-image: none;
+}
+
+.calculator > .bar::after, .calculator > .bar::before {
+  background: transparent;
 }
 
 .calculator.wide {
@@ -1566,3 +1569,4 @@ form.financial-calculators a.nav-link.active:hover {
   color: #333;
   font-family: "Source Code Pro", monospace;
 }
+/*# sourceMappingURL=fin-calc-widgets.css.map */

@@ -1,3 +1,10 @@
+
+<!--pass website's default currency selection and / or date mask for JavaScript access-->
+<div style="position:absolute; left:-999px; top:-999px">
+<input type="text" id="currency-al" value=<?php echo $currency ?>>
+<input type="text" id="date_mask-al" value=<?php echo $date_mask ?>>
+</div>
+
 <?php
 
 // default max-width: 440px, medium: 340px, small: 290px, tiny: 150px
@@ -19,7 +26,7 @@ if (strtolower($size) == 'tiny'){
 
 
 
-<!-- Copyright 2016 financial-calculators.com -->
+<!-- Copyright 2020 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap tiny">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -29,32 +36,33 @@ if (strtolower($size) == 'tiny'){
 
 		<!-- calculator title -->
 		<!--auto loan calculator-->
-		<!--			<div class="calc-name"><?php // echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">' . $title . '</a>' : $title) ?></div>-->
-
 		<div class="calc-name">
-			<?php echo $title ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="follow link for a more flexible version of this calculator">' . $title . '</a>' : $title) ?>
 		</div>
+
+		<!--no backlink option-->
+		<!-- <div class="calc-name"><?php // echo $title ?></div> -->
 
 		<!-- start calculator inputs -->
 
 		<div class="control-group">
 			<label class="label" for="edPrice-al">Price of Car?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al">Amount of Loan?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -66,7 +74,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Months? (#):</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -74,7 +82,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al">Annual Interest Rate?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -97,7 +105,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Monthly Payment:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -105,7 +113,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Down Payment Pct.:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -113,14 +121,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Total Interest:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label">Total P &amp; I:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -171,7 +179,7 @@ if (strtolower($size) == 'tiny'){
 <?php
 } elseif(strtolower($size) == "small"){
 ?>
-<!-- Copyright 2016 financial-calculators.com -->
+<!-- Copyright 2020 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap small">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -181,7 +189,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo $title ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="goto financial-calculators.com for a more feature rich version">' . $title . '</a>' : $title) ?>
 		</div>
 
 		<!-- start calculator inputs -->
@@ -189,21 +197,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al">Price of Car?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al">Loan Amount?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -215,7 +223,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Months? (#):</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -223,7 +231,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al">Interest Rate?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -246,7 +254,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Payment Amount:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -254,7 +262,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Down Payment Pct:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -262,14 +270,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Total Interest:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label">Total P &amp; I:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -317,7 +325,7 @@ if (strtolower($size) == 'tiny'){
 <?php
 } elseif(strtolower($size) == "medium"){
 ?>
-<!-- Copyright 2016 financial-calculators.com -->
+<!-- Copyright 2020 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap medium">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -328,7 +336,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo $title ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="here is a more advanced edition of this calculator">' . $title . '</a>' : $title) ?>
 		</div>
 
 
@@ -336,21 +344,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al">Price of Auto?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al">Amount of Loan?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -362,7 +370,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Number of Months?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -370,7 +378,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al">Annual Interest Rate?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -394,7 +402,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Payment Amount:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -402,7 +410,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Down Payment Pct.:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -410,14 +418,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Total Interest:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label">Total P &amp; I:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -464,7 +472,7 @@ if (strtolower($size) == 'tiny'){
 ?>
 
 <!-- default size - large -->
-<!-- Copyright 2016 financial-calculators.com -->
+<!-- Copyright 2020 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap large">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -475,7 +483,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo $title ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="here is an enhanced auto calculator by financial-calculators.com">' . $title . '</a>' : $title) ?>
 		</div>
 
 
@@ -484,21 +492,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al">Price of Car?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment Amount?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al">Amount of Loan?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -510,7 +518,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Number of Months? (#):</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -518,7 +526,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al">Annual Interest Rate?:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -543,7 +551,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Payment Amount:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -551,7 +559,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Down Payment Percent:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -559,14 +567,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label">Total Interest:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label">Total Principal &amp; Interest:</label>
 			<div class="wrapper">
-				<input type="text" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -661,92 +669,141 @@ if (strtolower($intl_conventions) == 'yes'){
 					<div class="modal-group modal-group-narrow">
 						<form class="financial-calculators tail-md">
 
-							<div class="control-group">
-								<div class="control-group-inside">
-									<label class="label" for="ccyUSD">
-										<input type="radio" name="ccy_grp" id="ccyUSD">$1,234.56</label>
-								</div>
-								<div class="control-group-inside">
-									<label class="label" for="ccyUSD2">
-										<input type="radio" name="ccy_grp" id="ccyUSD2">$1.234,56</label>
-								</div>
-							</div>
+<div class="control-group tail-lg">
+	<select name="ccy-select" id="ccy-select" class="calc-control">
+		<option value="59">Albania&nbsp;&nbsp;&nbsp;&nbsp;(Lek)&nbsp;&nbsp;&nbsp;&nbsp;Lek12,345,678.99</option>
+		<option value="90">Algeria&nbsp;&nbsp;&nbsp;&nbsp;(Algerian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;DZD12,345,678.99</option>
+		<option value="36">Argentina&nbsp;&nbsp;&nbsp;&nbsp;(Argentine Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99</option>
+		<option value="88">Armenia&nbsp;&nbsp;&nbsp;&nbsp;(Armenian Dram)&nbsp;&nbsp;&nbsp;&nbsp;AMD12,345,678.99</option>
+		<option value="49">Australia&nbsp;&nbsp;&nbsp;&nbsp;(Australian Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="43">Austria&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99</option>
+		<option value="84">Azerbaijan&nbsp;&nbsp;&nbsp;&nbsp;(Manat)&nbsp;&nbsp;&nbsp;&nbsp;₼12,345,678.99</option>
+		<option value="89">Bahrain&nbsp;&nbsp;&nbsp;&nbsp;(Bahraini Dinar)&nbsp;&nbsp;&nbsp;&nbsp;BHD12,345,678.994</option>
+		<option value="54">Belarus&nbsp;&nbsp;&nbsp;&nbsp;(Ruble)&nbsp;&nbsp;&nbsp;&nbsp;Br12,345,678.99</option>
+		<option value="18">Belgium&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="42">Belgium&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99</option>
+		<option value="53">Belize&nbsp;&nbsp;&nbsp;&nbsp;(Belize Dollar)&nbsp;&nbsp;&nbsp;&nbsp;BZ$12,345,678.99</option>
+		<option value="38">Bolivia&nbsp;&nbsp;&nbsp;&nbsp;(Boliviano)&nbsp;&nbsp;&nbsp;&nbsp;$b12.345.678,99</option>
+		<option value="28">Bosnia/Herzegovina&nbsp;&nbsp;&nbsp;&nbsp;(Mark)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99KM</option>
+		<option value="40">Brazil&nbsp;&nbsp;&nbsp;&nbsp;(Brazilian Real)&nbsp;&nbsp;&nbsp;&nbsp;R$12.345.678,99</option>
+		<option value="49">Brunei&nbsp;&nbsp;&nbsp;&nbsp;(Brunei Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="27">Bulgaria&nbsp;&nbsp;&nbsp;&nbsp;(Bulgarian Lev)&nbsp;&nbsp;&nbsp;&nbsp;12345678,99лв</option>
+		<option value="50">Canada&nbsp;&nbsp;&nbsp;&nbsp;(Canadian Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="13">Canada&nbsp;&nbsp;&nbsp;&nbsp;(Canadian Dollar)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99$</option>
+		<option value="35">Chile&nbsp;&nbsp;&nbsp;&nbsp;(Chilean Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.679</option>
+		<option value="73">China&nbsp;&nbsp;&nbsp;&nbsp;(Yuan Renminbi)&nbsp;&nbsp;&nbsp;&nbsp;¥12,345,678.99</option>
+		<option value="36">Colombia&nbsp;&nbsp;&nbsp;&nbsp;(Colombian Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99</option>
+		<option value="26">Costa Rica&nbsp;&nbsp;&nbsp;&nbsp;(Colon)&nbsp;&nbsp;&nbsp;&nbsp;₡12 345 678,99</option>
+		<option value="29">Croatia&nbsp;&nbsp;&nbsp;&nbsp;(Kuna)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99kn</option>
+		<option value="15">Czechia&nbsp;&nbsp;&nbsp;&nbsp;(Czech Koruna)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99Kč</option>
+		<option value="30">Denmark&nbsp;&nbsp;&nbsp;&nbsp;(Danish Krone)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99kr</option>
+		<option value="63">Dominican Republic&nbsp;&nbsp;&nbsp;&nbsp;(DR Peso)&nbsp;&nbsp;&nbsp;&nbsp;RD$1,234.99</option>
+		<option value="36">Ecuador&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99</option>
+		<option value="70">Egypt&nbsp;&nbsp;&nbsp;&nbsp;(Egyptian Pound)&nbsp;&nbsp;&nbsp;&nbsp;£12,345,678.99</option>
+		<option value="49">El Salvador&nbsp;&nbsp;&nbsp;&nbsp;(El Salvador Colon)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="20">Estonia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="68">Faroe Islands&nbsp;&nbsp;&nbsp;&nbsp;(Danish Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,678.99</option>
+		<option value="20">Finland&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="18">France&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="91">Georgia&nbsp;&nbsp;&nbsp;&nbsp;(Lari)&nbsp;&nbsp;&nbsp;&nbsp;GEL12,345,678.99</option>
+		<option value="34">Germany&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="33">Greece&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="61">Guatemala&nbsp;&nbsp;&nbsp;&nbsp;(Quetzal)&nbsp;&nbsp;&nbsp;&nbsp;Q12,345,678.99</option>
+		<option value="58">Honduras&nbsp;&nbsp;&nbsp;&nbsp;(Lempira)&nbsp;&nbsp;&nbsp;&nbsp;L12,345,678.99</option>
+		<option value="56">Hong Kong&nbsp;&nbsp;&nbsp;&nbsp;(HK Dollar)&nbsp;&nbsp;&nbsp;&nbsp;HK$12,345,678.99</option>
+		<option value="14">Hungary&nbsp;&nbsp;&nbsp;&nbsp;(Forint)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99Ft</option>
+		<option value="67">Iceland&nbsp;&nbsp;&nbsp;&nbsp;(Iceland Krona)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,679</option>
+		<option value="83">India&nbsp;&nbsp;&nbsp;&nbsp;(Indian Rupee)&nbsp;&nbsp;&nbsp;&nbsp;₹1,23,45,678.99</option>
+		<option value="41">Indonesia&nbsp;&nbsp;&nbsp;&nbsp;(Rupiah)&nbsp;&nbsp;&nbsp;&nbsp;Rp12.345.678,99</option>
+		<option value="85">Iran&nbsp;&nbsp;&nbsp;&nbsp;(Iranian Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99</option>
+		<option value="92">Iraq&nbsp;&nbsp;&nbsp;&nbsp;(Iraqi Dinar)&nbsp;&nbsp;&nbsp;&nbsp;IQD12,345,678.994</option>
+		<option value="80">Ireland&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12,345,678.99</option>
+		<option value="78">Israel&nbsp;&nbsp;&nbsp;&nbsp;(Sheqel)&nbsp;&nbsp;&nbsp;&nbsp;₪12,345,678.99</option>
+		<option value="33">Italy&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="57">Jamaica&nbsp;&nbsp;&nbsp;&nbsp;(Jamaican Dollar)&nbsp;&nbsp;&nbsp;&nbsp;J$12,345,678.99</option>
+		<option value="72">Japan&nbsp;&nbsp;&nbsp;&nbsp;(Yen)&nbsp;&nbsp;&nbsp;&nbsp;¥12,345,679</option>
+		<option value="93">Jordan&nbsp;&nbsp;&nbsp;&nbsp;(Jordanian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;JOD12,345,678.994</option>
+		<option value="74">Kazakhstan&nbsp;&nbsp;&nbsp;&nbsp;(Tenge)&nbsp;&nbsp;&nbsp;&nbsp;лв12,345,678.99</option>
+		<option value="94">Kenya&nbsp;&nbsp;&nbsp;&nbsp;(Kenyan Shilling)&nbsp;&nbsp;&nbsp;&nbsp;KES12,345,678.99</option>
+		<option value="77">Korea (South)&nbsp;&nbsp;&nbsp;&nbsp;(Won)&nbsp;&nbsp;&nbsp;&nbsp;₩12,345,679</option>
+		<option value="95">Kuwait&nbsp;&nbsp;&nbsp;&nbsp;(Kuwaiti Dinar)&nbsp;&nbsp;&nbsp;&nbsp;KWD12,345,678.994</option>
+		<option value="74">Kyrgyzstan&nbsp;&nbsp;&nbsp;&nbsp;(Som)&nbsp;&nbsp;&nbsp;&nbsp;лв12,345,678.99</option>
+		<option value="21">Latvia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="70">Lebanon&nbsp;&nbsp;&nbsp;&nbsp;(Lebanese Pound)&nbsp;&nbsp;&nbsp;&nbsp;£12,345,678.99</option>
+		<option value="96">Libya&nbsp;&nbsp;&nbsp;&nbsp;(Libyan Dinar)&nbsp;&nbsp;&nbsp;&nbsp;LYD12,345,678.994</option>
+		<option value="103">Liechtenstein&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;CHF12’345’678.99</option>
+		<option value="19">Lithuania&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="34">Luxembourg&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="33">Luxembourg&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="98">Macao&nbsp;&nbsp;&nbsp;&nbsp;(Pataca)&nbsp;&nbsp;&nbsp;&nbsp;MOP12,345,678.99</option>
+		<option value="64">Malaysia&nbsp;&nbsp;&nbsp;&nbsp;(Ringgit)&nbsp;&nbsp;&nbsp;&nbsp;RM12,345,678.99</option>
+		<option value="99">Maldives&nbsp;&nbsp;&nbsp;&nbsp;(Rufiyaa)&nbsp;&nbsp;&nbsp;&nbsp;MVR12,345,678.99</option>
+		<option value="79">Malta&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12,345,678.99</option>
+		<option value="49">Mexico&nbsp;&nbsp;&nbsp;&nbsp;(Mexican Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="18">Monaco&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="81">Mongolia&nbsp;&nbsp;&nbsp;&nbsp;(Tugrik)&nbsp;&nbsp;&nbsp;&nbsp;₮12,345,678.99</option>
+		<option value="97">Morocco&nbsp;&nbsp;&nbsp;&nbsp;(Dirham)&nbsp;&nbsp;&nbsp;&nbsp;MAD12,345,678.99</option>
+		<option value="44">Netherlands&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99</option>
+		<option value="49">New Zealand&nbsp;&nbsp;&nbsp;&nbsp;(NZ Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="55">Nicaragua&nbsp;&nbsp;&nbsp;&nbsp;(Cordoba Oro)&nbsp;&nbsp;&nbsp;&nbsp;C$12,345,678.99</option>
+		<option value="25">Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12 345 678,99</option>
+		<option value="68">Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,678.99</option>
+		<option value="86">Oman&nbsp;&nbsp;&nbsp;&nbsp;(Rial Omani)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.994</option>
+		<option value="76">Pakistan&nbsp;&nbsp;&nbsp;&nbsp;(Pakistan Rupee)&nbsp;&nbsp;&nbsp;&nbsp;₨12,345,678.99</option>
+		<option value="52">Panama&nbsp;&nbsp;&nbsp;&nbsp;(Balboa)&nbsp;&nbsp;&nbsp;&nbsp;B/.12,345,678.99</option>
+		<option value="39">Paraguay&nbsp;&nbsp;&nbsp;&nbsp;(Guarani)&nbsp;&nbsp;&nbsp;&nbsp;Gs12.345.679</option>
+		<option value="65">Peru&nbsp;&nbsp;&nbsp;&nbsp;(Sol)&nbsp;&nbsp;&nbsp;&nbsp;S/.12,345,678.99</option>
+		<option value="82">Philippines&nbsp;&nbsp;&nbsp;&nbsp;(Philippine Peso)&nbsp;&nbsp;&nbsp;&nbsp;₱12,345,678.99</option>
+		<option value="17">Poland&nbsp;&nbsp;&nbsp;&nbsp;(Zloty)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99zł</option>
+		<option value="18">Portugal&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="48">Puerto Rico&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="85">Qatar&nbsp;&nbsp;&nbsp;&nbsp;(Qatari Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99</option>
+		<option value="31">Romania&nbsp;&nbsp;&nbsp;&nbsp;(Romanian Leu)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99lei</option>
+		<option value="23">Russian Federation&nbsp;&nbsp;&nbsp;&nbsp;(Ruble)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99₽</option>
+		<option value="85">Saudi Arabia&nbsp;&nbsp;&nbsp;&nbsp;(Saudi Riyal)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99</option>
+		<option value="51">Singapore&nbsp;&nbsp;&nbsp;&nbsp;(Singapore Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="20">Slovakia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€</option>
+		<option value="34">Slovenia&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="62">South Africa&nbsp;&nbsp;&nbsp;&nbsp;(Rand)&nbsp;&nbsp;&nbsp;&nbsp;R12,345,678.99</option>
+		<option value="62">South Africa&nbsp;&nbsp;&nbsp;&nbsp;(Rand)&nbsp;&nbsp;&nbsp;&nbsp;R12 345 678,99</option>
+		<option value="33">Spain&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99€</option>
+		<option value="16">Sweden&nbsp;&nbsp;&nbsp;&nbsp;(Swedish Krona)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99kr</option>
+		<option value="103">Switzerland&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;CHF12’345’678.99</option>
+		<option value="47">Switzerland&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678.99CHF</option>
+		<option value="102">Switzerland&nbsp;&nbsp;&nbsp;&nbsp;(Swiss Franc)&nbsp;&nbsp;&nbsp;&nbsp;CHF12’345’678.99</option>
+		<option value="">Syrian Arab Republic&nbsp;&nbsp;&nbsp;&nbsp;(SYP)&nbsp;&nbsp;&nbsp;&nbsp;SYP 12,345,679</option>
+		<option value="60">Taiwan&nbsp;&nbsp;&nbsp;&nbsp;(Taiwan Dollar)&nbsp;&nbsp;&nbsp;&nbsp;NT$12,345,678.99</option>
+		<option value="75">Thailand&nbsp;&nbsp;&nbsp;&nbsp;(Baht)&nbsp;&nbsp;&nbsp;&nbsp;฿12,345,678.99</option>
+		<option value="66">Trinidad & Tobago&nbsp;&nbsp;&nbsp;&nbsp;(T/T Dollar)&nbsp;&nbsp;&nbsp;&nbsp;TT$1,234.99</option>
+		<option value="100">Tunisia&nbsp;&nbsp;&nbsp;&nbsp;(Tunisian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;TND12,345,678.994</option>
+		<option value="45">Turkey&nbsp;&nbsp;&nbsp;&nbsp;(Turkish Lira)&nbsp;&nbsp;&nbsp;&nbsp;₺12.345.678,99</option>
+		<option value="22">Ukraine&nbsp;&nbsp;&nbsp;&nbsp;(Hryvnia)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99₴</option>
+		<option value="87">United Arab Emirates&nbsp;&nbsp;&nbsp;&nbsp;(UAE Dirham)&nbsp;&nbsp;&nbsp;&nbsp;AED12,345,678.99</option>
+		<option value="71">United Kingdom&nbsp;&nbsp;&nbsp;&nbsp;(GBP)&nbsp;&nbsp;&nbsp;&nbsp;£12,345,678.99</option>
+		<option value="48">United States&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
+		<option value="37">Uruguay&nbsp;&nbsp;&nbsp;&nbsp;(Peso Uruguayo)&nbsp;&nbsp;&nbsp;&nbsp;$U12.345.678,99</option>
+		<option value="74">Uzbekistan&nbsp;&nbsp;&nbsp;&nbsp;(Uzbekistan Sum)&nbsp;&nbsp;&nbsp;&nbsp;лв12,345,678.99</option>
+		<option value="46">Venezuela&nbsp;&nbsp;&nbsp;&nbsp;(Bolívar Soberano)&nbsp;&nbsp;&nbsp;&nbsp;VES12.345.678,99</option>
+		<option value="32">Viet Nam&nbsp;&nbsp;&nbsp;&nbsp;(Dong)&nbsp;&nbsp;&nbsp;&nbsp;12.345.679₫</option>
+		<option value="85">Yemen&nbsp;&nbsp;&nbsp;&nbsp;(Yemeni Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99</option>
+		<option value="101">Zimbabwe&nbsp;&nbsp;&nbsp;&nbsp;(ZWL)&nbsp;&nbsp;&nbsp;&nbsp;ZWL12,345,678.99</option>
 
-							<div class="control-group">
-								<div class="control-group-inside">
-									<label class="label" for="ccyGBH">
-										<input type="radio" name="ccy_grp" id="ccyGBH">£1,234.56</label>
-								</div>
-								<div class="control-group-inside">
-									<label class="label" for="ccyNone">
-										<input type="radio" name="ccy_grp" id="ccyNone">1,234.56</label>
-								</div>
-							</div>
+	</select>
+</div>
 
-							<div class="control-group">
-								<div class="control-group-inside">
-									<label class="label" for="ccyEUR1">
-										<input type="radio" name="ccy_grp" id="ccyEUR1">€1,234.56</label>
-								</div>
-								<div class="control-group-inside">
-									<label class="label" for="ccyEUR2">
-										<input type="radio" name="ccy_grp" id="ccyEUR2">€1.234,56</label>
-								</div>
-							</div>
 
-							<div class="control-group">
-								<div class="control-group-inside">
-									<label class="label" for="ccyEUR3">
-										<input type="radio" name="ccy_grp" id="ccyEUR3">1
-										234,56 €</label>
-								</div>
-								<div class="control-group-inside">
-									<label class="label" for="ccyEUR4">
-										<input type="radio" name="ccy_grp" id="ccyEUR4">1.234,56
-										€</label>
-								</div>
-							</div>
 
-							<div class="control-group">
-								<div class="control-group-inside">
-									<label class="label" for="ccyRND">
-										<input type="radio" name="ccy_grp" id="ccyRND">R1
-										234.56</label>
-								</div>
-								<div class="control-group-inside">
-									<label class="label" for="ccyNOK">
-										<input type="radio" name="ccy_grp" id="ccyNOK">kr1
-										234,56</label>
-								</div>
-							</div>
-
-							<div class="control-group">
-								<div class="control-group-inside">
-									<label class="label" for="ccyNGN">
-										<input type="radio" name="ccy_grp" id="ccyNGN">₦1,234.56</label>
-								</div>
-								<div class="control-group-inside">
-									<label class="label" for="ccyTHB">
-										<input type="radio" name="ccy_grp" id="ccyTHB">฿1,234.56</label>
-								</div>
-							</div>
-							<!-- when odd number of currencies, fill right column -->
-							<!-- <label class="label">&nbsp;</label> -->
-
-							<hr>
-
-							<div class="control-group">
-								<label class="label" for="MMDDYY">
-									<input type="radio" name="date_grp" id="MMDDYY">mm/dd/yyyy</label>
-							</div>
-							<div class="control-group">
-								<label class="label" for="DDMMYY">
-									<input type="radio" name="date_grp" id="DDMMYY">dd/mm/yyyy</label>
-							</div>
-							<div class="control-group">
-								<label class="label" for="YYMMDD">
-									<input type="radio" name="date_grp" id="YYMMDD">yyyy-mm-dd</label>
-							</div>
+<div class="control-group">
+	<select name="date-select" id="date-select" class="calc-control">
+		<option value="0">MM/DD/YYYY</option>
+		<option value="1">DD/MM/YYYY</option>
+		<option value="4">DD-MM-YYYY</option>
+		<option value="3">DD.MM.YYYY</option>
+		<option value="2">YYYY-MM-DD</option>
+		<option value="5">YYYY.MM.DD</option>
+		<option value="6">YYYY/MM/DD</option>
+	</select>
+</div>
 
 						</form>
 					</div>

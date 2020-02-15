@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 2.9.0
-Tested up to: 5.1
-Stable tag: 1.3
+Tested up to: 5.3
+Stable tag: 1.4.0
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Calculates loan payment and downpayment or affordable car price. Prepares an amo
 
 == Description ==
 
- The FC Auto Loan Calculator calculates the monthly payment as well as the affordable car price, down payment required or the loan amount. It will create a detailed amortization schedule with date based payments as well as a set of colorful charts. A site's users can select their own currency and date convention used in loan schedule. Ideal if site attracts visitors from around the globe. Four predefined sizes or modify CSS file to customize size and colors. Supports touch and a responsive designed website. [Auto Loan Calculator Plugin](https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin) is based on and uses the code from my [Auto Loan Calculator](https://financial-calculator.com/auto-loan-calculator).
+ The FC Auto Loan Calculator calculates the monthly payment as well as the affordable car price, down payment required or the loan amount. It will create a detailed amortization schedule with date based payments as well as a set of colorful charts. A site's owner or users can select a currency and date convention used in loan schedule. Ideal if site attracts visitors from around the globe. Four predefined sizes or modify CSS file to customize size and colors. Supports touch and a responsive designed website. [Auto Loan Calculator Plugin](https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin) is based on and uses the code from my [Auto Loan Calculator](https://financial-calculator.com/auto-loan-calculator).
 
 *Rebranding with your site's brand name is supported and encouraged.*
 
@@ -46,13 +46,14 @@ __Shortcode parameters__
 	* sc_loan_amt=
 	* sc_n_months=
 	* sc_rate=
-
+	* sc_currency=
+	* sc_date_mask=
 
 Examples (1st includes all options):
 
-`[fcautoloanplugin sc_size="medium" sc_custom_style="No" sc_add_link="No" sc_brand_name="" sc_hide_resize="No" sc_price="35500.0" sc_dwn_pmt="4000.0" sc_loan_amt="0.0" sc_n_months="60" sc_rate="5.5"]`
+`[fcautoloanplugin sc_size="medium" sc_custom_style="No" sc_add_link="No" sc_brand_name="" sc_hide_resize="No" sc_price="35500.0" sc_dwn_pmt="4000.0" sc_loan_amt="0.0" sc_n_months="60" sc_rate="5.5" sc_currency="83" sc_date_mask="2"]`
 
-`[fcautoloanplugin sc_size="small" sc_custom_style="Yes" sc_hide_resize="Yes"]`
+`[fcautoloanplugin sc_size="small" sc_custom_style="Yes" sc_hide_resize="Yes" sc_currency="83" sc_date_mask="2"]`
 
 `[fcautoloanplugin sc_custom_style="No" sc_add_link="Yes" sc_brand_name="Friendly Auto Dealer" sc_hide_resize="Yes" sc_price="27500" sc_dwn_pmt="2000.0" sc_loan_amt="0.0" sc_n_months="48" sc_rate="5.5"]`
 
@@ -69,23 +70,32 @@ Valid values for options are the same as the shortcode above.
 			'op_dwn_pmt' => "3500.0",
 			'op_loan_amt' => "0.00",
 			'op_n_months' => "60",
-			'op_rate' => "5.5")); ?>
+			'op_rate' => "5.5",
+			'op_currency' => "999",
+			'op_date_mask' => "999"
+			)); ?>
 
 *Notes:*
 
-1. If you want to add your brand to the calculator, the	*_add_link option must be set to "Yes" (i.e. create a subtle follow link to financial-calculators.com).
+1. If you want to add your brand to the calculator, the	*_add_link option must be set to "Yes" (i.e. creates a subtle follow link to financial-calculators.com).
 1. When branding, the brand name will be added before "Auto Loan Calculator".
 1. If _custom_style is set to "Yes", the plugin will load fin-calc-widgets-custom.css located in the plugin's CSS folder.
 If you set the option to "Yes" without making any changes, the calculator will change to a horrendous red which indicates the custom css is being used.
 1. The plugin is built and tested on HTML5/CSS3 pages.
 1. size (max-width): large: 440px, medium: 340px, small: 290px, tiny: 150px
-1. The modal dialog that allows users to select a default currency and date format is NOT compatible with some other dialogs. If you have a modeal on the webpage you want to install this calculator on, either your modal or the calculator's modal may not work.
+1. The modal dialog that allows users to select a default currency and date format is NOT compatible with some other dialogs. If you have a modal on the webpage you want to install this calculator on, either your modal or the calculator's modal may not work. Please test.
+1. Website developers can set a default currency sign and preferred date format by setting <op/sc>_currency and <op/sc>_date_mask respectively. Set one or both to an integer value. For the list of integers to support 90 plus currency symbols and 6 date format options, see the file __currency_and_date_conventions.txt__ in the plugin's root folder. (examples: United States, US Dollar: $12,345,678.99 = 48 or India, Indian Rupee: ₹1,23,45,678.99 = 83)
+
+*Enhanced Internationalization*
+
+New: Support for over 90 currency signs (using appropriate nummber formatting conventions) and 6 date formats (mm/dd/yyyy, dd/mm/yyyy, yyyy.mm.dd etc.). If neither the website developer or the user makes a selection, the calculator will read the browser's default currency and date options and automatically use them. Without doing anything, a website visitor from Japan visiting a website hosted in France will initially see a floating yen sign. The website developer can easily override this default behavior by setting either shortcodes or function options. The user (if the website designer keeps the feature enabled) can override both and select a currency and date format.
 
 *Roadmap:*
 
 1. Redesign that allows multiple calculators to work on the same web page - completed v.1.2.0.
-1. Allow website owner to select a default currency and date format. (This can now be done by patching the code - contact me.)
-1. Give website owners the ability to not let their visitors change the default date format or currency.
+1. Allow website owner to select a default currency and date format - completed v.1.4.0
+1. Give website owners the ability to not let their visitors change the default date format or currency - completed v.1.3.0
+1. Give website owners an easy way to translate the visible text to another language.
 	
 Contact me if you would like to help test any of these new features.
 
@@ -121,7 +131,7 @@ Yes. 100% of the plugin is installed on your server. There are no external depen
 
 __Does the plugin include any backlinks?__
 
-No, not by default. If you decide to brand the calculator with your brand and / or set the *add_link* option to *Yes*, one discreet link is added to my site. (User will not know there is a link unless their mouse passes over it.) The link is around the copyright in the lower left. :)
+No, not by default. If you decide to brand the calculator with your brand and / or set the *add_link* option to *Yes*, two discreet links are added to my site. (User will not know there are links unless their mouse passes over them.) The links are around the copyright in the lower left, and the title.
 
 __Is the calculator plugin responsive?__
 
@@ -129,7 +139,7 @@ Yes. In fact, I use it on a Bootstrap responsive site.
 
 __Does the calculator support touch devices?__
 
-Yes. Users use the calculator with all types of devices.
+Yes. Users use the calculator with all types of devices. (A previous issue with some Android devices is fixed.)
 
 __Do you offer other calculator plugins?__
 
@@ -149,6 +159,16 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.4.0 =
+* Added currency sign support for 80 plus additional currencies.
+* Added three additional date styles.
+* Now the first time a visitor tries the calculator, the calculator will detect their browser's currency symbol and date style and use them.
+* Website owner has the ability to set a preferred currency sign and date format for all first time visitors.
+* Website owner can give the visitor an option to select their preferred currency symbol and date format.
+* IMPROVEMENT: on mobile devices calculator opens numeric keyboard by default.
+* UPDATE: some layout and style settings
+* BUG FIX: Fixed an input issue on Android devices that required a long press to input numbers for some Android users.
+
 = 1.3.1 =
 * Changelog tweak.
 
@@ -179,7 +199,7 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 * Converted project to use a single file CSS regardless of calculator size selected. Single file will be compatible across all financial-calculator.com plugins so site owners can modify style once and copy to all other plugins.
 
 = 1.0 =
-*	First release
+* First release
 
 == Upgrade Notice ==
 No upgrades.

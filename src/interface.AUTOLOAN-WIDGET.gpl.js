@@ -1,10 +1,10 @@
 
-/*global alert: false, jQuery: false, GUI$: false */
+/*global jQuery: false, GUI$: false */
 /*jslint vars: true */
 
 
 /** 
-* @preserve Copyright 2018 Pine Grove Software, LLC
+* @preserve Copyright 2020 Pine Grove Software, LLC
 * financial-calculators.com
 * pine-grove.com
 * interface.AUTO-LOAN.js
@@ -43,10 +43,10 @@
 		numPmtsInput.setValue(numPmtsInput.getUSNumber());
 		rateInput.setValue(rateInput.getUSNumber());
 
-		document.getElementById("edPmt-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edDwnPmtPct-al").value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
-		document.getElementById("edInterest-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edTotalPI-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edPmt-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edDwnPmtPct-al').value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
+		document.getElementById('edInterest-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edTotalPI-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
 
 	} // initGUI
 
@@ -64,10 +64,10 @@
 		numPmtsInput.setValue(0);
 		rateInput.setValue(0.0);
 
-		document.getElementById("edPmt-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edDwnPmtPct-al").value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
-		document.getElementById("edInterest-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
-		document.getElementById("edTotalPI-al").value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edPmt-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edDwnPmtPct-al').value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
+		document.getElementById('edInterest-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edTotalPI-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
 
 	}
 
@@ -179,9 +179,9 @@
 
 		if (obj.cf !== 0) {
 			// these are approximate values - could calculate a complete schedule and pickup running totals after rounding
-			document.getElementById("edDwnPmtPct-al").value = GUI.formatLocalFloat(dwnPmtPct, GUI.rateConventions, 1);
-			document.getElementById("edInterest-al").value = GUI.formatLocalFloat((obj.n * Math.abs(obj.cf)) - obj.pv, GUI.moneyConventions, 2);
-			document.getElementById("edTotalPI-al").value = GUI.formatLocalFloat(obj.n * Math.abs(obj.cf), GUI.moneyConventions, 2);
+			document.getElementById('edDwnPmtPct-al').value = GUI.formatLocalFloat(dwnPmtPct, GUI.rateConventions, 1);
+			document.getElementById('edInterest-al').value = GUI.formatLocalFloat((obj.n * Math.abs(obj.cf)) - obj.pv, GUI.moneyConventions, 2);
+			document.getElementById('edTotalPI-al').value = GUI.formatLocalFloat(obj.n * Math.abs(obj.cf), GUI.moneyConventions, 2);
 		}
 
 	} // function calc()
@@ -189,26 +189,54 @@
 
 
 	$(document).ready(function () {
+
+		// If user has a ccy_format cookie, use its value first
+		// otherwise if website set default currency use it
+		// otherwise use currency determined by user's locale - previously initialized
+		var currency = parseInt(document.getElementById('currency-al').value, 10);
+		if (Cookies.get('ccy_format')) {
+			GUI.updateNumConventions(parseInt(Cookies.get('ccy_format'), 10));
+			// GUI.moneyConventions = new GUI.LocalConventions(parseInt(Cookies.get('ccy_format'), 10));
+			// // clones moneyConventions and sets ccy_r = '%'
+			// GUI.rateConventions = GUI.moneyConventions.rateConvention(); // clones currency conventions with'%' symbol
+			// GUI.numConventions = GUI.moneyConventions.numConvention(); // clones currency conventions without currency
+		} else if (currency !== undefined && currency !== null && typeof currency === 'number' && currency !== 999) {
+			GUI.updateNumConventions(currency);
+		}
+
+		// If user has a date_format cookie, use its value first
+		// otherwise if website set default date_mask use it
+		// otherwise use date_mask determined by user's locale - previously initialized
+		var date_mask = parseInt(document.getElementById('date_mask-al').value, 10);
+		if (Cookies.get('date_format')) {
+			GUI.dateConventions = new GUI.LocalDateConventions(parseInt(Cookies.get('date_format'), 10));
+		} else if (date_mask !== undefined && date_mask !== null && typeof date_mask === 'number' && date_mask !== 999) {
+			GUI.updateDateConventions(date_mask);
+		}
+
+
 		//
 		// initialize GUI controls & dialog / modal controls here
 		// attach
 		//
 
+		// only required on the financial-calculators.com site
 		// here for each comment reply link of WordPress
-		$('.comment-reply-link').addClass('btn btn-primary');
+		// $('.comment-reply-link').addClass('btn btn-primary');
 
 		// here for the submit button of the comment reply form
-		$('#submit').addClass('btn btn-primary');
+		// $('#submit').addClass('btn btn-primary');
 
 		// Style contact form submit button
-		$('.wpcf7-submit').addClass('btn btn-primary');
+		// $('.wpcf7-submit').addClass('btn btn-primary');
 
 		// Add thumbnail styling
-		$('.wp-caption').addClass('thumbnail');
+		// $('.wp-caption').addClass('thumbnail');
 
 		// Now we'll add some classes for the WordPress default widgets - let's go
 		// Add Bootstrap style for drop-downs
-		$('.postform').addClass('form-control');
+		// $('.postform').addClass('form-control');
+		// end: only required on the financial-calculators.com site
 
 		// main window
 		priceInput = new GUI.NE('edPrice-al', GUI.moneyConventions, 2);
