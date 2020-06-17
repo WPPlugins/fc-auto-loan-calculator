@@ -1,4 +1,4 @@
-/*global jQuery: false, LIB$: false */
+/*global LIB$: false */
 /*jslint vars: true */
 
 
@@ -8,11 +8,14 @@
 * interface.SHARED.js
 */
 
+// eslint-disable-next-line no-unused-vars
+var GUI$;
+
 /** 
 * @const 
 * @nocollapse
 */
-var GUI$ = (function ($, LIB) {
+GUI$ = (function ($, LIB) {
 	'use strict';
 
 	// object wrappers to expose shared constants, variables & routines
@@ -34,7 +37,12 @@ var GUI$ = (function ($, LIB) {
 	* Lightbox help event handler.
 	*/
 	GUI.show_help = function (helpDiv) {
-		$.featherlight(helpDiv, {beforeOpen: function () {$('body').css({'overflow-y' : 'hidden'}); }, afterClose : function () {$('body').css({'overflow-y': 'scroll'}); } });
+		$.featherlight(helpDiv, {beforeOpen: function () {
+			$('body').css({'overflow-y': 'hidden'}); 
+		},
+		afterClose: function () {
+			$('body').css({'overflow-y': 'scroll'}); 
+		}});
 		$('.featherlight-content').css('overflow-y', 'auto');
 	};
 
@@ -96,7 +104,7 @@ var GUI$ = (function ($, LIB) {
 	$('#CURRENCYDATE_save').click(function (e) {
 		e.preventDefault();
 
-		// console.log(document.getElementById('ccy-select').value);
+		// must pass numeric value - saves value to cookie
 		LIB.resetNumConventions(parseInt(document.getElementById('ccy-select').value, 10));
 		LIB.resetDateConventions(parseInt(document.getElementById('date-select').value, 10));
 

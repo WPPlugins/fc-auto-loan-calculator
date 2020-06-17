@@ -1,8 +1,7 @@
-
 <!--pass website's default currency selection and / or date mask for JavaScript access-->
 <div style="position:absolute; left:-999px; top:-999px">
-<input type="text" id="currency-al" value=<?php echo $currency ?>>
-<input type="text" id="date_mask-al" value=<?php echo $date_mask ?>>
+	<input type="text" id="currency-al" value=<?php echo $currency ?>>
+	<input type="text" id="date_mask-al" value=<?php echo $date_mask ?>>
 </div>
 
 <?php
@@ -55,7 +54,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment?:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16"
+					value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
@@ -74,7 +74,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Months? (#):</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16"
+					value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -139,14 +140,20 @@ if (strtolower($size) == 'tiny'){
 		<!--buttons small-->
 		<div class="btn-group">
 			<div class="btn-row">
-				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="calc">C</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="clear">Cl</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="print">P</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="help">H</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator"
+						data-toggle="tooltip" data-placement="bottom" title="calc">C</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator"
+						data-toggle="tooltip" data-placement="bottom" title="clear">Cl</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator"
+						data-toggle="tooltip" data-placement="bottom" title="print">P</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator"
+						data-toggle="tooltip" data-placement="bottom" title="help">H</button></div>
 			</div>
 			<div class="btn-row">
-				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="schedule">S</button></div>
-				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="charts">Ch</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator"
+						data-toggle="tooltip" data-placement="bottom" title="schedule">S</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator"
+						data-toggle="tooltip" data-placement="bottom" title="charts">Ch</button></div>
 			</div>
 		</div>
 
@@ -155,7 +162,8 @@ if (strtolower($size) == 'tiny'){
 				<?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?>
 			</span>
 			<?php if (strtolower($intl_conventions) == 'yes'){ ?>
-				<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="click to change currency or date format">$ : mm/dd/yyyy</span>
+			<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right"
+				title="click to change currency or date format">$ : mm/dd/yyyy</span>
 			<?php } ?>
 		</div>
 
@@ -163,9 +171,11 @@ if (strtolower($size) == 'tiny'){
 	<!--calculator-->
 
 	<div id="zoomer-al" <?php echo ((strtolower($hide_resize)==='yes' ) ? 'class="zoomer hidden"' : 'class="zoomer"' ) ?>>
-		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left" title="Make me smaller."></span>
+		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left"
+			title="Make me smaller."></span>
 		<span id="original-al">&nbsp;&nbsp;Original Size&nbsp;&nbsp;</span>
-		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right" title="Make me larger."></span>
+		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right"
+			title="Make me larger."></span>
 	</div>
 
 
@@ -204,7 +214,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment?:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16"
+					value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
@@ -223,7 +234,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Months? (#):</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16"
+					value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -290,29 +302,40 @@ if (strtolower($size) == 'tiny'){
 		<!--buttons small-->
 		<div class="btn-group">
 			<div class="btn-row">
-				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator">Calc</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator">Clear</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator">Print</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator">Help</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al"
+						class="btn btn-primary btn-calculator">Calc</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnClear-al"
+						class="btn btn-primary btn-calculator">Clear</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al"
+						class="btn btn-primary btn-calculator">Print</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al"
+						class="btn btn-primary btn-calculator">Help</button></div>
 			</div>
 			<div class="btn-row">
-				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator">Schedule</button></div>
-				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator">Charts</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al"
+						class="btn btn-primary btn-calculator">Schedule</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al"
+						class="btn btn-primary btn-calculator">Charts</button></div>
 			</div>
 		</div>
 
 
 		<div class="calc-footer">
-<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="click to change currency or date format">$ : mm/dd/yyyy</span><?php } ?>
+			<span
+				class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span
+				id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right"
+				title="click to change currency or date format">$ : mm/dd/yyyy</span><?php } ?>
 		</div>
 
 	</form>
 	<!--calculator-->
 
 	<div id="zoomer-al" <?php echo ((strtolower($hide_resize)==='yes' ) ? 'class="zoomer hidden"' : 'class="zoomer"' ) ?>>
-		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left" title="Make me smaller."></span>
+		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left"
+			title="Make me smaller."></span>
 		<span id="original-al">&nbsp;&nbsp;Original Size&nbsp;&nbsp;</span>
-		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right" title="Make me larger."></span>
+		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right"
+			title="Make me larger."></span>
 	</div>
 
 </div>
@@ -351,7 +374,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment?:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16"
+					value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
@@ -370,7 +394,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Number of Months?:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16"
+					value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -434,29 +459,40 @@ if (strtolower($size) == 'tiny'){
 		<!--buttons-->
 		<div class="btn-group">
 			<div class="btn-row">
-				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator">Calc</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator">Clear</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator">Print</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator">Help</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al"
+						class="btn btn-primary btn-calculator">Calc</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnClear-al"
+						class="btn btn-primary btn-calculator">Clear</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al"
+						class="btn btn-primary btn-calculator">Print</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al"
+						class="btn btn-primary btn-calculator">Help</button></div>
 			</div>
 			<div class="btn-row">
-				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator">Schedule</button></div>
-				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator">Charts</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al"
+						class="btn btn-primary btn-calculator">Schedule</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al"
+						class="btn btn-primary btn-calculator">Charts</button></div>
 			</div>
 		</div>
 
 
 		<div class="calc-footer">
-<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="click to change currency or date format">$ : mm/dd/yyyy</span><?php } ?>
+			<span
+				class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span
+				id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right"
+				title="click to change currency or date format">$ : mm/dd/yyyy</span><?php } ?>
 		</div>
 
 	</form>
 	<!--calculator-->
 
 	<div id="zoomer-al" <?php echo ((strtolower($hide_resize)==='yes' ) ? 'class="zoomer hidden"' : 'class="zoomer"' ) ?>>
-		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left" title="Make me smaller."></span>
+		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left"
+			title="Make me smaller."></span>
 		<span id="original-al">&nbsp;&nbsp;Original Size&nbsp;&nbsp;</span>
-		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right" title="Make me larger."></span>
+		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right"
+			title="Make me larger."></span>
 	</div>
 
 </div>
@@ -499,7 +535,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al">Down Payment Amount?:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16"
+					value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
@@ -518,7 +555,8 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al">Number of Months? (#):</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16"
+					value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -586,29 +624,40 @@ if (strtolower($size) == 'tiny'){
 
 		<div class="btn-group">
 			<div class="btn-row">
-				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator">Calc</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator">Clear</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator">Print</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator">Help</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al"
+						class="btn btn-primary btn-calculator">Calc</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnClear-al"
+						class="btn btn-primary btn-calculator">Clear</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al"
+						class="btn btn-primary btn-calculator">Print</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al"
+						class="btn btn-primary btn-calculator">Help</button></div>
 			</div>
 			<div class="btn-row">
-				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator">Payment Schedule</button></div>
-				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator">Charts</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al"
+						class="btn btn-primary btn-calculator">Payment Schedule</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al"
+						class="btn btn-primary btn-calculator">Charts</button></div>
 			</div>
 		</div>
 
 
 		<div class="calc-footer">
-<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="click to change currency or date format">$ : mm/dd/yyyy</span><?php } ?>
+			<span
+				class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span
+				id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right"
+				title="click to change currency or date format">$ : mm/dd/yyyy</span><?php } ?>
 		</div>
 
 	</form>
 	<!--calculator-->
 
 	<div id="zoomer-al" <?php echo ((strtolower($hide_resize)==='yes' ) ? 'class="zoomer hidden"' : 'class="zoomer"' ) ?>>
-		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left" title="Make me smaller."></span>
+		<span id="shrink-al" class="flaticon-minussign7" data-toggle="tooltip" data-placement="left"
+			title="Make me smaller."></span>
 		<span id="original-al">&nbsp;&nbsp;Original Size&nbsp;&nbsp;</span>
-		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right" title="Make me larger."></span>
+		<span id="grow-al" class="flaticon-add73" data-toggle="tooltip" data-placement="right"
+			title="Make me larger."></span>
 	</div>
 
 </div>
@@ -631,8 +680,12 @@ if (strtolower($size) == 'tiny'){
 		<div id="hText-autoloan">
 			<h2>Auto Loan Calculator Help</h2>
 			<p>Use this calculator to calculate loan details when the down payment is expressed as an amount.</p>
-			<p>Unlike a general loan calculator, this calculator allows for two unknown values. In addition to solving for the monthly payment amount, it will also calculate the &quot;Price of the Car&quot;, the &quot;Down Payment Amount&quot; or the &quot;Amount of the Loan&quot;. Just enter a &quot;0&quot; (zero) for one of the three values and provide the other two.</p>
-			<p>Note that the calculator calculates what percentage the down payment is of the price of the car. This is handy when a lender requires a borrower to provide a minimum percentage cash deposit.</p>
+			<p>Unlike a general loan calculator, this calculator allows for two unknown values. In addition to solving for the
+				monthly payment amount, it will also calculate the &quot;Price of the Car&quot;, the &quot;Down Payment
+				Amount&quot; or the &quot;Amount of the Loan&quot;. Just enter a &quot;0&quot; (zero) for one of the three
+				values and provide the other two.</p>
+			<p>Note that the calculator calculates what percentage the down payment is of the price of the car. This is handy
+				when a lender requires a borrower to provide a minimum percentage cash deposit.</p>
 			<p class="tail">The term (duration) of the loan is expressed as a number of months.</p>
 			<ul class="mono tail">
 				<li>&nbsp;60 months = &nbsp;5 years</li>
@@ -641,7 +694,9 @@ if (strtolower($size) == 'tiny'){
 				<li>240 months = 20 years</li>
 				<li class="tail">360 months = 30 years</li>
 			</ul>
-			<p>If you need the ability to print the amortization schedule, or more flexibility such as selecting different payment or compounding frequencies or the ability to calculate term or interest rate, please see the auto loan calculator here: <b>https://financial-calculators.com/auto-loan-calculator</b></p>
+			<p>If you need the ability to print the amortization schedule, or more flexibility such as selecting different
+				payment or compounding frequencies or the ability to calculate term or interest rate, please see the auto loan
+				calculator here: <b>https://financial-calculators.com/auto-loan-calculator</b></p>
 		</div>
 	</div>
 </div>
@@ -669,7 +724,7 @@ if (strtolower($intl_conventions) == 'yes'){
 					<div class="modal-group modal-group-narrow">
 						<form class="financial-calculators tail-md">
 
-<div class="control-group tail-lg">
+							<div class="control-group tail-lg">
 	<select name="ccy-select" id="ccy-select" class="calc-control">
 		<option value="59">Albania&nbsp;&nbsp;&nbsp;&nbsp;(Lek)&nbsp;&nbsp;&nbsp;&nbsp;Lek12,345,678.99</option>
 		<option value="90">Algeria&nbsp;&nbsp;&nbsp;&nbsp;(Algerian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;DZD12,345,678.99</option>
@@ -746,6 +801,8 @@ if (strtolower($intl_conventions) == 'yes'){
 		<option value="44">Netherlands&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99</option>
 		<option value="49">New Zealand&nbsp;&nbsp;&nbsp;&nbsp;(NZ Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99</option>
 		<option value="55">Nicaragua&nbsp;&nbsp;&nbsp;&nbsp;(Cordoba Oro)&nbsp;&nbsp;&nbsp;&nbsp;C$12,345,678.99</option>
+		<!--[KT] 06/05/2020 - ccyNGN ₦ ₦1,234.56 -->
+		<option value="104">Nigeria&nbsp;&nbsp;&nbsp;&nbsp;(Naira)&nbsp;&nbsp;&nbsp;&nbsp;₦12,345,678.99</option>
 		<option value="25">Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12 345 678,99</option>
 		<option value="68">Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,678.99</option>
 		<option value="86">Oman&nbsp;&nbsp;&nbsp;&nbsp;(Rial Omani)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.994</option>
@@ -789,21 +846,21 @@ if (strtolower($intl_conventions) == 'yes'){
 		<option value="101">Zimbabwe&nbsp;&nbsp;&nbsp;&nbsp;(ZWL)&nbsp;&nbsp;&nbsp;&nbsp;ZWL12,345,678.99</option>
 
 	</select>
-</div>
+							</div>
 
 
 
-<div class="control-group">
-	<select name="date-select" id="date-select" class="calc-control">
-		<option value="0">MM/DD/YYYY</option>
-		<option value="1">DD/MM/YYYY</option>
-		<option value="4">DD-MM-YYYY</option>
-		<option value="3">DD.MM.YYYY</option>
-		<option value="2">YYYY-MM-DD</option>
-		<option value="5">YYYY.MM.DD</option>
-		<option value="6">YYYY/MM/DD</option>
-	</select>
-</div>
+							<div class="control-group">
+								<select name="date-select" id="date-select" class="calc-control">
+									<option value="0">MM/DD/YYYY</option>
+									<option value="1">DD/MM/YYYY</option>
+									<option value="4">DD-MM-YYYY</option>
+									<option value="3">DD.MM.YYYY</option>
+									<option value="2">YYYY-MM-DD</option>
+									<option value="5">YYYY.MM.DD</option>
+									<option value="6">YYYY/MM/DD</option>
+								</select>
+							</div>
 
 						</form>
 					</div>
@@ -819,7 +876,8 @@ if (strtolower($intl_conventions) == 'yes'){
 				</div>
 				<div class="modal-footer">
 					<button id="CURRENCYDATE_cancel" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-					<button id="CURRENCYDATE_save" type="button" class="btn btn-primary" data-dismiss="modal">Save changes</button>
+					<button id="CURRENCYDATE_save" type="button" class="btn btn-primary" data-dismiss="modal">Save
+						changes</button>
 				</div>
 			</div>
 		</div>

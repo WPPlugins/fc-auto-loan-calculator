@@ -25,7 +25,7 @@
 Plugin Name: FC Auto Loan Calculator
 Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
 Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-Version: 1.4.0
+Version: 1.4.2
 Author: financial-calculators.com
 Author URI: https://financial-calculators.com
 License: GPL2
@@ -216,7 +216,7 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 		$hide_resize = empty( $options['op_hide_resize'] ) ? null : strip_tags(stripslashes($options['op_hide_resize']));
 		$add_link = empty( $options['op_add_link'] ) ? null : strip_tags(stripslashes($options['op_add_link']));
 		$brand_name = empty( $options['op_brand_name'] ) ? null : strip_tags(stripslashes($options['op_brand_name']));
-		$brand_name = preg_replace("/[^\w#&'\- ]/", '', $brand_name);
+		$brand_name = preg_replace("/[^\w#&'\-,. ]/", '', $brand_name);
 		$price = empty( $options['op_price'] ) ? null : strip_tags(stripslashes($options['op_price']));
 		$dwn_pmt = empty( $options['op_dwn_pmt'] ) ? null : strip_tags(stripslashes($options['op_dwn_pmt']));
 		$loan_amt = empty( $options['op_loan_amt'] ) ? null : strip_tags(stripslashes($options['op_loan_amt']));
@@ -414,7 +414,7 @@ function fcautoloanplugin_options() {
 			$newoptions['op_add_link'] = 'no';
 		}
 		// allow word characters, numbers, ampersand, dash, apostrophe, space and number sign
-		$newoptions['op_brand_name'] = preg_replace("/[^\w#&'\- ]/", '', $_POST['fcautocalc-op_brand_name']);
+		$newoptions['op_brand_name'] = preg_replace("/[^\w#&'\-,. ]/", '', $_POST['fcautocalc-op_brand_name']);
 		if (strtolower($newoptions['op_add_link']) != 'yes') {
 			$newoptions['op_brand_name'] = '';
 		}
@@ -614,6 +614,7 @@ function fcautoloanplugin_options() {
 <option value="44"<?php selected($options['op_currency'], '44'); ?>><?php _e('Netherlands&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;€12.345.678,99'); ?></option>
 <option value="49"<?php selected($options['op_currency'], '49'); ?>><?php _e('New Zealand&nbsp;&nbsp;&nbsp;&nbsp;(NZ Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
 <option value="55"<?php selected($options['op_currency'], '55'); ?>><?php _e('Nicaragua&nbsp;&nbsp;&nbsp;&nbsp;(Cordoba Oro)&nbsp;&nbsp;&nbsp;&nbsp;C$12,345,678.99'); ?></option>
+<option value="104"<?php selected($options['op_currency'], '104'); ?>><?php _e('Nigeria&nbsp;&nbsp;&nbsp;&nbsp;(Naira)&nbsp;&nbsp;&nbsp;&nbsp;₦12,345,678.99'); ?></option>
 <option value="25"<?php selected($options['op_currency'], '25'); ?>><?php _e('Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12 345 678,99'); ?></option>
 <option value="68"<?php selected($options['op_currency'], '68'); ?>><?php _e('Norway&nbsp;&nbsp;&nbsp;&nbsp;(Norwegian Krone)&nbsp;&nbsp;&nbsp;&nbsp;kr12,345,678.99'); ?></option>
 <option value="86"<?php selected($options['op_currency'], '86'); ?>><?php _e('Oman&nbsp;&nbsp;&nbsp;&nbsp;(Rial Omani)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.994'); ?></option>

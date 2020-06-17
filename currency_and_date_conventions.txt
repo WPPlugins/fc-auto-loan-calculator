@@ -97,6 +97,7 @@ Morocco, Moroccan Dirham: MAD12,345,678.99 = 97
 Netherlands (the), Euro: €12.345.678,99 = 44
 New Zealand, New Zealand Dollar: $12,345,678.99 = 49
 Nicaragua, Cordoba Oro: C$12,345,678.99 = 55
+Nigeria, Naira: ₦12,345,678.99 = 104
 Norway, Norwegian Krone: kr12 345 678,99 = 25
 Norway, Norwegian Krone: kr12,345,678.99 = 68
 Oman, Rial Omani: ﷼12,345,678.994 = 86
