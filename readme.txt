@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 2.9.0
-Tested up to: 5.4
-Stable tag: 1.4.2
+Tested up to: 5.5
+Stable tag: 1.4.3
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -90,11 +90,11 @@ If you set the option to "Yes" without making any changes, the calculator will c
 
 New: Support for over 90 currency signs (using appropriate nummber formatting conventions) and 6 date formats (mm/dd/yyyy, dd/mm/yyyy, yyyy.mm.dd etc.). If neither the website developer or the user makes a selection, the calculator will read the browser's default currency and date options and automatically use them. Without doing anything, a website visitor from Japan visiting a website hosted in France will initially see a floating yen sign. The website developer can easily override this default behavior by setting either shortcodes or function options. The user (if the website designer keeps the feature enabled) can override both and select a currency and date format.
 
-To summarize, the plugin what currency symbol (and date format) to use by:
+*To summarize, the plugin determines what currency symbol (and date format) to use by applying the following rules:*
 
-1. If a website allows a user to select a symbol and the user makes a selection, the user's choice is used first.
-2. Otherwise, if a user has not made a selection, and the website owner has set a default currency (i.e. currency does not equal 999) the calculator uses the website's selection.
-3. Otherwise, the calculator plugin will attempt to read browser's currency default and pick a currency symbol.
+1. If a website allows a user to select a symbol, and the user makes a selection, the plugin uses the visitor's choice first.
+2. Otherwise, if a user has not made a selection, and the website owner has set a default currency (i.e., currency does not equal 999), the calculator uses the website's selection.
+3. Otherwise, the calculator plugin will attempt to read the browser's currency default and pick a currency symbol.
 4. Otherwise, the plugin defaults to using the '$' symbol.
 
 
@@ -167,6 +167,9 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.4.3 =
+* Fixed a display bug that only impacted some sites if they installed plugin via a sidebar.
+* Tweaked styling to make it cleaner.
 = 1.4.2 =
 * Fixed a bug that prevented your website users from selecting a currency of their choice in some situations.
 * Added support for Nigeria's Naira currency symbol

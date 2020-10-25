@@ -25,7 +25,7 @@
 Plugin Name: FC Auto Loan Calculator
 Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
 Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-Version: 1.4.2
+Version: 1.4.3
 Author: financial-calculators.com
 Author URI: https://financial-calculators.com
 License: GPL2
@@ -625,7 +625,6 @@ function fcautoloanplugin_options() {
 <option value="82"<?php selected($options['op_currency'], '82'); ?>><?php _e('Philippines&nbsp;&nbsp;&nbsp;&nbsp;(Philippine Peso)&nbsp;&nbsp;&nbsp;&nbsp;₱12,345,678.99'); ?></option>
 <option value="17"<?php selected($options['op_currency'], '17'); ?>><?php _e('Poland&nbsp;&nbsp;&nbsp;&nbsp;(Zloty)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99zł'); ?></option>
 <option value="18"<?php selected($options['op_currency'], '18'); ?>><?php _e('Portugal&nbsp;&nbsp;&nbsp;&nbsp;(Euro)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99€'); ?></option>
-<option value="48"<?php selected($options['op_currency'], '48'); ?>><?php _e('Puerto Rico&nbsp;&nbsp;&nbsp;&nbsp;(US Dollar)&nbsp;&nbsp;&nbsp;&nbsp;$12,345,678.99'); ?></option>
 <option value="85"<?php selected($options['op_currency'], '85'); ?>><?php _e('Qatar&nbsp;&nbsp;&nbsp;&nbsp;(Qatari Rial)&nbsp;&nbsp;&nbsp;&nbsp;﷼12,345,678.99'); ?></option>
 <option value="31"<?php selected($options['op_currency'], '31'); ?>><?php _e('Romania&nbsp;&nbsp;&nbsp;&nbsp;(Romanian Leu)&nbsp;&nbsp;&nbsp;&nbsp;12.345.678,99lei'); ?></option>
 <option value="23"<?php selected($options['op_currency'], '23'); ?>><?php _e('Russian Federation&nbsp;&nbsp;&nbsp;&nbsp;(Ruble)&nbsp;&nbsp;&nbsp;&nbsp;12 345 678,99₽'); ?></option>

@@ -747,6 +747,7 @@ form.financial-calculators .control-group .msg {
   font-style: italic;
   font-size: 13px;
   text-align: center;
+  white-space: normal;
 }
 
 form.financial-calculators .control-group-inside {
@@ -784,18 +785,6 @@ form.financial-calculators .label {
   font-size: 16px;
 }
 
-form.financial-calculators .label.label-sm {
-  padding-top: 4px;
-  padding-bottom: 4px;
-  font-size: 12px;
-}
-
-form.financial-calculators .label.label-lg {
-  padding-top: 6px;
-  padding-bottom: 6px;
-  font-size: 16px;
-}
-
 form.financial-calculators .calc-control {
   display: block;
   width: 100%;
@@ -822,20 +811,9 @@ form.financial-calculators .calc-control:focus {
 }
 
 form.financial-calculators .calc-control:disabled, form.financial-calculators .calc-control[readonly] {
+  border: 1px solid #ced4da;
   background-color: #e9ecef;
   opacity: 1;
-}
-
-form.financial-calculators .calc-control.calc-control-sm {
-  padding: 3px 8px;
-  font-size: 12px;
-  border-radius: 3px;
-}
-
-form.financial-calculators .calc-control.calc-control-lg {
-  padding: 0.5rem 1rem;
-  font-size: 1.25rem;
-  border-radius: 0.3rem;
 }
 
 form.financial-calculators .calc-control.date {
@@ -851,14 +829,6 @@ form.financial-calculators .calc-control.num {
 
 form.financial-calculators select.calc-control {
   padding-bottom: 0.5rem;
-}
-
-form.financial-calculators select.calc-control-sm {
-  height: calc(1.8125rem + 2px);
-}
-
-form.financial-calculators select.calc-control-lg {
-  height: calc(2.875rem + 2px);
 }
 
 form.financial-calculators input[type="radio"],
@@ -914,12 +884,25 @@ form.financial-calculators .nav-tabs .nav-link:focus {
   padding: 0.5rem 0.5rem 0.2rem;
 }
 
+.tiny > form.financial-calculators .control-group {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  min-width: 100%;
+}
+
 .tiny > form.financial-calculators .label,
 .tiny > form.financial-calculators .wrapper {
   width: 100%;
   -webkit-box-flex: 0;
       -ms-flex: 0 0 100%;
           flex: 0 0 100%;
+}
+
+.tiny > form.financial-calculators .btn,
+.tiny > form.financial-calculators .label {
+  min-width: 100%;
 }
 
 .tiny > form.financial-calculators .btn,
@@ -932,12 +915,31 @@ form.financial-calculators .nav-tabs .nav-link:focus {
   font-size: 15px;
 }
 
+.tiny > form.financial-calculators .wrapper,
 .tiny > form.financial-calculators .calc-control {
+  min-width: 100%;
   padding: 3px 8px;
+}
+
+.tiny > form.financial-calculators .control-group .msg {
+  font-size: 10px;
 }
 
 .tiny > form.financial-calculators .calc-footer {
   font-size: 9px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+
+.tiny > form.financial-calculators .calc-footer > .cr,
+.tiny > form.financial-calculators .calc-footer > .localization {
+  width: 100%;
+  text-align: center;
 }
 
 .calc-wrap.tiny .zoomer {
@@ -968,10 +970,23 @@ form.financial-calculators .nav-tabs .nav-link:focus {
 
 .small > form.financial-calculators .calc-footer {
   font-size: 12px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
 }
 
-.small > form.financial-calculators.label-sm {
-  font-size: 14px;
+.small > form.financial-calculators .calc-footer > .cr,
+.small > form.financial-calculators .calc-footer > .localization {
+  width: 100%;
+  text-align: center;
+}
+
+.small > form.financial-calculators .control-group .msg {
+  font-size: 12px;
 }
 
 .medium > form.financial-calculators .btn,
@@ -986,18 +1001,19 @@ form.financial-calculators .nav-tabs .nav-link:focus {
 
 .medium > form.financial-calculators .calc-footer {
   font-size: 12px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
 }
 
-.medium > form.financial-calculators.label-sm {
-  font-size: 14px;
-}
-
-.tiny > form.financial-calculators .control-group .msg {
-  font-size: 10px;
-}
-
-.small > form.financial-calculators .control-group .msg {
-  font-size: 12px;
+.medium > form.financial-calculators .calc-footer > .cr,
+.medium > form.financial-calculators .calc-footer > .localization {
+  width: 100%;
+  text-align: center;
 }
 
 .tiny > form.financial-calculators .btn,
@@ -1010,17 +1026,6 @@ form.financial-calculators .nav-tabs .nav-link:focus {
 .small > form.financial-calculators .btn-group,
 .medium > form.financial-calculators .btn-group {
   margin-bottom: 1rem;
-}
-
-.tiny > form.financial-calculators .cr,
-.tiny > form.financial-calculators .localization,
-.small > form.financial-calculators .cr,
-.small > form.financial-calculators .localization,
-.medium > form.financial-calculators .cr,
-.medium > form.financial-calculators .localization {
-  display: inline-block;
-  width: 100%;
-  text-align: center;
 }
 
 /*
@@ -1401,6 +1406,10 @@ form.financial-calculators .nav-tabs .nav-link:focus {
   outline: 0;
 }
 
+.fc-modals > .modal .modal-content p {
+  font-size: 15px;
+}
+
 .fc-modals > .modal .modal-header {
   padding: 1rem;
   border-bottom: 1px solid #e5e5e5;
@@ -1409,7 +1418,9 @@ form.financial-calculators .nav-tabs .nav-link:focus {
 
 .fc-modals > .modal .modal-header.bg-modal {
   color: #fff;
-  background-color: #303e64;
+  background-color: #303e64 !important;
+  background: -webkit-gradient(linear, left top, right bottom, color-stop(60%, #303e64), to(#303e64));
+  background: linear-gradient(to right bottom, #303e64 60%, #303e64);
 }
 
 .fc-modals > .modal .modal-header .modal-title {
@@ -1483,12 +1494,17 @@ form.financial-calculators .nav-tabs .nav-link:focus {
 }
 
 .fc-modals > .modal .btn-default {
-  width: 30%;
+  width: 25%;
   margin-left: 28%;
 }
 
 .fc-modals > .modal .btn-primary:not(.date) {
-  width: 40%;
+  width: 25%;
+}
+
+.fc-modals > .modal #ccy-select,
+.fc-modals > .modal #date-select {
+  width: 100% !important;
 }
 
 .fc-modals > #CURRENCYDATE .control-group {
