@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 2.9.0
-Tested up to: 5.5
-Stable tag: 1.4.3
+Tested up to: 5.6
+Stable tag: 1.4.4
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -167,6 +167,8 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.4.4 =
+* Fixed a style which made the calculator way too tall on some themes (specifically Neve Theme by Themeisle).
 = 1.4.3 =
 * Fixed a display bug that only impacted some sites if they installed plugin via a sidebar.
 * Tweaked styling to make it cleaner.
