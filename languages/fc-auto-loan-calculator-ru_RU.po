@@ -1,0 +1,788 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fc auto loan calculator plugin\n"
+"POT-Creation-Date: 2021-09-18 14:02-0400\n"
+"PO-Revision-Date: 2021-09-18 14:27-0400\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Poedit-KeywordsList: __;_e;esc_attr__;esc_attr_e;esc_html__;esc_html_e;_x;"
+"_ex;esc_attr_x;esc_html_x;_n;_nx\n"
+"Last-Translator: \n"
+"Language: ru_RU\n"
+"X-Poedit-SearchPath-0: en/calculator.gui.php\n"
+"X-Poedit-SearchPath-1: fc-autoloan-calculator.php\n"
+"X-Poedit-SearchPath-2: js/interface.AUTOLOAN-WIDGET.js\n"
+
+#: en/calculator.gui.php:48 en/calculator.gui.php:197 en/calculator.gui.php:347
+#: en/calculator.gui.php:498
+msgid "Car Price?"
+msgstr "Цена автомобиля?"
+
+#: en/calculator.gui.php:55 en/calculator.gui.php:204 en/calculator.gui.php:354
+msgid "Down Payment?"
+msgstr "Первоначальный взнос?"
+
+#: en/calculator.gui.php:62 en/calculator.gui.php:211 en/calculator.gui.php:361
+#: en/calculator.gui.php:512
+msgid "Loan Amount?"
+msgstr "Сумма кредита?"
+
+#: en/calculator.gui.php:69 en/calculator.gui.php:218 en/calculator.gui.php:368
+#: en/calculator.gui.php:519
+msgid "Enter a \"0\" (zero) for one unknown value above."
+msgstr "Введите \"0\" (ноль) для одного неизвестного значения выше."
+
+#: en/calculator.gui.php:74 en/calculator.gui.php:223
+msgid "Months?"
+msgstr "Месяцы?"
+
+#: en/calculator.gui.php:82 en/calculator.gui.php:381 en/calculator.gui.php:532
+msgid "Annual Interest Rate?"
+msgstr "Годовая процентная ставка?"
+
+#: en/calculator.gui.php:90
+msgid "Payment Due?"
+msgstr "Оплата должна быть произведена?"
+
+#: en/calculator.gui.php:94
+msgid "Period End"
+msgstr "Конец периода"
+
+#: en/calculator.gui.php:95
+msgid "Period Start"
+msgstr "Начало периода"
+
+#: en/calculator.gui.php:105
+msgid "Monthly Payment"
+msgstr "Ежемесячный платеж"
+
+#: en/calculator.gui.php:113 en/calculator.gui.php:262
+#: en/calculator.gui.php:413
+msgid "Down Payment Pct."
+msgstr "Первоначальный взнос Пкт."
+
+#: en/calculator.gui.php:121 en/calculator.gui.php:270
+#: en/calculator.gui.php:421 en/calculator.gui.php:573
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Interest"
+msgstr "Итого платеж по %"
+
+#: en/calculator.gui.php:128 en/calculator.gui.php:277
+#: en/calculator.gui.php:428
+msgid "Total P & I"
+msgstr "Итого П и И"
+
+#: en/calculator.gui.php:141
+msgid "Calculate"
+msgstr "Рассчитать"
+
+#: en/calculator.gui.php:142 en/calculator.gui.php:293
+#: en/calculator.gui.php:440 en/calculator.gui.php:595
+msgid "Clear"
+msgstr "Очистить"
+
+#: en/calculator.gui.php:143 en/calculator.gui.php:294
+#: en/calculator.gui.php:441 en/calculator.gui.php:596
+msgid "Print"
+msgstr "Печать"
+
+#: en/calculator.gui.php:144 en/calculator.gui.php:295
+#: en/calculator.gui.php:442 en/calculator.gui.php:597
+msgid "Help"
+msgstr "Помощь"
+
+#: en/calculator.gui.php:147 en/calculator.gui.php:298
+#: en/calculator.gui.php:445
+msgid "Schedule"
+msgstr "Расписание"
+
+#: en/calculator.gui.php:148 en/calculator.gui.php:299
+#: en/calculator.gui.php:446 en/calculator.gui.php:601
+msgid "Charts"
+msgstr "Диаграммы"
+
+#: en/calculator.gui.php:157 en/calculator.gui.php:307
+#: en/calculator.gui.php:454 en/calculator.gui.php:607
+msgid "click to change currency or date format"
+msgstr "нажмите, чтобы изменить валюту или формат даты"
+
+#: en/calculator.gui.php:165 en/calculator.gui.php:315
+#: en/calculator.gui.php:462 en/calculator.gui.php:614
+msgid "Make me smaller."
+msgstr "Сделай меня меньше."
+
+#: en/calculator.gui.php:166 en/calculator.gui.php:316
+#: en/calculator.gui.php:463 en/calculator.gui.php:615
+msgid "Original Size"
+msgstr "Оригинальный размер"
+
+#: en/calculator.gui.php:167 en/calculator.gui.php:317
+#: en/calculator.gui.php:464 en/calculator.gui.php:616
+msgid "Make me larger."
+msgstr "Сделай меня больше."
+
+#: en/calculator.gui.php:231
+msgid "Interest Rate?"
+msgstr "Процентная ставка?"
+
+#: en/calculator.gui.php:239 en/calculator.gui.php:389
+#: en/calculator.gui.php:541
+msgid "Payment Method?"
+msgstr "Способ оплаты?"
+
+#: en/calculator.gui.php:243 en/calculator.gui.php:393
+#: en/calculator.gui.php:545
+msgid "End-of-Period"
+msgstr "На конец периода"
+
+#: en/calculator.gui.php:244 en/calculator.gui.php:394
+#: en/calculator.gui.php:546
+msgid "Start-of-Period"
+msgstr "Начало периода"
+
+#: en/calculator.gui.php:254 en/calculator.gui.php:405
+#: en/calculator.gui.php:557
+msgid "Payment Amount"
+msgstr "Сумма платежа"
+
+#: en/calculator.gui.php:292 en/calculator.gui.php:439
+#: en/calculator.gui.php:594
+msgid "Calc"
+msgstr "Калькулятор"
+
+#: en/calculator.gui.php:373 en/calculator.gui.php:524
+msgid "Number of Months?"
+msgstr "Количество месяцев?"
+
+#: en/calculator.gui.php:505
+msgid "Down Payment Amount?"
+msgstr "Сумма первоначального взноса?"
+
+#: en/calculator.gui.php:565
+msgid "Down Payment Percent"
+msgstr "Процент первоначального взноса"
+
+#: en/calculator.gui.php:580
+msgid "Total Principal & Interest"
+msgstr "Итого основная сумма долга и проценты"
+
+#: en/calculator.gui.php:600
+msgid "Payment Schedule"
+msgstr "График платежей"
+
+#: en/calculator.gui.php:637
+msgid "Auto Loan Calculator Help"
+msgstr "Помощь в расчете автокредита"
+
+#: en/calculator.gui.php:638
+msgid ""
+"Use this calculator to calculate loan details when the down payment is "
+"expressed as an amount."
+msgstr ""
+"Используйте этот калькулятор для расчета деталей кредита, когда "
+"первоначальный взнос выражен в виде суммы."
+
+#: en/calculator.gui.php:639
+msgid ""
+"Unlike a general loan calculator, this calculator allows for two unknown "
+"values. In addition to solving for the monthly payment amount, it will also "
+"calculate the \"Car Price\", the \"Down Payment Amount\" or the \"Loan Amount"
+"\". Just enter a \"0\" (zero) for one of the three values and provide the "
+"other two."
+msgstr ""
+"В отличие от общего кредитного калькулятора, этот калькулятор допускает два "
+"неизвестных значения. Помимо решения задачи определения суммы ежемесячного "
+"платежа, он также рассчитает \"Цену автомобиля\", \"Сумму первоначального "
+"взноса\" или \"Сумму кредита\". Просто введите \"0\" (ноль) для одного из "
+"трех значений и укажите два других."
+
+#: en/calculator.gui.php:640
+msgid ""
+"Note that the calculator calculates what percentage the down payment is of "
+"the price of the car. This is handy when a lender requires a borrower to "
+"provide a minimum percentage cash deposit."
+msgstr ""
+"Обратите внимание, что калькулятор рассчитывает, какой процент составляет "
+"первоначальный взнос от стоимости автомобиля. Это удобно, когда кредитор "
+"требует, чтобы заемщик предоставил денежный взнос в минимальном проценте."
+
+#: en/calculator.gui.php:641
+msgid "The term (duration) of the loan is expressed as a number of months."
+msgstr "Срок (продолжительность) кредита выражается в количестве месяцев."
+
+#: en/calculator.gui.php:643
+msgid "months"
+msgstr "месяцев"
+
+#: en/calculator.gui.php:643
+msgid "years"
+msgstr "лет"
+
+#: en/calculator.gui.php:644
+msgid "120 months = 10 years"
+msgstr "120 месяцев = 10 лет"
+
+#: en/calculator.gui.php:645
+msgid "180 months = 15 years"
+msgstr "180 месяцев = 15 лет"
+
+#: en/calculator.gui.php:646
+msgid "240 months = 20 years"
+msgstr "240 месяцев = 20 лет"
+
+#: en/calculator.gui.php:647
+msgid "360 months = 30 years"
+msgstr "360 месяцев = 30 лет"
+
+#: en/calculator.gui.php:649
+msgid ""
+"If you need the ability to print the amortization schedule, or more "
+"flexibility such as selecting different payment or compounding frequencies "
+"or the ability to calculate term or interest rate, please see the auto loan "
+"calculator here"
+msgstr ""
+"Если вам нужна возможность распечатать график амортизации, или более гибкие "
+"возможности, такие как выбор различных частот платежей или компаундирования, "
+"или возможность рассчитать срок или процентную ставку, пожалуйста, "
+"посмотрите калькулятор автокредита здесь"
+
+#: en/calculator.gui.php:668
+msgid "Currency and Date Conventions"
+msgstr "Валюта и условные обозначения даты"
+
+#: en/calculator.gui.php:816
+msgid ""
+"All calculators will remember your choice. You may also change it at any "
+"time."
+msgstr ""
+"Все калькуляторы запомнят ваш выбор. Вы также можете изменить его в любое "
+"время."
+
+#: en/calculator.gui.php:817
+msgid ""
+"Clicking <b>\"Save changes\"</b> will cause the calculator to reload. Your "
+"edits will be lost."
+msgstr ""
+"Нажатие кнопки <b>\"Сохранить изменения\"</b> приведет к перезагрузке "
+"калькулятора. Ваши правки будут потеряны."
+
+#: en/calculator.gui.php:820
+msgid "Cancel"
+msgstr "Отмена"
+
+#: en/calculator.gui.php:821
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+#: fc-autoloan-calculator.php:185
+msgid "Please enter a valid number for \"sc_price\"."
+msgstr "Пожалуйста, введите действительное число для \"sc_price\"."
+
+#: fc-autoloan-calculator.php:189
+msgid "Please enter a valid number for \"sc_dwn_pmt\"."
+msgstr "Пожалуйста, введите действительное число для \"sc_dwn_pmt\"."
+
+#: fc-autoloan-calculator.php:193
+msgid "Please enter a valid number for \"sc_loan_amt\"."
+msgstr "Пожалуйста, введите действительное число для \"sc_loan_amt\"."
+
+#: fc-autoloan-calculator.php:197
+msgid "Please enter a valid number for \"sc_n_months\"."
+msgstr "Пожалуйста, введите действительное число для \"sc_n_months\"."
+
+#: fc-autoloan-calculator.php:201
+msgid "Please enter a valid number for \"sc_rate\"."
+msgstr "Пожалуйста, введите действительное число для \"sc_rate\"."
+
+#: fc-autoloan-calculator.php:242 fc-autoloan-calculator.php:245
+#: fc-autoloan-calculator.php:248 fc-autoloan-calculator.php:549
+#: fc-autoloan-calculator.php:705 fc-autoloan-calculator.php:715
+msgid "No"
+msgstr "Нет"
+
+#: fc-autoloan-calculator.php:270
+msgid "Please enter a valid number for \"op_loan_amt\"."
+msgstr "Пожалуйста, введите действительное число для \"op_loan_amt\"."
+
+#: fc-autoloan-calculator.php:274
+msgid "Please enter a valid number for \"op_n_months\"."
+msgstr "Пожалуйста, введите действительное число для \"op_n_months\"."
+
+#: fc-autoloan-calculator.php:278
+msgid "Please enter a valid number for \"op_rate\"."
+msgstr "Пожалуйста, введите действительное число для \"op_rate\"."
+
+#: fc-autoloan-calculator.php:536
+msgid "Widget's size?"
+msgstr "Размер виджета?"
+
+#: fc-autoloan-calculator.php:538
+msgid "Tiny (max width = 150px)"
+msgstr "Крошечный (максимальная ширина = 150px)"
+
+#: fc-autoloan-calculator.php:539
+msgid "Small (max width = 290px)"
+msgstr "Маленький (максимальная ширина = 290px)"
+
+#: fc-autoloan-calculator.php:540
+msgid "Medium (max width = 340px)"
+msgstr "Средний (максимальная ширина = 340px)"
+
+#: fc-autoloan-calculator.php:541
+msgid "Large (max width = 440px)"
+msgstr "Большой (максимальная ширина = 440px)"
+
+#: fc-autoloan-calculator.php:547
+msgid "Load custom style sheet?"
+msgstr "Загрузить пользовательскую таблицу стилей?"
+
+#: fc-autoloan-calculator.php:550 fc-autoloan-calculator.php:706
+#: fc-autoloan-calculator.php:716
+msgid "Yes"
+msgstr "Да"
+
+#: fc-autoloan-calculator.php:554
+msgid ""
+"If \"Yes\" loads &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-calculator"
+"\\css\\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom."
+"css</b> modify the widget's look. Editing the provided custom stylesheet is "
+"the best way to change colors."
+msgstr ""
+"Если \"Да\", то загружается &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-"
+"calculator\\css\\fin-calc-widgets-custom.css. Записи в <b>fin-calc-widgets-"
+"custom.css</b> изменяют внешний вид виджета. Редактирование предоставленной "
+"пользовательской таблицы стилей - лучший способ изменить цвета."
+
+#: fc-autoloan-calculator.php:560
+msgid "Set a default currency?"
+msgstr "Установить валюту по умолчанию?"
+
+#: fc-autoloan-calculator.php:562
+msgid "Use visitor's browser's settings to set currency - do not override."
+msgstr ""
+"Используйте настройки браузера посетителя для установки валюты - не "
+"переопределяйте их."
+
+#: fc-autoloan-calculator.php:681
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"currency and number formatting conventions. If you wish, you may override "
+"the calculator and set a default currency. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Когда пользователь впервые заходит на ваш сайт, калькулятор будет "
+"использовать принятые в браузере соглашения о валюте и форматировании чисел. "
+"Если вы хотите, вы можете переопределить калькулятор и установить валюту по "
+"умолчанию. У пользователя будет возможность отменить любую из этих настроек."
+
+#: fc-autoloan-calculator.php:686
+msgid "Set a date format convention?"
+msgstr "Установить соглашение о формате даты?"
+
+#: fc-autoloan-calculator.php:688
+msgid "Use visitor's browser's settings to set date format - do not override."
+msgstr ""
+"Используйте настройки браузера посетителя для установки формата даты - не "
+"переопределяйте его."
+
+#: fc-autoloan-calculator.php:699
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"date conventions to set the date format. If you wish, you may override the "
+"calculator and set a default format. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Когда пользователь впервые посещает ваш сайт, калькулятор будет использовать "
+"соглашения браузера о дате для установки формата даты. Если вы хотите, вы "
+"можете переопределить калькулятор и установить формат по умолчанию. У "
+"пользователя будет возможность отменить любую из этих настроек."
+
+#: fc-autoloan-calculator.php:703
+msgid "Hide the resize buttons?"
+msgstr "Скрыть кнопки изменения размера?"
+
+#: fc-autoloan-calculator.php:713
+msgid "Allow plugin to add a link to financial-calculators.com?"
+msgstr "Позволяет ли плагин добавить ссылку на financial-calculators.com?"
+
+#: fc-autoloan-calculator.php:720
+msgid ""
+"If \"Yes\", one discreet follow link will be inserted in the calculator. If "
+"you allow the link, you can rebrand the calculator to include your name or "
+"that of your business. Resetting this option to \"No\" at any time will "
+"remove the links. See FAQ's for details."
+msgstr ""
+"Если \"Да\", в калькулятор будет вставлена одна незаметная ссылка для "
+"перехода. Если вы разрешите эту ссылку, вы сможете изменить бренд "
+"калькулятора, включив в него свое имя или имя вашего предприятия. Сброс "
+"этого параметра на \"Нет\" в любое время удалит ссылки. Подробности см. в "
+"разделе часто задаваемых вопросов."
+
+#: fc-autoloan-calculator.php:724
+msgid "Add Your Brand Name"
+msgstr "Добавить название вашей марки"
+
+#: fc-autoloan-calculator.php:725
+msgid ""
+"You may brand this widget with your brand. <b>Example: \"<b>Abe's Auto</b>"
+"\"</b> will be preappended to \"Auto Loan Calculator\" For this to work, the "
+"above \"add link\" option must be set to \"Yes\"."
+msgstr ""
+"Вы можете присвоить этому виджету свой бренд. <b>Пример: \"<b>Abe's Auto</"
+"b></b> \" будет привязан к \"Auto Loan Calculator\" Чтобы это сработало, "
+"вышеуказанная опция \"add link\" должна быть установлена на \"Yes\"."
+
+#: fc-autoloan-calculator.php:730
+msgid "Default price"
+msgstr "Цена по умолчанию"
+
+#: fc-autoloan-calculator.php:731
+msgid "Default down payment"
+msgstr "Первоначальный взнос по умолчанию"
+
+#: fc-autoloan-calculator.php:734
+msgid "Default loan amount"
+msgstr "Сумма кредита по умолчанию"
+
+#: fc-autoloan-calculator.php:735
+msgid "Default number of months"
+msgstr "Количество месяцев по умолчанию"
+
+#: fc-autoloan-calculator.php:738
+msgid "Default interest rate"
+msgstr "Процентная ставка по умолчанию"
+
+#: fc-autoloan-calculator.php:740
+msgid "Enter only digits.<br>No formatting."
+msgstr "Вводите только цифры.<br>Без форматирования."
+
+#: fc-autoloan-calculator.php:745
+msgid ""
+"<b>Note:</b> Your visitors will be able to select the date and currency "
+"conventions they need by clicking on \"<b>$ : MM/DD/YYYY</b>\" in the "
+"calculator's lower right corner."
+msgstr ""
+"<b>Примечание:</b> Ваши посетители смогут выбрать нужную дату и валютные "
+"конвенции, нажав на<b>\"$ : MM/DD/YYYY</b>\" в правом нижнем углу "
+"калькулятора."
+
+#: fc-autoloan-calculator.php:765 fc-autoloan-calculator.php:767
+msgid "FC Auto Loan Calculator"
+msgstr "Калькулятор автокредита ФК"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "en"
+msgstr "анг"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Please use the backspace key to delete."
+msgstr "Пожалуйста, используйте клавишу Backspace для удаления."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn "
+"keys."
+msgstr ""
+"Клавиши со стрелками влево, вверх и вниз отключены. Также отключены клавиши "
+"home, end, pgup и pgdn."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Use backspace to delete."
+msgstr "Для удаления используйте backspace."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "If value is selected, just start typing new value to clear prior value."
+msgstr ""
+"Если значение выбрано, просто начните вводить новое значение, чтобы очистить "
+"предыдущее."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"When a number is selected (value shown in inverse), use right arrow key to "
+"clear selection without clearing value. Then backspace to edit."
+msgstr ""
+"Если выбрано число (значение показано инверсно), используйте клавишу со "
+"стрелкой вправо, чтобы снять выделение без удаления значения. Затем "
+"вернитесь к редактированию."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one "
+"input to the next or previous input."
+msgstr ""
+"СОВЕТ: Как правило, для перехода от одного ввода к следующему или "
+"предыдущему лучше всего использовать клавиши TAB или SHIFT-TAB."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP 2: Generally, editing a value is inefficient. Since values are auto "
+"selected, just type the number you want."
+msgstr ""
+"СОВЕТ 2: Как правило, редактирование значения неэффективно. Поскольку "
+"значения выбираются автоматически, просто введите нужное число."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "Do not type the thousand separator character."
+msgstr "Не вводите символ разделителя тысяч."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "(If using US convention, that would be the comma.)"
+msgstr "(Если использовать американскую конвенцию, то это будет запятая)"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "I'm smart enough to enter them for you!"
+msgstr "Я достаточно умна, чтобы ввести их для вас!"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "An unknown date calculation error occurred."
+msgstr "Произошла неизвестная ошибка расчета даты."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid ""
+"Please provide us with your inputs and settings so that we can fix this. "
+"Thank you."
+msgstr ""
+"Пожалуйста, сообщите нам ваши данные и настройки, чтобы мы могли исправить "
+"это. Спасибо."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Date is not valid - bad year."
+msgstr "Дата не действительна - плохой год."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Jan"
+msgstr "Янв"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Feb"
+msgstr "Фев"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Mar"
+msgstr "Мар"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Apr"
+msgstr "Апр"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "May"
+msgstr "Май"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jun"
+msgstr "Июн"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jul"
+msgstr "Июл"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Aug"
+msgstr "Авг"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Sept"
+msgstr "Сент"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Oct"
+msgstr "Окт"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Nov"
+msgstr "Ноя"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Dec"
+msgstr "Дек"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Error: dates out of sequence."
+msgstr "Ошибка: даты не по порядку."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Exception"
+msgstr "Исключение"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "occurred when accessing"
+msgstr "произошло при обращении к"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Invalid index"
+msgstr "Неверный индекс"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Internal limit reached. Balance exceeds +/- 99 trillion."
+msgstr "Внутренний лимит достигнут. Баланс превышает +/- 99 триллионов."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "YTD"
+msgstr "С НАЧАЛА ГОДА"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Running Totals"
+msgstr "Текущие итоговые показатели"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Your Personalized Loan Schedule"
+msgstr "Ваш индивидуальный график кредитования"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Last payment amount decreased by"
+msgstr "Сумма последнего платежа уменьшилась на"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "due to rounding"
+msgstr "в результате округления"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Last payment amount increased by"
+msgstr "Сумма последнего платежа увеличилась на"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Auto Loan Summary"
+msgstr "Резюме по автокредиту"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Car Price"
+msgstr "Цена автомобиля"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Down Payment"
+msgstr "Первоначальный взнос"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Loan Amount"
+msgstr "Сумма кредита"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Number of Payments"
+msgstr "Количество платежей"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Annual Interest Rate"
+msgstr "Процентная ставка"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Periodic Payment"
+msgstr "Периодическая оплата"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Loan Date"
+msgstr "Дата займа"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "1st Payment Due"
+msgstr "1-й платеж к оплате"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Payment Frequency"
+msgstr "Периодичность платежей"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Last Payment Due"
+msgstr "Последний платеж к оплате"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total Interest Due"
+msgstr "Итого причитающиеся проценты"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total All Payments"
+msgstr "Итого все платежи"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Auto Loan Payment Schedule"
+msgstr "График платежей по автокредиту"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Year"
+msgstr "Год"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Date"
+msgstr "Дата"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Payment"
+msgstr "Оплата"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Interest"
+msgstr "Интерес"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Principal"
+msgstr "Главная"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Balance"
+msgstr "Баланс"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Calculation method: Normal"
+msgstr "Метод расчета: Нормальный"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Principal"
+msgstr "Итого основной капитал"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Pct. of Total Payments"
+msgstr "Доля от общего объема платежей"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Annual Principal and Interest Totals"
+msgstr "Годовая сумма основного долга и процентов"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Accumulated Principal and Interest with Remaining Balance"
+msgstr "Накопленный основной долг и проценты с остатком на балансе"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Total Principal and Interest"
+msgstr "Итого основная сумма долга и проценты"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Loan"
+msgstr "Займ"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid ""
+"One of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" must be "
+"\"0\"."
+msgstr ""
+"Одно из следующих значений: \"Цена\", \"Первоначальный взнос\" или \"Сумма "
+"кредита\" должно быть равно \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"You may use our general purpose loan calculator if you don't want to "
+"consider purchase price."
+msgstr ""
+"Вы можете воспользоваться нашим калькулятором кредитов общего назначения, "
+"если не хотите учитывать цену покупки."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"Only one of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" "
+"can be \"0\"."
+msgstr ""
+"Только одно из следующих значений: \"Цена\", \"Первоначальный взнос\" или "
+"\"Сумма кредита\" может быть \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "There are too many unknown values."
+msgstr "Слишком много неизвестных значений."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "Only one value may be \"0.\""
+msgstr "Только одно значение может быть \"0\""

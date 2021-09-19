@@ -1,21 +1,20 @@
 /* required for JSLint processing */
-/*global alert: false, LIB$: false*/
 
 /*jslint sub: true, vars: true, nomen: true*/
 
 
 /** 
-* @preserve Copyright 2016 Pine Grove Software, LLC
-* financial-calculators.com
-* pine-grove.com
-* equations.js
-*/
+ * @preserve Copyright 2021 Pine Grove Software, LLC
+ * financial-calculators.com
+ * License: GPL2
+ * equations.js
+ */
 
 /** @const */
-var EQ$ = (function (LIB) {
+FC$ = (function (LIB) {
 	'use strict';
 
-	var EQ = LIB || {},
+	var FC = LIB || {},
 		// interest rate cannot be changed, thus rate vars are here.
 		periodicRate,
 		schedule1 = [],
@@ -36,7 +35,7 @@ var EQ$ = (function (LIB) {
 		MONTH = 12,
 		YEAR = 13;
 
-	EQ.schedule = {
+	FC.schedule = {
 		schedule1: 1
 	};
 
@@ -44,10 +43,10 @@ var EQ$ = (function (LIB) {
 	* details about current cash flow
 	* exported values for schedule & charts
 	*/
-	EQ.summary = {
+	FC.summary = {
 		cf: [], // cash flow amount, payment, deposit etc
-		firstDebitDateStr: "",
-		firstCreditDateStr: "",
+		firstDebitDateStr: '',
+		firstCreditDateStr: '',
 		lastDebitDateStr: [],
 		lastCreditDateStr: [],
 		totalNDebits: [],
@@ -59,7 +58,7 @@ var EQ$ = (function (LIB) {
 		amortMthd: 0,
 		DIY: 0,
 		unadjustedBalance: 0,
-		roundingMethod: EQ.roundingMethod,
+		roundingMethod: FC.roundingMethod,
 		cashFlowType: 0 // loan
 	};
 
@@ -70,8 +69,9 @@ var EQ$ = (function (LIB) {
 	* @constructor
 	* @param {Object=} obj (optional)
 	*/
-	EQ.fin_params = function (obj) {
+	FC.fin_params = function (obj) {
 		var o = obj || {};
+
 		this.nominalRate = (o.nominalRate !== undefined) ? o.nominalRate : null;
 		this.n = o.n || null; // number of cash flows
 		this.cf = o.cf || 0.0; // cash flow / pmt amount
@@ -85,7 +85,7 @@ var EQ$ = (function (LIB) {
 	};
 
 	// clone the initialization object
-	EQ.fin_params.prototype.clone = function () {
+	FC.fin_params.prototype.clone = function () {
 		var o = {
 			nominalRate: this.nominalRate,
 			n: this.n,
@@ -101,7 +101,8 @@ var EQ$ = (function (LIB) {
 			fDate: new Date(this.fDate.valueOf()),
 			lDate: new Date(this.lDate.valueOf())
 		};
-		return new EQ.fin_params(o);
+
+		return new FC.fin_params(o);
 	};
 
 
@@ -111,6 +112,7 @@ var EQ$ = (function (LIB) {
 	*/
 	function initFirstPeriod(obj) {
 		var periods = 0;
+
 		if (obj.oDate.valueOf() !== obj.fDate.valueOf()) {
 			periods = 1;
 		}
@@ -134,6 +136,7 @@ var EQ$ = (function (LIB) {
 	*/
 	function calcInt_periodicRate(pv, periods) {
 		var s, fv;
+
 		fv = pv;
 		if (periodicRate !== 0) {
 			// regular periods of the cash flow from fDate
@@ -170,7 +173,7 @@ var EQ$ = (function (LIB) {
 	* Cash flow amounts will not change
 	* Interest rate will not change
 	*/
-	EQ.CF = {
+	FC.CF = {
 
 		/**
 		* EQ.CF.calc()
@@ -180,9 +183,10 @@ var EQ$ = (function (LIB) {
 		*/
 		calc: function (obj) {
 			var r, s, cf;
+
 			// classic loan payment formula : http://www.financeformulas.net/Loan_Payment_Formula.html
 			r = calcRates(obj);
-			if (obj.pmtMthd === EQ.pmt_method) {
+			if (obj.pmtMthd === FC.pmt_method) {
 				cf = r * obj.pv;
 				cf = -(cf / (1 - Math.pow(1 + r, -obj.n)));
 			} else {
@@ -198,9 +202,9 @@ var EQ$ = (function (LIB) {
 
 
 
-////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////// END EQUATIONS - BUILD SCHEDULE ARRAY
-////////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////////////////
+	/////////////////////////////////////////////////// END EQUATIONS - BUILD SCHEDULE ARRAY
+	////////////////////////////////////////////////////////////////////////////////////////
 
 
 	/**
@@ -239,7 +243,8 @@ var EQ$ = (function (LIB) {
 				totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - 3) + '-99';
 				totals[LOAN_NO] = whichSchedule;
 				totals[ROW_TYPE] = LIB.ROW_TYPES.ANNUAL_TOTALS; // YTD total row marker
-				totals[PER_STR] = schedule[i - 1][YEAR] + ' YTD:';
+				// totals[PER_STR] = schedule[i - 1][YEAR] + ' YTD:';
+				totals[PER_STR] = schedule[i - 1][YEAR] + ' ' + FC.strs.s101 + ':';
 				totals[DATE_STR] = null;
 				totals[CF] = ytdCF;
 				totals[CREDIT] = ytdCredit;
@@ -265,7 +270,8 @@ var EQ$ = (function (LIB) {
 				totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - 3) + '-99';
 				totals[LOAN_NO] = whichSchedule;
 				totals[ROW_TYPE] = LIB.ROW_TYPES.RUNNING_TOTALS; // running total row marker
-				totals[PER_STR] = 'Running Totals:';
+				// totals[PER_STR] = 'Running Totals:';
+				totals[PER_STR] = FC.strs.s102 + ':';
 				totals[DATE_STR] = null;
 				totals[CF] = runningCF;
 				totals[CREDIT] = runningCredit;
@@ -300,7 +306,8 @@ var EQ$ = (function (LIB) {
 			totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - 3) + '-99';
 			totals[LOAN_NO] = whichSchedule;
 			totals[ROW_TYPE] = LIB.ROW_TYPES.ANNUAL_TOTALS; // YTD total row marker
-			totals[PER_STR] = schedule[schedule.length - 1][YEAR] + ' YTD:';
+			// totals[PER_STR] = schedule[schedule.length - 1][YEAR] + ' YTD:';
+			totals[PER_STR] = schedule[schedule.length - 1][YEAR] + ' ' + FC.strs.s101 + ':';
 			totals[DATE_STR] = null;
 			totals[CF] = ytdCF;
 			totals[CREDIT] = ytdCredit;
@@ -317,7 +324,8 @@ var EQ$ = (function (LIB) {
 			totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - 3) + '-99';
 			totals[LOAN_NO] = whichSchedule;
 			totals[ROW_TYPE] = LIB.ROW_TYPES.RUNNING_TOTALS; // running total row marker
-			totals[PER_STR] = 'Running Totals:';
+			// totals[PER_STR] = 'Running Totals:';
+			totals[PER_STR] = FC.strs.s102 + ':';
 			totals[DATE_STR] = null;
 			totals[CF] = runningCF;
 			totals[CREDIT] = runningCredit;
@@ -330,8 +338,8 @@ var EQ$ = (function (LIB) {
 			schedule.push(totals);
 		}
 
-		EQ.summary.totalInterest[whichSchedule] = runningInterest;
-		EQ.summary.totalPmts[whichSchedule] = runningCF;
+		FC.summary.totalInterest[whichSchedule] = runningInterest;
+		FC.summary.totalPmts[whichSchedule] = runningCF;
 		return null;
 
 	} 
@@ -347,12 +355,12 @@ var EQ$ = (function (LIB) {
 		var whichSchedule = LIB.schedule.schedule1;
 
 		if (isValid(obj)) {
-			EQ.summary.nominalRate[whichSchedule] = obj.nominalRate;
-			EQ.summary.pmtFreq = obj.pmtFreq;
-			EQ.summary.cmpFreq = obj.cmpFreq;
-			EQ.summary.amortMthd = obj.amortMthd;
-			EQ.summary.price = obj.price;
-			EQ.summary.dwnPmt = obj.dwnPmt;
+			FC.summary.nominalRate[whichSchedule] = obj.nominalRate;
+			FC.summary.pmtFreq = obj.pmtFreq;
+			FC.summary.cmpFreq = obj.cmpFreq;
+			FC.summary.amortMthd = obj.amortMthd;
+			FC.summary.price = obj.price;
+			FC.summary.dwnPmt = obj.dwnPmt;
 			calcRates(obj);
 
 			// Assume regular length.
@@ -367,7 +375,7 @@ var EQ$ = (function (LIB) {
 			// process origination
 			priorDate.setTime(obj.oDate.getTime());
 			scheduledDateStr = LIB.dateMath.dateToDateStr(priorDate, LIB.dateConventions);
-			EQ.summary.firstDebitDateStr = scheduledDateStr;
+			FC.summary.firstDebitDateStr = scheduledDateStr;
 			sortDateStr = LIB.dateMath.dateToDateStr(priorDate, LIB.sortConventions);
 			L = 0;
 			periodYearString = L + ':' + nYears;
@@ -380,7 +388,7 @@ var EQ$ = (function (LIB) {
 			pmt = -obj.cf; // payments are passed as debits, i.e. negative
 			transDate.setTime(obj.fDate.getTime());
 			scheduledDateStr = LIB.dateMath.dateToDateStr(transDate, LIB.dateConventions);
-			EQ.summary.firstCreditDateStr = scheduledDateStr;
+			FC.summary.firstCreditDateStr = scheduledDateStr;
 			sortDateStr = LIB.dateMath.dateToDateStr(transDate, LIB.sortConventions);
 
 			withdrawal = obj.cf;
@@ -423,7 +431,8 @@ var EQ$ = (function (LIB) {
 
 				// [KT] 11/13/2016 - add arbitrary overflow check, 99 trillion
 				if (Math.abs(balance) > 99999999999995.50) {
-					alert('Internal limit reached. Balance exceeds +/- 99 trillion.');
+					// alert('Internal limit reached. Balance exceeds +/- 99 trillion.');
+					alert(FC.strs.s100);
 					schedule = [];
 					schedule1 = schedule;
 					return schedule1;
@@ -432,15 +441,15 @@ var EQ$ = (function (LIB) {
 			} while (L <= obj.n && balance > 0);
 
 			trans = schedule[schedule.length - 1];
-			EQ.summary.unadjustedBalance = trans[BAL];
-			EQ.summary.cf[whichSchedule] = trans[CF];
-			trans[CF] = LIB.roundMoney(trans[CF] + EQ.summary.unadjustedBalance);
-			trans[BAL] = LIB.roundMoney(trans[BAL] - EQ.summary.unadjustedBalance);
-			trans[PRIN] = (trans[PRIN] + EQ.summary.unadjustedBalance);
-			EQ.summary.totalNDebits[whichSchedule] = L - 1;
-			EQ.summary.totalNCredits[whichSchedule] = 1;
-			EQ.summary.lastDebitDateStr[whichSchedule] = schedule[0][DATE_STR]; // loan date
-			EQ.summary.lastCreditDateStr[whichSchedule] = trans[DATE_STR];
+			FC.summary.unadjustedBalance = trans[BAL];
+			FC.summary.cf[whichSchedule] = trans[CF];
+			trans[CF] = LIB.roundMoney(trans[CF] + FC.summary.unadjustedBalance);
+			trans[BAL] = LIB.roundMoney(trans[BAL] - FC.summary.unadjustedBalance);
+			trans[PRIN] = (trans[PRIN] + FC.summary.unadjustedBalance);
+			FC.summary.totalNDebits[whichSchedule] = L - 1;
+			FC.summary.totalNCredits[whichSchedule] = 1;
+			FC.summary.lastDebitDateStr[whichSchedule] = schedule[0][DATE_STR]; // loan date
+			FC.summary.lastCreditDateStr[whichSchedule] = trans[DATE_STR];
 
 			insertSubTotals(schedule, whichSchedule);
 			schedule1 = schedule;
@@ -455,7 +464,7 @@ var EQ$ = (function (LIB) {
 	/**
 	* Calc loan schedule
 	*/
-	EQ.LOAN_SCHEDULE = {
+	FC.LOAN_SCHEDULE = {
 
 		/**
 		* EQ.LOAN_SCHEDULE.calc()
@@ -470,7 +479,7 @@ var EQ$ = (function (LIB) {
 	};  // EQ.LOAN_SCHEDULE
 
 
-	return EQ;
+	return FC;
 
-}(LIB$));
+}(FC$));
 

@@ -1,17 +1,10 @@
 /*!
  * Style sheet for financial-calculators.com WordPress Plugins
- * (c) 2020 Pine Grove Software, LLC
+ * (c) 2021 Pine Grove Software, LLC
  * Licensed under GPL (https://www.gnu.org/licenses/gpl-3.0.en.html)
  * portions copyright as noted.
  * output: see in settings.json
  * "liveSassCompile.settings.formats": [
- */
-/*!
- * Style sheet for financial-calculators.com WordPress Plugins
- * (c) 2018 Pine Grove Software, LLC
- * Licensed under GPL (https://www.gnu.org/licenses/gpl-3.0.en.html)
- * portions copyright as noted
- * modified Twitter Bootstrap 'reboot'
  */
 form.financial-calculators *,
 form.financial-calculators *::before,

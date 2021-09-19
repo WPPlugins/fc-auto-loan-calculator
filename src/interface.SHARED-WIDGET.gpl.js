@@ -1,26 +1,24 @@
-/*global LIB$: false */
+
 /*jslint vars: true */
 
 
 /** 
-* @preserve Copyright 2020 Pine Grove Software, LLC
+* @preserve Copyright 2021 Pine Grove Software, LLC
 * financial-calculators.com
 * interface.SHARED.js
 */
 
-// eslint-disable-next-line no-unused-vars
-var GUI$;
 
 /** 
 * @const 
 * @nocollapse
 */
-GUI$ = (function ($, LIB) {
+FC$ = (function ($, SC) {
 	'use strict';
 
 	// object wrappers to expose shared constants, variables & routines
 	/** @const */
-	var GUI = LIB || {};
+	var FC = SC || {};
 
 
 	// add generic class for styling specificity for calcultor's modal fade in / fade out on body
@@ -36,7 +34,7 @@ GUI$ = (function ($, LIB) {
 	/**
 	* Lightbox help event handler.
 	*/
-	GUI.show_help = function (helpDiv) {
+	FC.show_help = function (helpDiv) {
 		$.featherlight(helpDiv, {beforeOpen: function () {
 			$('body').css({'overflow-y': 'hidden'}); 
 		},
@@ -53,19 +51,19 @@ GUI$ = (function ($, LIB) {
 	var updateZoom = function (zoom) {
 
 		if (zoom === undefined || zoom === null) {
-			LIB.zoomLevel = 1;
+			FC.zoomLevel = 1;
 		} else {
-			LIB.zoomLevel = (LIB.zoomLevel + zoom > 0.50 && LIB.zoomLevel + zoom < 1.50) ? LIB.zoomLevel + zoom : LIB.zoomLevel;
+			FC.zoomLevel = (FC.zoomLevel + zoom > 0.50 && FC.zoomLevel + zoom < 1.50) ? FC.zoomLevel + zoom : FC.zoomLevel;
 		}
 
 		$('.calc-wrap').css({
 			//transform-origin: top left,
 			//zoom: zoomLevel,
-			'-webkit-transform': 'scale(' + LIB.zoomLevel + ')',
-			'-moz-transform': 'scale(' + LIB.zoomLevel + ')',
-			'-ms-transform': 'scale(' + LIB.zoomLevel + ')',
-			'-o-transform': 'scale(' + LIB.zoomLevel + ')',
-			'transform': 'scale(' + LIB.zoomLevel + ')'
+			'-webkit-transform': 'scale(' + FC.zoomLevel + ')',
+			'-moz-transform': 'scale(' + FC.zoomLevel + ')',
+			'-ms-transform': 'scale(' + FC.zoomLevel + ')',
+			'-o-transform': 'scale(' + FC.zoomLevel + ')',
+			'transform': 'scale(' + FC.zoomLevel + ')'
 		});
 	}; // updateZoom = function (zoom)
 
@@ -90,11 +88,11 @@ GUI$ = (function ($, LIB) {
 	/**
 	* initialize CURRENCYDATE -- currency / date dialog
 	*/
-	GUI.init_CURRENCYDATE_Dlg = function () {
+	FC.init_CURRENCYDATE_Dlg = function () {
 
 		// document.getElementById('ccy-select').value=50;
-		document.getElementById('ccy-select').value = LIB.moneyConventions.ccy_format;
-		document.getElementById('date-select').value = LIB.dateConventions.date_format;
+		document.getElementById('ccy-select').value = FC.moneyConventions.ccy_format;
+		document.getElementById('date-select').value = FC.dateConventions.date_format;
 
 		$('#CURRENCYDATE').modal();
 
@@ -105,8 +103,8 @@ GUI$ = (function ($, LIB) {
 		e.preventDefault();
 
 		// must pass numeric value - saves value to cookie
-		LIB.resetNumConventions(parseInt(document.getElementById('ccy-select').value, 10));
-		LIB.resetDateConventions(parseInt(document.getElementById('date-select').value, 10));
+		FC.resetNumConventions(parseInt(document.getElementById('ccy-select').value, 10));
+		FC.resetDateConventions(parseInt(document.getElementById('date-select').value, 10));
 
 		// force page reload
 		// http://stackoverflow.com/questions/3715047/how-to-reload-a-page-using-javascript
@@ -154,7 +152,7 @@ GUI$ = (function ($, LIB) {
 	//		$("#fc-modals").appendTo("body");
 	//	}); // $(document).ready
 
-	return GUI;
+	return FC;
 
-}(jQuery, LIB$));
+}(jQuery, FC$));
 

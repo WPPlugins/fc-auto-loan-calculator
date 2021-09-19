@@ -16,40 +16,39 @@
 
 
 /** 
- * @preserve Copyright 2020 Pine Grove Software, LLC
+ * @preserve Copyright 2021 Pine Grove Software, LLC
  * financial-calculators.com
+ * License: GPL2
  * common.LIB.gpl.js
  */
 
-// eslint-disable-next-line no-unused-vars
-var LIB$; 
-
 /** 
  * @nocollapse
- * @const
  * @return {Object}
  */
-LIB$ = (function () {
+FC$ = (function (STRS) {
 	'use strict';
 
 	// object wrappers to expose shared constants, variables & routines
-	/** @const */
-	var FC = {};
+	var FC = STRS || {};
 
 	/**
 	 * Error messages for numeric text input
 	 */
 	FC.ERR_MSGS = {
-		noDelKey: 'Please use the backspace key to delete.',
-		noCurKeys: 
-			'Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn keys.\n\nUse backspace to delete.\n\nIf value is selected, just start typing new value to clear prior value.\n\nWhen a number is selected (value shown in inverse), use right arrow key to clear selection without clearing value. Then backspace to edit.\n\nTIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one input to the next or previous input.\n\nTIP 2: Generally, editing a value is inefficient. Since values are auto selected, just type the number you want.',
-		noSeparators: 
-			'Do not type the thousand separator character.\n\n(If using US convention, that would be the comma.)\n\nI\'m smart enough to enter them for you!'
+		// noDelKey: 'Please use the backspace key to delete.',
+		noDelKey: FC.strs.s001,
+		noCurKeys: FC.strs.s002 + '\n\n' + FC.strs.s003 + '\n\n' + FC.strs.s004 + '\n\n' + FC.strs.s005 + '\n\n' + FC.strs.s006 + '\n\n' + FC.strs.s007,
+		// 'Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn keys.\n\nUse backspace to delete.\n\nIf value is selected, just start typing new value to clear prior value.\n\nWhen a number is selected (value shown in inverse), use right arrow key to clear selection without clearing value. Then backspace to edit.\n\nTIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one input to the next or previous input.\n\nTIP 2: Generally, editing a value is inefficient. Since values are auto selected, just type the number you want.',
+		noSeparators: FC.strs.s008 + '\n\n' + FC.strs.s009 + '\n\n' + FC.strs.s010
+		// 'Do not type the thousand separator character.\n\n(If using US convention, that would be the comma.)\n\nI\'m smart enough to enter them for you!'
 	};
 
 	// error strings
-	var esInvalidDateMath = 'An unknown date calculation error occurred.\nPlease provide us with your inputs and settings so that we can fix this. Thank you.';
-	var esInvalidYear = 'Date is not valid - bad year.';
+	// var esInvalidDateMath = 'An unknown date calculation error occurred.\nPlease provide us with your inputs and settings so that we can fix this. Thank you.';
+	var esInvalidDateMath = FC.strs.s011 + '\n\n' + FC.strs.s012;
+	// var esInvalidYear = 'Date is not valid - bad year.';
+	var esInvalidYear = FC.strs.s013;
 
 
 	// errors
@@ -579,7 +578,8 @@ LIB$ = (function () {
 	/** @const */
 	FC.US_DECIMAL = '.';
 	/** @const */
-	FC.MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+	// FC.MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+	FC.MONTHS = [FC.strs.s014, FC.strs.s015, FC.strs.s016, FC.strs.s017, FC.strs.s018, FC.strs.s019, FC.strs.s020, FC.strs.s021, FC.strs.s022, FC.strs.s023, FC.strs.s024, FC.strs.s025];
 	//Date objects are based on a time value that is the number of milliseconds since 1 January, 1970 UTC.
 	/** @const */
 	FC.MIN_YEAR = 1970;
@@ -1662,7 +1662,8 @@ LIB$ = (function () {
 				oddDays = 0;
 
 				if (fDate.getTime() > lDate.getTime()) {
-					alert('Error: dates out of sequence.');
+					// alert('Error: dates out of sequence.');
+					alert(FC.strs.s026);
 					return false;
 				} else if (fDate.getTime() === lDate.getTime()) {
 					term.days = days;
@@ -1902,7 +1903,8 @@ LIB$ = (function () {
 			return this.data[i];
 		} catch (e) {
 			// exception
-			return 'Exception ' + e + ' occurred when accessing ' + i;
+			// return 'Exception ' + e + ' occurred when accessing ' + i;
+			return FC.strs.s027 + ' ' + e + ' ' + FC.strs.s028 + ' ' + i;
 		}
 	};
 
@@ -1930,7 +1932,8 @@ LIB$ = (function () {
 			this.size += 1;
 		} catch (e) {
 			// exception
-			return 'Invalid index ' + i;
+			// return 'Invalid index ' + i;
+			return FC.strs.s029 + ' ' + i;
 		}
 	};
 
@@ -1951,7 +1954,8 @@ LIB$ = (function () {
 			return element;
 		} catch (e) {
 			// exception
-			return 'Invalid index ' + index;
+			// return 'Invalid index ' + index;
+			return FC.strs.s029 + ' ' + index;
 		}
 	};
 
@@ -2095,4 +2099,4 @@ LIB$ = (function () {
 	};
 
 	return FC;
-}());
+}(FC$));

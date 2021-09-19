@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fc auto loan calculator plugin\n"
+"POT-Creation-Date: 2021-09-18 13:50-0400\n"
+"PO-Revision-Date: 2021-09-18 15:34-0400\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-KeywordsList: __;_e;esc_attr__;esc_attr_e;esc_html__;esc_html_e;_x;"
+"_ex;esc_attr_x;esc_html_x;_n;_nx\n"
+"X-Poedit-SearchPath-0: en/calculator.gui.php\n"
+"X-Poedit-SearchPath-1: fc-autoloan-calculator.php\n"
+"X-Poedit-SearchPath-2: js/interface.AUTOLOAN-WIDGET.js\n"
+
+#: en/calculator.gui.php:48 en/calculator.gui.php:197 en/calculator.gui.php:347
+#: en/calculator.gui.php:498
+msgid "Car Price?"
+msgstr "Autó ára?"
+
+#: en/calculator.gui.php:55 en/calculator.gui.php:204 en/calculator.gui.php:354
+msgid "Down Payment?"
+msgstr "Előleg?"
+
+#: en/calculator.gui.php:62 en/calculator.gui.php:211 en/calculator.gui.php:361
+#: en/calculator.gui.php:512
+msgid "Loan Amount?"
+msgstr "Hitelösszeg?"
+
+#: en/calculator.gui.php:69 en/calculator.gui.php:218 en/calculator.gui.php:368
+#: en/calculator.gui.php:519
+msgid "Enter a \"0\" (zero) for one unknown value above."
+msgstr "Adjon meg egy \"0\"-t (nulla) a fenti ismeretlen értékhez."
+
+#: en/calculator.gui.php:74 en/calculator.gui.php:223
+msgid "Months?"
+msgstr "Hónapokig?"
+
+#: en/calculator.gui.php:82 en/calculator.gui.php:381 en/calculator.gui.php:532
+msgid "Annual Interest Rate?"
+msgstr "Éves kamatláb?"
+
+#: en/calculator.gui.php:90
+msgid "Payment Due?"
+msgstr "Fizetés esedékes?"
+
+#: en/calculator.gui.php:94
+msgid "Period End"
+msgstr "Időszak vége"
+
+#: en/calculator.gui.php:95
+msgid "Period Start"
+msgstr "Időszak kezdete"
+
+#: en/calculator.gui.php:105
+msgid "Monthly Payment"
+msgstr "Havi fizetendő"
+
+#: en/calculator.gui.php:113 en/calculator.gui.php:262
+#: en/calculator.gui.php:413
+msgid "Down Payment Pct."
+msgstr "Előleg Pct."
+
+#: en/calculator.gui.php:121 en/calculator.gui.php:270
+#: en/calculator.gui.php:421 en/calculator.gui.php:573
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Interest"
+msgstr "Teljes kamat"
+
+#: en/calculator.gui.php:128 en/calculator.gui.php:277
+#: en/calculator.gui.php:428
+msgid "Total P & I"
+msgstr "Összesen P & I"
+
+#: en/calculator.gui.php:141
+msgid "Calculate"
+msgstr "Számítás"
+
+#: en/calculator.gui.php:142 en/calculator.gui.php:293
+#: en/calculator.gui.php:440 en/calculator.gui.php:595
+msgid "Clear"
+msgstr "Törlés"
+
+#: en/calculator.gui.php:143 en/calculator.gui.php:294
+#: en/calculator.gui.php:441 en/calculator.gui.php:596
+msgid "Print"
+msgstr "Nyomtatás"
+
+#: en/calculator.gui.php:144 en/calculator.gui.php:295
+#: en/calculator.gui.php:442 en/calculator.gui.php:597
+msgid "Help"
+msgstr "Segítség"
+
+#: en/calculator.gui.php:147 en/calculator.gui.php:298
+#: en/calculator.gui.php:445
+msgid "Schedule"
+msgstr "Időzítés"
+
+#: en/calculator.gui.php:148 en/calculator.gui.php:299
+#: en/calculator.gui.php:446 en/calculator.gui.php:601
+msgid "Charts"
+msgstr "Diagramok"
+
+#: en/calculator.gui.php:157 en/calculator.gui.php:307
+#: en/calculator.gui.php:454 en/calculator.gui.php:607
+msgid "click to change currency or date format"
+msgstr "kattintson a pénznem vagy a dátum formátumának megváltoztatásához"
+
+#: en/calculator.gui.php:165 en/calculator.gui.php:315
+#: en/calculator.gui.php:462 en/calculator.gui.php:614
+msgid "Make me smaller."
+msgstr "Kisebbé tesz engem."
+
+#: en/calculator.gui.php:166 en/calculator.gui.php:316
+#: en/calculator.gui.php:463 en/calculator.gui.php:615
+msgid "Original Size"
+msgstr "Eredeti méret"
+
+#: en/calculator.gui.php:167 en/calculator.gui.php:317
+#: en/calculator.gui.php:464 en/calculator.gui.php:616
+msgid "Make me larger."
+msgstr "Tegyél nagyobbá."
+
+#: en/calculator.gui.php:231
+msgid "Interest Rate?"
+msgstr "Kamatláb?"
+
+#: en/calculator.gui.php:239 en/calculator.gui.php:389
+#: en/calculator.gui.php:541
+msgid "Payment Method?"
+msgstr "Fizetési mód?"
+
+#: en/calculator.gui.php:243 en/calculator.gui.php:393
+#: en/calculator.gui.php:545
+msgid "End-of-Period"
+msgstr "Az időszak vége"
+
+#: en/calculator.gui.php:244 en/calculator.gui.php:394
+#: en/calculator.gui.php:546
+msgid "Start-of-Period"
+msgstr "Az időszak kezdete"
+
+#: en/calculator.gui.php:254 en/calculator.gui.php:405
+#: en/calculator.gui.php:557
+msgid "Payment Amount"
+msgstr "Fizetendő összeg"
+
+#: en/calculator.gui.php:292 en/calculator.gui.php:439
+#: en/calculator.gui.php:594
+msgid "Calc"
+msgstr "Calc"
+
+#: en/calculator.gui.php:373 en/calculator.gui.php:524
+msgid "Number of Months?"
+msgstr "Hónapok száma?"
+
+#: en/calculator.gui.php:505
+msgid "Down Payment Amount?"
+msgstr "Előleg összege?"
+
+#: en/calculator.gui.php:565
+msgid "Down Payment Percent"
+msgstr "Előleg százalék"
+
+#: en/calculator.gui.php:580
+msgid "Total Principal & Interest"
+msgstr "Tőke és kamatok összesen"
+
+#: en/calculator.gui.php:600
+msgid "Payment Schedule"
+msgstr "Fizetési ütemterv"
+
+#: en/calculator.gui.php:637
+msgid "Auto Loan Calculator Help"
+msgstr "Autóhitel kalkulátor segítség"
+
+#: en/calculator.gui.php:638
+msgid ""
+"Use this calculator to calculate loan details when the down payment is "
+"expressed as an amount."
+msgstr ""
+"Ezzel a számológéppel kiszámíthatja a hitel részleteit, ha az előleg "
+"összegként van kifejezve."
+
+#: en/calculator.gui.php:639
+msgid ""
+"Unlike a general loan calculator, this calculator allows for two unknown "
+"values. In addition to solving for the monthly payment amount, it will also "
+"calculate the \"Car Price\", the \"Down Payment Amount\" or the \"Loan Amount"
+"\". Just enter a \"0\" (zero) for one of the three values and provide the "
+"other two."
+msgstr ""
+"Az általános hitelkalkulátorral ellentétben ez a kalkulátor két ismeretlen "
+"értéket is figyelembe vesz. A havi törlesztőrészlet megoldása mellett "
+"kiszámítja az \"autó árát\", az \"előleg összegét\" vagy a \"hitelösszeget\" "
+"is. A három érték közül csak egy \"0\"-t (nulla) kell beírnia, és megadni a "
+"másik kettőt."
+
+#: en/calculator.gui.php:640
+msgid ""
+"Note that the calculator calculates what percentage the down payment is of "
+"the price of the car. This is handy when a lender requires a borrower to "
+"provide a minimum percentage cash deposit."
+msgstr ""
+"Vegye figyelembe, hogy a kalkulátor kiszámítja, hogy az előleg hány "
+"százaléka az autó árának. Ez akkor hasznos, ha a hitelező a hitelfelvevőtől "
+"egy minimális százalékos készpénzbetétet követel meg."
+
+#: en/calculator.gui.php:641
+msgid "The term (duration) of the loan is expressed as a number of months."
+msgstr "A hitel futamideje (időtartama) hónapokban van megadva."
+
+#: en/calculator.gui.php:643
+msgid "months"
+msgstr "hónap"
+
+#: en/calculator.gui.php:643
+msgid "years"
+msgstr "év"
+
+#: en/calculator.gui.php:644
+msgid "120 months = 10 years"
+msgstr "120 hónap = 10 év"
+
+#: en/calculator.gui.php:645
+msgid "180 months = 15 years"
+msgstr "180 hónap = 15 év"
+
+#: en/calculator.gui.php:646
+msgid "240 months = 20 years"
+msgstr "240 hónap = 20 év"
+
+#: en/calculator.gui.php:647
+msgid "360 months = 30 years"
+msgstr "360 hónap = 30 év"
+
+#: en/calculator.gui.php:649
+msgid ""
+"If you need the ability to print the amortization schedule, or more "
+"flexibility such as selecting different payment or compounding frequencies "
+"or the ability to calculate term or interest rate, please see the auto loan "
+"calculator here"
+msgstr ""
+"Ha szüksége van a törlesztési ütemterv kinyomtatására, vagy nagyobb "
+"rugalmasságra, például különböző fizetési vagy kamatozási gyakoriságok "
+"kiválasztására, illetve a futamidő vagy a kamatláb kiszámításának "
+"lehetőségére, kérjük, tekintse meg az autóhitel-kalkulátort itt"
+
+#: en/calculator.gui.php:668
+msgid "Currency and Date Conventions"
+msgstr "Pénznemek és dátumok"
+
+#: en/calculator.gui.php:816
+msgid ""
+"All calculators will remember your choice. You may also change it at any "
+"time."
+msgstr ""
+"Minden számológép emlékezni fog a választására. Bármikor megváltoztathatja "
+"azt."
+
+#: en/calculator.gui.php:817
+msgid ""
+"Clicking <b>\"Save changes\"</b> will cause the calculator to reload. Your "
+"edits will be lost."
+msgstr ""
+"A <b>\"Módosítások mentése</b> \" gombra kattintva a számológép "
+"újratöltődik. A módosítások elvesznek."
+
+#: en/calculator.gui.php:820
+msgid "Cancel"
+msgstr "Mégsem"
+
+#: en/calculator.gui.php:821
+msgid "Save changes"
+msgstr "Beállítások mentése"
+
+#: fc-autoloan-calculator.php:185
+msgid "Please enter a valid number for \"sc_price\"."
+msgstr "Kérjük, adjon meg egy érvényes számot az \"sc_price\" számára."
+
+#: fc-autoloan-calculator.php:189
+msgid "Please enter a valid number for \"sc_dwn_pmt\"."
+msgstr "Kérjük, adjon meg egy érvényes számot a \"sc_dwn_pmt\" számára."
+
+#: fc-autoloan-calculator.php:193
+msgid "Please enter a valid number for \"sc_loan_amt\"."
+msgstr "Kérjük, adjon meg egy érvényes számot az \"sc_loan_amt\" számára."
+
+#: fc-autoloan-calculator.php:197
+msgid "Please enter a valid number for \"sc_n_months\"."
+msgstr "Kérjük, adjon meg egy érvényes számot a \"sc_n_months\" értékhez."
+
+#: fc-autoloan-calculator.php:201
+msgid "Please enter a valid number for \"sc_rate\"."
+msgstr "Kérjük, adjon meg egy érvényes számot az \"sc_rate\" számára."
+
+#: fc-autoloan-calculator.php:242 fc-autoloan-calculator.php:245
+#: fc-autoloan-calculator.php:248 fc-autoloan-calculator.php:549
+#: fc-autoloan-calculator.php:705 fc-autoloan-calculator.php:715
+msgid "No"
+msgstr "Nem"
+
+#: fc-autoloan-calculator.php:270
+msgid "Please enter a valid number for \"op_loan_amt\"."
+msgstr "Kérjük, adjon meg egy érvényes számot az \"op_loan_amt\" számára."
+
+#: fc-autoloan-calculator.php:274
+msgid "Please enter a valid number for \"op_n_months\"."
+msgstr "Kérjük, adjon meg egy érvényes számot az \"op_n_months\" értékhez."
+
+#: fc-autoloan-calculator.php:278
+msgid "Please enter a valid number for \"op_rate\"."
+msgstr "Kérjük, adjon meg egy érvényes számot az \"op_rate\" számára."
+
+#: fc-autoloan-calculator.php:536
+msgid "Widget's size?"
+msgstr "Widget mérete?"
+
+#: fc-autoloan-calculator.php:538
+msgid "Tiny (max width = 150px)"
+msgstr "Apró (maximális szélesség = 150px)"
+
+#: fc-autoloan-calculator.php:539
+msgid "Small (max width = 290px)"
+msgstr "Kicsi (maximális szélesség = 290px)"
+
+#: fc-autoloan-calculator.php:540
+msgid "Medium (max width = 340px)"
+msgstr "Közepes (maximális szélesség = 340px)"
+
+#: fc-autoloan-calculator.php:541
+msgid "Large (max width = 440px)"
+msgstr "Nagy (maximális szélesség = 440px)"
+
+#: fc-autoloan-calculator.php:547
+msgid "Load custom style sheet?"
+msgstr "Egyéni stíluslap betöltése?"
+
+#: fc-autoloan-calculator.php:550 fc-autoloan-calculator.php:706
+#: fc-autoloan-calculator.php:716
+msgid "Yes"
+msgstr "Igen"
+
+#: fc-autoloan-calculator.php:554
+msgid ""
+"If \"Yes\" loads &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-calculator"
+"\\css\\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom."
+"css</b> modify the widget's look. Editing the provided custom stylesheet is "
+"the best way to change colors."
+msgstr ""
+"Ha \"Igen\", akkor betölti a &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-"
+"calculator\\css\\fin-calc-widgets-custom.css fájlt. A <b>fin-calc-widgets-"
+"custom.css</b> fájlban található bejegyzések módosítják a widget kinézetét. "
+"A színek megváltoztatásának legjobb módja a megadott egyéni stíluslap "
+"szerkesztése."
+
+#: fc-autoloan-calculator.php:560
+msgid "Set a default currency?"
+msgstr "Alapértelmezett pénznem beállítása?"
+
+#: fc-autoloan-calculator.php:562
+msgid "Use visitor's browser's settings to set currency - do not override."
+msgstr ""
+"Használja a látogató böngészőjének beállításait a pénznem beállításához - ne "
+"írja felül."
+
+#: fc-autoloan-calculator.php:681
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"currency and number formatting conventions. If you wish, you may override "
+"the calculator and set a default currency. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Amikor a felhasználó először látogat el a webhelyére, a számológép a "
+"böngésző pénznem- és számformázási konvencióit használja. Ha szeretné, "
+"felülbírálhatja a számológépet, és beállíthat egy alapértelmezett pénznemet. "
+"A felhasználónak lehetősége lesz bármelyik beállítást felülbírálni."
+
+#: fc-autoloan-calculator.php:686
+msgid "Set a date format convention?"
+msgstr "Állítson be egy dátumformátum egyezményt?"
+
+#: fc-autoloan-calculator.php:688
+msgid "Use visitor's browser's settings to set date format - do not override."
+msgstr ""
+"Használja a látogató böngészőjének beállításait a dátumformátum "
+"beállításához - ne írja felül."
+
+#: fc-autoloan-calculator.php:699
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"date conventions to set the date format. If you wish, you may override the "
+"calculator and set a default format. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Amikor a felhasználó először látogat el a webhelyére, a számológép a "
+"böngésző dátumkonvencióit használja a dátumformátum beállításához. Ha "
+"szeretné, felülbírálhatja a számológépet, és beállíthat egy alapértelmezett "
+"formátumot. A felhasználónak lehetősége lesz bármelyik beállítást "
+"felülbírálni."
+
+#: fc-autoloan-calculator.php:703
+msgid "Hide the resize buttons?"
+msgstr "Elrejteni a méretváltoztató gombokat?"
+
+#: fc-autoloan-calculator.php:713
+msgid "Allow plugin to add a link to financial-calculators.com?"
+msgstr ""
+"Engedélyezze a plugin hozzáadni egy linket a financial-calculators.com-hoz?"
+
+#: fc-autoloan-calculator.php:720
+msgid ""
+"If \"Yes\", one discreet follow link will be inserted in the calculator. If "
+"you allow the link, you can rebrand the calculator to include your name or "
+"that of your business. Resetting this option to \"No\" at any time will "
+"remove the links. See FAQ's for details."
+msgstr ""
+"Ha \"Igen\", akkor egy diszkrét követési link kerül beillesztésre a "
+"számológépbe. Ha engedélyezi a linket, akkor a kalkulátort átnevezheti, hogy "
+"tartalmazza az Ön vagy vállalkozása nevét. Ha bármikor visszaállítja ezt az "
+"opciót \"Nem\"-re, a linkek eltávolításra kerülnek. A részletekért lásd a "
+"GYIK-et."
+
+#: fc-autoloan-calculator.php:724
+msgid "Add Your Brand Name"
+msgstr "Márkanév hozzáadása"
+
+#: fc-autoloan-calculator.php:725
+msgid ""
+"You may brand this widget with your brand. <b>Example: \"<b>Abe's Auto</b>"
+"\"</b> will be preappended to \"Auto Loan Calculator\" For this to work, the "
+"above \"add link\" option must be set to \"Yes\"."
+msgstr ""
+"Ezt a widgetet a saját márkájával is megjelölheti. <b>Példa:</b> \"Ahhoz, "
+"hogy ez működjön, a fenti <b>\"</b> link hozzáadása\" opciót \"Igen\"-re "
+"kell állítani."
+
+#: fc-autoloan-calculator.php:730
+msgid "Default price"
+msgstr "Alapértelmezett ár"
+
+#: fc-autoloan-calculator.php:731
+msgid "Default down payment"
+msgstr "Alapértelmezett előleg"
+
+#: fc-autoloan-calculator.php:734
+msgid "Default loan amount"
+msgstr "Nemteljesítő hitelösszeg"
+
+#: fc-autoloan-calculator.php:735
+msgid "Default number of months"
+msgstr "Alapértelmezett hónapok száma"
+
+#: fc-autoloan-calculator.php:738
+msgid "Default interest rate"
+msgstr "Késedelmi kamatláb"
+
+#: fc-autoloan-calculator.php:740
+msgid "Enter only digits.<br>No formatting."
+msgstr "Csak számjegyeket írjon be.<br>Nincs formázás."
+
+#: fc-autoloan-calculator.php:745
+msgid ""
+"<b>Note:</b> Your visitors will be able to select the date and currency "
+"conventions they need by clicking on \"<b>$ : MM/DD/YYYY</b>\" in the "
+"calculator's lower right corner."
+msgstr ""
+"<b>Megjegyzés</b>: A látogatók a számológép jobb alsó sarkában található<b>"
+"\"$ : MM/DD/YYYY</b>\" gombra kattintva kiválaszthatják a kívánt dátumot és "
+"pénznemet."
+
+#: fc-autoloan-calculator.php:765 fc-autoloan-calculator.php:767
+msgid "FC Auto Loan Calculator"
+msgstr "FC Autóhitel kalkulátor"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "en"
+msgstr "en"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Please use the backspace key to delete."
+msgstr "Kérjük, a törléshez használja a backspace billentyűt."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn "
+"keys."
+msgstr ""
+"A bal, fel és le nyílbillentyűk letiltva. A home, end, pgup és pgdn "
+"billentyűk szintén."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Use backspace to delete."
+msgstr "A törléshez használja a backspace billentyűt."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "If value is selected, just start typing new value to clear prior value."
+msgstr ""
+"Ha az érték ki van választva, csak kezdje el az új érték beírását a korábbi "
+"érték törléséhez."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"When a number is selected (value shown in inverse), use right arrow key to "
+"clear selection without clearing value. Then backspace to edit."
+msgstr ""
+"Ha egy szám ki van jelölve (az érték inverzben jelenik meg), a jobb oldali "
+"nyílbillentyűvel törölheti a kijelölést az érték törlése nélkül. Ezután a "
+"szerkesztéshez lépjen vissza."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one "
+"input to the next or previous input."
+msgstr ""
+"TIPP: Általában a legjobb a TAB vagy a SHIFT-TAB billentyűket használni az "
+"egyik bevitelről a következő vagy az előző bevitelre való áttéréshez."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP 2: Generally, editing a value is inefficient. Since values are auto "
+"selected, just type the number you want."
+msgstr ""
+"TIPP 2: Általában az érték szerkesztése nem hatékony. Mivel az értékek "
+"automatikusan kiválasztódnak, csak írja be a kívánt számot."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "Do not type the thousand separator character."
+msgstr "Ne írja be az ezer elválasztó karaktert."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "(If using US convention, that would be the comma.)"
+msgstr "(Ha az amerikai konvenciót használjuk, akkor ez a vessző lenne.)"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "I'm smart enough to enter them for you!"
+msgstr "Elég okos vagyok ahhoz, hogy beírjam őket helyetted!"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "An unknown date calculation error occurred."
+msgstr "Ismeretlen dátumszámítási hiba történt."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid ""
+"Please provide us with your inputs and settings so that we can fix this. "
+"Thank you."
+msgstr ""
+"Kérjük, adja meg nekünk a bemeneteket és a beállításokat, hogy ezt meg "
+"tudjuk javítani. Köszönjük."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Date is not valid - bad year."
+msgstr "A dátum nem érvényes - rossz év."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Jan"
+msgstr "Jan"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Feb"
+msgstr "Feb"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Mar"
+msgstr "Márc"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Apr"
+msgstr "Ápr"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "May"
+msgstr "Máj"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jun"
+msgstr "Jún"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jul"
+msgstr "Júl"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Aug"
+msgstr "Aug"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Sept"
+msgstr "Szept"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Oct"
+msgstr "Okt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Nov"
+msgstr "Nov"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Dec"
+msgstr "Dec"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Error: dates out of sequence."
+msgstr "Hiba: a dátumok nem a megfelelő sorrendben vannak."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Exception"
+msgstr "Kivétel"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "occurred when accessing"
+msgstr "történt, amikor a"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Invalid index"
+msgstr "Érvénytelen index"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Internal limit reached. Balance exceeds +/- 99 trillion."
+msgstr ""
+"Belső határérték elérve. Az egyenleg meghaladja a +/- 99 billió forintot."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "YTD"
+msgstr "YTD"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Running Totals"
+msgstr "Futó összesítés"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Your Personalized Loan Schedule"
+msgstr "Az Ön személyre szabott hitel ütemezése"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Last payment amount decreased by"
+msgstr "Az utolsó kifizetés összege csökkent"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "due to rounding"
+msgstr "kerekítés miatt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Last payment amount increased by"
+msgstr "Az utolsó kifizetés összege megemelkedett"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Auto Loan Summary"
+msgstr "Autóhitel összefoglaló"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Car Price"
+msgstr "Autó ára"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Down Payment"
+msgstr "Előleg"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Loan Amount"
+msgstr "Kölcsön összege"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Number of Payments"
+msgstr "Kifizetések száma"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Annual Interest Rate"
+msgstr "Éves kamatláb"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Periodic Payment"
+msgstr "Időszakos fizetés"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Loan Date"
+msgstr "Kölcsön dátuma"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "1st Payment Due"
+msgstr "1. esedékes fizetés"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Payment Frequency"
+msgstr "Fizetési gyakoriság"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Last Payment Due"
+msgstr "Utolsó esedékes fizetés"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total Interest Due"
+msgstr "Összes esedékes kamat"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total All Payments"
+msgstr "Összes kifizetés összesen"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Auto Loan Payment Schedule"
+msgstr "Autóhitel fizetési ütemterv"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Year"
+msgstr "Év"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Date"
+msgstr "Dátum"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Payment"
+msgstr "Fizetés"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Interest"
+msgstr "Kamat"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Principal"
+msgstr "Fő"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Balance"
+msgstr "Egyenleg"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Calculation method: Normal"
+msgstr "Számítási módszer: Normál"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Principal"
+msgstr "Teljes főösszeg"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Pct. of Total Payments"
+msgstr "Az összes kifizetés aránya"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Annual Principal and Interest Totals"
+msgstr "Éves tőke- és kamatösszegek"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Accumulated Principal and Interest with Remaining Balance"
+msgstr "Felhalmozott tőke és kamat a fennmaradó egyenleggel együtt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Total Principal and Interest"
+msgstr "Tőke és kamatok összesen"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Loan"
+msgstr "Hitel"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid ""
+"One of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" must be "
+"\"0\"."
+msgstr ""
+"A következők egyike: Az \"Ár\", \"Előleg\" vagy \"Hitelösszeg\" értéke \"0\" "
+"kell, hogy legyen."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"You may use our general purpose loan calculator if you don't want to "
+"consider purchase price."
+msgstr ""
+"Használhatja általános célú hitelkalkulátorunkat, ha nem kívánja figyelembe "
+"venni a vételárat."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"Only one of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" "
+"can be \"0\"."
+msgstr ""
+"A következők közül csak az egyik: \"Ár\", \"Előleg\" vagy \"Hitelösszeg\" "
+"lehet \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "There are too many unknown values."
+msgstr "Túl sok ismeretlen érték van."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "Only one value may be \"0.\""
+msgstr "Csak egy érték lehet \"0\""

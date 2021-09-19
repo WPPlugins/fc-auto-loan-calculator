@@ -2,9 +2,9 @@
 Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
-Requires at least: 2.9.0
-Tested up to: 5.6
-Stable tag: 1.4.4
+Requires at least: 5.0.0
+Tested up to: 5.8
+Stable tag: 1.5
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -12,11 +12,11 @@ Calculates loan payment and downpayment or affordable car price. Prepares an amo
 
 == Description ==
 
- The FC Auto Loan Calculator calculates the monthly payment as well as the affordable car price, down payment required or the loan amount. It will create a detailed amortization schedule with date based payments as well as a set of colorful charts. A site's users can select their own currency and date convention used in loan schedule. Ideal if site attracts visitors from around the globe. Four predefined sizes or modify CSS file to customize size and colors. Supports touch and a responsive designed website. [Auto Loan Calculator Plugin](https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin) is based on and uses the code from my [Auto Loan Calculator](https://financial-calculator.com/auto-loan-calculator).
+ The FC Auto Loan Calculator calculates the monthly payment as well as the affordable car price, down payment required or the loan amount. It will create a detailed amortization schedule with date based payments as well as a set of colorful charts. A site's users can select their own currency and date convention used in loan schedule. Ideal if site attracts visitors from around the globe. Four predefined sizes or modify CSS file to customize size and colors. Supports touch and a responsive designed website. [Auto Loan Calculator Plugin](https://financial-calculators.com/calculator-plugins/auto-loan-plugin) is based on and uses the code from my [Auto Loan Calculator](https://financial-calculator.com/auto-loan-calculator).
 
 *Rebranding with your site's brand name is supported and encouraged.*
 
-The plugin may be used (a) in a post or page's content area via a *shortcode*; or (b) used in a *sidebar widget area*; or (c) called from any template file. See __usage__ under installation for details.
+The plugin may be used (a) in a post or page's content area via a *shortcode*; or (b) used in a *widget area*; or (c) called from any template file. See __usage__ under installation for details.
 
 
 **Installation**
@@ -30,7 +30,7 @@ Activate the plugin through the *Plugins -> Installed Plugins* menu in WordPress
 
 There are 3 mutually exclusive ways you can deploy the calculator to an individual page (though you can use all three methods on different pages within a site):
 
-1. If you are using widgets, just add the plugin to the sidebar through the Appearance -> Widgets menu in WordPress. Be sure to click *Save*.
+1. If your theme supports widgets, add the plugin to a widget area through the Appearance -> Widgets menu in WordPress. WordPress introduced the block editor to the Admin's widget management screen in v5.8. To install this plugin as a widget in 5.8 or later, install the widget shortcode and then copy the plugin's shortcode to it.
 2. Add the following code **&lt;?php show_fcautoloan_plugin(); ?&gt;** to your template where you want the calculator to appear. See below for options.
 3. Add the shortcode **[fcautoloanplugin]** in the content area of your page or post and configure shortcode parameters.
 
@@ -88,7 +88,7 @@ If you set the option to "Yes" without making any changes, the calculator will c
 
 *Enhanced Internationalization*
 
-New: Support for over 90 currency signs (using appropriate nummber formatting conventions) and 6 date formats (mm/dd/yyyy, dd/mm/yyyy, yyyy.mm.dd etc.). If neither the website developer or the user makes a selection, the calculator will read the browser's default currency and date options and automatically use them. Without doing anything, a website visitor from Japan visiting a website hosted in France will initially see a floating yen sign. The website developer can easily override this default behavior by setting either shortcodes or function options. The user (if the website designer keeps the feature enabled) can override both and select a currency and date format.
+Support for over 90 currency signs (using appropriate nummber formatting conventions) and 6 date formats (mm/dd/yyyy, dd/mm/yyyy, yyyy.mm.dd etc.). If neither the website developer or the user makes a selection, the calculator will read the browser's default currency and date options and automatically use them. Without doing anything, a website visitor from Japan visiting a website hosted in France will initially see a floating yen sign. The website developer can easily override this default behavior by setting either shortcodes or function options. The user (if the website designer keeps the feature enabled) can override both and select a currency and date format.
 
 *To summarize, the plugin determines what currency symbol (and date format) to use by applying the following rules:*
 
@@ -97,15 +97,34 @@ New: Support for over 90 currency signs (using appropriate nummber formatting co
 3. Otherwise, the calculator plugin will attempt to read the browser's currency default and pick a currency symbol.
 4. Otherwise, the plugin defaults to using the '$' symbol.
 
+*Language Translations*
 
+New in v1.5, support for 14 languages in addition to English. The plugin also includes a translation template file (.POT) in the "languages" folder. Using a POT/PO file editor, website owners can translate this plugin to any language supported by WordPress.
 
-*Roadmap:*
+The supported languages are:
 
-1. Redesign that allows multiple calculators to work on the same web page - completed v.1.2.0.
-1. Allow website owner to select a default currency and date format - completed v.1.4.0
-1. Give website owners the ability to not let their visitors change the default date format or currency - completed v.1.3.0
-	
-Contact me if you would like to help test any of these new features.
+da :  Danish : Dansk
+nl :  Dutch : Nederlandse
+fi :  Finnish : Suomalainen
+fr :  French : Français
+de :  German : Deutsch
+hu :  Hungarian : Magyar
+it :  Italian : Italiano
+lt :  Lithuanian : Lietuvių
+pl :  Polish : Polski
+pt :  Portuguese : Português
+ro :  Romanian : Românesc
+ru :  Russian : Русский
+es :  Spanish : Español
+sv :  Swedish : Svenska
+
+Notes: (1) The plugin depends on the site's "Site Language" setting to display to your visitors the correct language. The files in the language folder can be renamed if needed. For example, if you want the plug to display in Portuguese the .MO and .JSON files include assume your site's language setting is Portuguese (Portugal) which is local pt_PT. But if your site is in Brazil, you'll need to rename the plugin's language files to use pt_BR. (2) At this time, these translations were computer generated. A fluent speaker can edit the included .PO file and regenerate the .MO file to update the tranlation. (3) If you are willing to allow me to include your edits with the plugin, I'll regenerate the .MO, and if needed the .JSON files for you.
+
+I am making the other calculators at my website available free-of-charge to bloggers who are abe to help with translation. See the website for details.
+
+*Support*
+
+I'm happy to offer support for all my plugins. If you have a question or face an issue, please go to the plugin page linked in the description above and leave your question at the bottom of the page. I'm able to provide faster support at my site than I am on the WordPress.org website.
 
 *Other Calculators*
 
@@ -167,6 +186,10 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.5.0 =
+* Added initial support for language translations
+* Change in the minimum required WordPress version to v5.0 (requires i18n support)
+* Added documentation how site owners can hide or disable an input from visitors near the top of source file: en/calulator.gui.php
 = 1.4.4 =
 * Fixed a style which made the calculator way too tall on some themes (specifically Neve Theme by Themeisle).
 = 1.4.3 =

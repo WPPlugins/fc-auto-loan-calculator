@@ -1,0 +1,794 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fc auto loan calculator plugin\n"
+"POT-Creation-Date: 2021-09-18 14:02-0400\n"
+"PO-Revision-Date: 2021-09-18 14:24-0400\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==0 || (n!=1 && n%100>=1 && n"
+"%100<=19) ? 1 : 2);\n"
+"X-Poedit-KeywordsList: __;_e;esc_attr__;esc_attr_e;esc_html__;esc_html_e;_x;"
+"_ex;esc_attr_x;esc_html_x;_n;_nx\n"
+"Last-Translator: \n"
+"Language: ro_RO\n"
+"X-Poedit-SearchPath-0: en/calculator.gui.php\n"
+"X-Poedit-SearchPath-1: fc-autoloan-calculator.php\n"
+"X-Poedit-SearchPath-2: js/interface.AUTOLOAN-WIDGET.js\n"
+
+#: en/calculator.gui.php:48 en/calculator.gui.php:197 en/calculator.gui.php:347
+#: en/calculator.gui.php:498
+msgid "Car Price?"
+msgstr "Preț mașină?"
+
+#: en/calculator.gui.php:55 en/calculator.gui.php:204 en/calculator.gui.php:354
+msgid "Down Payment?"
+msgstr "Plata în avans?"
+
+#: en/calculator.gui.php:62 en/calculator.gui.php:211 en/calculator.gui.php:361
+#: en/calculator.gui.php:512
+msgid "Loan Amount?"
+msgstr "Suma împrumutului?"
+
+#: en/calculator.gui.php:69 en/calculator.gui.php:218 en/calculator.gui.php:368
+#: en/calculator.gui.php:519
+msgid "Enter a \"0\" (zero) for one unknown value above."
+msgstr "Introduceți un \"0\" (zero) pentru o valoare necunoscută de mai sus."
+
+#: en/calculator.gui.php:74 en/calculator.gui.php:223
+msgid "Months?"
+msgstr "Luni?"
+
+#: en/calculator.gui.php:82 en/calculator.gui.php:381 en/calculator.gui.php:532
+msgid "Annual Interest Rate?"
+msgstr "Rata anuală a dobânzii?"
+
+#: en/calculator.gui.php:90
+msgid "Payment Due?"
+msgstr "Plata datorată?"
+
+#: en/calculator.gui.php:94
+msgid "Period End"
+msgstr "Sfârșitul perioadei"
+
+#: en/calculator.gui.php:95
+msgid "Period Start"
+msgstr "Începutul perioadei"
+
+#: en/calculator.gui.php:105
+msgid "Monthly Payment"
+msgstr "Rata lunară"
+
+#: en/calculator.gui.php:113 en/calculator.gui.php:262
+#: en/calculator.gui.php:413
+msgid "Down Payment Pct."
+msgstr "Plata în avans Pct."
+
+#: en/calculator.gui.php:121 en/calculator.gui.php:270
+#: en/calculator.gui.php:421 en/calculator.gui.php:573
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Interest"
+msgstr "Dobânda totală"
+
+#: en/calculator.gui.php:128 en/calculator.gui.php:277
+#: en/calculator.gui.php:428
+msgid "Total P & I"
+msgstr "Total P & I"
+
+#: en/calculator.gui.php:141
+msgid "Calculate"
+msgstr "Calculează"
+
+#: en/calculator.gui.php:142 en/calculator.gui.php:293
+#: en/calculator.gui.php:440 en/calculator.gui.php:595
+msgid "Clear"
+msgstr "Șterge"
+
+#: en/calculator.gui.php:143 en/calculator.gui.php:294
+#: en/calculator.gui.php:441 en/calculator.gui.php:596
+msgid "Print"
+msgstr "Printare"
+
+#: en/calculator.gui.php:144 en/calculator.gui.php:295
+#: en/calculator.gui.php:442 en/calculator.gui.php:597
+msgid "Help"
+msgstr "Ajutor"
+
+#: en/calculator.gui.php:147 en/calculator.gui.php:298
+#: en/calculator.gui.php:445
+msgid "Schedule"
+msgstr "Program"
+
+#: en/calculator.gui.php:148 en/calculator.gui.php:299
+#: en/calculator.gui.php:446 en/calculator.gui.php:601
+msgid "Charts"
+msgstr "Diagrame"
+
+#: en/calculator.gui.php:157 en/calculator.gui.php:307
+#: en/calculator.gui.php:454 en/calculator.gui.php:607
+msgid "click to change currency or date format"
+msgstr "faceți clic pentru a schimba formatul monedei sau al datei"
+
+#: en/calculator.gui.php:165 en/calculator.gui.php:315
+#: en/calculator.gui.php:462 en/calculator.gui.php:614
+msgid "Make me smaller."
+msgstr "Fă-mă mai mic."
+
+#: en/calculator.gui.php:166 en/calculator.gui.php:316
+#: en/calculator.gui.php:463 en/calculator.gui.php:615
+msgid "Original Size"
+msgstr "Original"
+
+#: en/calculator.gui.php:167 en/calculator.gui.php:317
+#: en/calculator.gui.php:464 en/calculator.gui.php:616
+msgid "Make me larger."
+msgstr "Fă-mă mai mare."
+
+#: en/calculator.gui.php:231
+msgid "Interest Rate?"
+msgstr "Rata dobânzii?"
+
+#: en/calculator.gui.php:239 en/calculator.gui.php:389
+#: en/calculator.gui.php:541
+msgid "Payment Method?"
+msgstr "Metoda de plată?"
+
+#: en/calculator.gui.php:243 en/calculator.gui.php:393
+#: en/calculator.gui.php:545
+msgid "End-of-Period"
+msgstr "La sfârșitul perioadei"
+
+#: en/calculator.gui.php:244 en/calculator.gui.php:394
+#: en/calculator.gui.php:546
+msgid "Start-of-Period"
+msgstr "Începutul perioadei"
+
+#: en/calculator.gui.php:254 en/calculator.gui.php:405
+#: en/calculator.gui.php:557
+msgid "Payment Amount"
+msgstr "Sumă Plată"
+
+#: en/calculator.gui.php:292 en/calculator.gui.php:439
+#: en/calculator.gui.php:594
+msgid "Calc"
+msgstr "Calc"
+
+#: en/calculator.gui.php:373 en/calculator.gui.php:524
+msgid "Number of Months?"
+msgstr "Număr de luni?"
+
+#: en/calculator.gui.php:505
+msgid "Down Payment Amount?"
+msgstr "Suma de plată în jos?"
+
+#: en/calculator.gui.php:565
+msgid "Down Payment Percent"
+msgstr "Plata în jos Procentul"
+
+#: en/calculator.gui.php:580
+msgid "Total Principal & Interest"
+msgstr "Total principal și dobândă"
+
+#: en/calculator.gui.php:600
+msgid "Payment Schedule"
+msgstr "Planul de Plăți"
+
+#: en/calculator.gui.php:637
+msgid "Auto Loan Calculator Help"
+msgstr "Calculator de împrumut auto Ajutor"
+
+#: en/calculator.gui.php:638
+msgid ""
+"Use this calculator to calculate loan details when the down payment is "
+"expressed as an amount."
+msgstr ""
+"Utilizați acest calculator pentru a calcula detaliile împrumutului atunci "
+"când avansul este exprimat ca sumă."
+
+#: en/calculator.gui.php:639
+msgid ""
+"Unlike a general loan calculator, this calculator allows for two unknown "
+"values. In addition to solving for the monthly payment amount, it will also "
+"calculate the \"Car Price\", the \"Down Payment Amount\" or the \"Loan Amount"
+"\". Just enter a \"0\" (zero) for one of the three values and provide the "
+"other two."
+msgstr ""
+"Spre deosebire de un calculator general de credite, acest calculator permite "
+"două valori necunoscute. În plus față de calcularea valorii plății lunare, "
+"acesta va calcula, de asemenea, \"Prețul mașinii\", \"Valoarea avansului\" "
+"sau \"Valoarea împrumutului\". Trebuie doar să introduceți un \"0\" (zero) "
+"pentru una dintre cele trei valori și să furnizați celelalte două."
+
+#: en/calculator.gui.php:640
+msgid ""
+"Note that the calculator calculates what percentage the down payment is of "
+"the price of the car. This is handy when a lender requires a borrower to "
+"provide a minimum percentage cash deposit."
+msgstr ""
+"Rețineți că calculatorul calculează procentul pe care avansul îl reprezintă "
+"din prețul mașinii. Acest lucru este util atunci când un creditor cere unui "
+"împrumutat să ofere un procent minim de depozit în numerar."
+
+#: en/calculator.gui.php:641
+msgid "The term (duration) of the loan is expressed as a number of months."
+msgstr "Termenul (durata) împrumutului este exprimat ca număr de luni."
+
+#: en/calculator.gui.php:643
+msgid "months"
+msgstr "luni"
+
+#: en/calculator.gui.php:643
+msgid "years"
+msgstr "ani"
+
+#: en/calculator.gui.php:644
+msgid "120 months = 10 years"
+msgstr "120 de luni = 10 ani"
+
+#: en/calculator.gui.php:645
+msgid "180 months = 15 years"
+msgstr "180 de luni = 15 ani"
+
+#: en/calculator.gui.php:646
+msgid "240 months = 20 years"
+msgstr "240 de luni = 20 de ani"
+
+#: en/calculator.gui.php:647
+msgid "360 months = 30 years"
+msgstr "360 de luni = 30 de ani"
+
+#: en/calculator.gui.php:649
+msgid ""
+"If you need the ability to print the amortization schedule, or more "
+"flexibility such as selecting different payment or compounding frequencies "
+"or the ability to calculate term or interest rate, please see the auto loan "
+"calculator here"
+msgstr ""
+"Dacă aveți nevoie de posibilitatea de a imprima graficul de amortizare sau "
+"de mai multă flexibilitate, cum ar fi selectarea diferitelor frecvențe de "
+"plată sau de compunere sau posibilitatea de a calcula termenul sau rata "
+"dobânzii, consultați calculatorul de credite auto aici"
+
+#: en/calculator.gui.php:668
+msgid "Currency and Date Conventions"
+msgstr "Convenții privind moneda și data"
+
+#: en/calculator.gui.php:816
+msgid ""
+"All calculators will remember your choice. You may also change it at any "
+"time."
+msgstr ""
+"Toate calculatoarele își vor aminti alegerea dumneavoastră. De asemenea, o "
+"puteți schimba în orice moment."
+
+#: en/calculator.gui.php:817
+msgid ""
+"Clicking <b>\"Save changes\"</b> will cause the calculator to reload. Your "
+"edits will be lost."
+msgstr ""
+"Dacă faceți clic pe <b>\"Save changes\" (Salvați modificările</b> ), "
+"calculatorul se va reîncărca. Modificările dvs. vor fi pierdute."
+
+#: en/calculator.gui.php:820
+msgid "Cancel"
+msgstr "Anulează"
+
+#: en/calculator.gui.php:821
+msgid "Save changes"
+msgstr "Salvează modificările"
+
+#: fc-autoloan-calculator.php:185
+msgid "Please enter a valid number for \"sc_price\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"sc_price\"."
+
+#: fc-autoloan-calculator.php:189
+msgid "Please enter a valid number for \"sc_dwn_pmt\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"sc_dwn_pmt\"."
+
+#: fc-autoloan-calculator.php:193
+msgid "Please enter a valid number for \"sc_loan_amt\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"sc_loan_amt\"."
+
+#: fc-autoloan-calculator.php:197
+msgid "Please enter a valid number for \"sc_n_months\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"sc_n_luni\"."
+
+#: fc-autoloan-calculator.php:201
+msgid "Please enter a valid number for \"sc_rate\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"sc_rate\"."
+
+#: fc-autoloan-calculator.php:242 fc-autoloan-calculator.php:245
+#: fc-autoloan-calculator.php:248 fc-autoloan-calculator.php:549
+#: fc-autoloan-calculator.php:705 fc-autoloan-calculator.php:715
+msgid "No"
+msgstr "Nu"
+
+#: fc-autoloan-calculator.php:270
+msgid "Please enter a valid number for \"op_loan_amt\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"op_loan_amt\"."
+
+#: fc-autoloan-calculator.php:274
+msgid "Please enter a valid number for \"op_n_months\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"op_n_luni\"."
+
+#: fc-autoloan-calculator.php:278
+msgid "Please enter a valid number for \"op_rate\"."
+msgstr "Vă rugăm să introduceți un număr valid pentru \"op_rate\"."
+
+#: fc-autoloan-calculator.php:536
+msgid "Widget's size?"
+msgstr "Dimensiunea widget-ului?"
+
+#: fc-autoloan-calculator.php:538
+msgid "Tiny (max width = 150px)"
+msgstr "Mic (lățime maximă = 150px)"
+
+#: fc-autoloan-calculator.php:539
+msgid "Small (max width = 290px)"
+msgstr "Mic (lățime maximă = 290px)"
+
+#: fc-autoloan-calculator.php:540
+msgid "Medium (max width = 340px)"
+msgstr "Mediu (lățime maximă = 340px)"
+
+#: fc-autoloan-calculator.php:541
+msgid "Large (max width = 440px)"
+msgstr "Mare (lățime maximă = 440px)"
+
+#: fc-autoloan-calculator.php:547
+msgid "Load custom style sheet?"
+msgstr "Încărcați o foaie de stil personalizată?"
+
+#: fc-autoloan-calculator.php:550 fc-autoloan-calculator.php:706
+#: fc-autoloan-calculator.php:716
+msgid "Yes"
+msgstr "Da"
+
+#: fc-autoloan-calculator.php:554
+msgid ""
+"If \"Yes\" loads &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-calculator"
+"\\css\\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom."
+"css</b> modify the widget's look. Editing the provided custom stylesheet is "
+"the best way to change colors."
+msgstr ""
+"Dacă \"Da\" încarcă &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-"
+"calculator\\css\\fin-calc-widgets-custom.css. Intrările din <b>fin-calc-"
+"widgets-custom.css</b> modifică aspectul widget-ului. Editarea foii de "
+"stiluri personalizate furnizate este cea mai bună modalitate de a schimba "
+"culorile."
+
+#: fc-autoloan-calculator.php:560
+msgid "Set a default currency?"
+msgstr "Setați o monedă implicită?"
+
+#: fc-autoloan-calculator.php:562
+msgid "Use visitor's browser's settings to set currency - do not override."
+msgstr ""
+"Folosiți setările browserului vizitatorului pentru a seta moneda - nu le "
+"suprascrieți."
+
+#: fc-autoloan-calculator.php:681
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"currency and number formatting conventions. If you wish, you may override "
+"the calculator and set a default currency. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Atunci când un utilizator vizitează pentru prima dată site-ul dvs., "
+"calculatorul va utiliza convențiile de formatare a monedei și a numerelor "
+"din browser. Dacă doriți, puteți să suprascrieți calculatorul și să setați o "
+"monedă implicită. Utilizatorul va avea posibilitatea de a anula oricare "
+"dintre aceste setări."
+
+#: fc-autoloan-calculator.php:686
+msgid "Set a date format convention?"
+msgstr "Setați o convenție de format de dată?"
+
+#: fc-autoloan-calculator.php:688
+msgid "Use visitor's browser's settings to set date format - do not override."
+msgstr ""
+"Folosiți setările browserului vizitatorului pentru a seta formatul datei - "
+"nu suprascrieți."
+
+#: fc-autoloan-calculator.php:699
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"date conventions to set the date format. If you wish, you may override the "
+"calculator and set a default format. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Atunci când un utilizator vizitează pentru prima dată site-ul dvs., "
+"calculatorul va folosi convențiile de date ale browserului pentru a seta "
+"formatul datei. Dacă doriți, puteți să suprascrieți calculatorul și să "
+"setați un format implicit. Utilizatorul va avea posibilitatea de a anula "
+"oricare dintre aceste setări."
+
+#: fc-autoloan-calculator.php:703
+msgid "Hide the resize buttons?"
+msgstr "Ascundeți butoanele de redimensionare?"
+
+#: fc-autoloan-calculator.php:713
+msgid "Allow plugin to add a link to financial-calculators.com?"
+msgstr ""
+"Permiteți Plugin-ului să adauge un link către financial-calculators.com?"
+
+#: fc-autoloan-calculator.php:720
+msgid ""
+"If \"Yes\", one discreet follow link will be inserted in the calculator. If "
+"you allow the link, you can rebrand the calculator to include your name or "
+"that of your business. Resetting this option to \"No\" at any time will "
+"remove the links. See FAQ's for details."
+msgstr ""
+"Dacă răspunsul este \"Da\", în calculator va fi inserat un link de urmărire "
+"discret. Dacă permiteți acest link, puteți schimba marca calculatorului "
+"pentru a include numele dvs. sau al afacerii dvs. Dacă resetați această "
+"opțiune la \"Nu\" în orice moment, veți elimina legăturile. Consultați "
+"Întrebări frecvente pentru detalii."
+
+#: fc-autoloan-calculator.php:724
+msgid "Add Your Brand Name"
+msgstr "Adăugați numele mărcii dvs"
+
+#: fc-autoloan-calculator.php:725
+msgid ""
+"You may brand this widget with your brand. <b>Example: \"<b>Abe's Auto</b>"
+"\"</b> will be preappended to \"Auto Loan Calculator\" For this to work, the "
+"above \"add link\" option must be set to \"Yes\"."
+msgstr ""
+"Puteți marca acest widget cu marca dumneavoastră. <b>Exemplu: \"<b>Abe's "
+"Auto</b></b> \" va fi preaplicat la \"Auto Loan Calculator\" Pentru ca acest "
+"lucru să funcționeze, opțiunea \"add link\" de mai sus trebuie să fie setată "
+"la \"Yes\"."
+
+#: fc-autoloan-calculator.php:730
+msgid "Default price"
+msgstr "Preț implicit"
+
+#: fc-autoloan-calculator.php:731
+msgid "Default down payment"
+msgstr "Avans implicit"
+
+#: fc-autoloan-calculator.php:734
+msgid "Default loan amount"
+msgstr "Valoarea creditului neperformant"
+
+#: fc-autoloan-calculator.php:735
+msgid "Default number of months"
+msgstr "Numărul implicit de luni"
+
+#: fc-autoloan-calculator.php:738
+msgid "Default interest rate"
+msgstr "Rata dobânzii implicite"
+
+#: fc-autoloan-calculator.php:740
+msgid "Enter only digits.<br>No formatting."
+msgstr "Introduceți numai cifre.<br>Fără formatare."
+
+#: fc-autoloan-calculator.php:745
+msgid ""
+"<b>Note:</b> Your visitors will be able to select the date and currency "
+"conventions they need by clicking on \"<b>$ : MM/DD/YYYY</b>\" in the "
+"calculator's lower right corner."
+msgstr ""
+"<b>Notă</b>: Vizitatorii dvs. vor putea selecta data și convențiile valutare "
+"de care au nevoie făcând clic pe<b>\"$ : MM/DD/AAAA</b>\" în colțul din "
+"dreapta jos al calculatorului."
+
+#: fc-autoloan-calculator.php:765 fc-autoloan-calculator.php:767
+msgid "FC Auto Loan Calculator"
+msgstr "Calculator de împrumut auto FC"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "en"
+msgstr "ro"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Please use the backspace key to delete."
+msgstr "Vă rugăm să folosiți tasta backspace pentru a șterge."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn "
+"keys."
+msgstr ""
+"Tastele săgeată stânga, sus și jos sunt dezactivate. La fel și tastele home, "
+"end, pgup și pgdn."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Use backspace to delete."
+msgstr "Folosiți backspace pentru a șterge."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "If value is selected, just start typing new value to clear prior value."
+msgstr ""
+"Dacă valoarea este selectată, începeți să introduceți o nouă valoare pentru "
+"a șterge valoarea anterioară."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"When a number is selected (value shown in inverse), use right arrow key to "
+"clear selection without clearing value. Then backspace to edit."
+msgstr ""
+"Atunci când este selectat un număr (valoarea este afișată invers), utilizați "
+"tasta săgeată dreapta pentru a șterge selecția fără a șterge valoarea. Apoi "
+"apăsați înapoi pentru a edita."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one "
+"input to the next or previous input."
+msgstr ""
+"SUGESTIE: În general, este mai bine să utilizați tastele TAB sau SHIFT-TAB "
+"pentru a trece de la o intrare la următoarea sau la cea anterioară."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP 2: Generally, editing a value is inefficient. Since values are auto "
+"selected, just type the number you want."
+msgstr ""
+"SFATUL 2: În general, editarea unei valori este ineficientă. Deoarece "
+"valorile sunt selectate automat, tastați pur și simplu numărul pe care îl "
+"doriți."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "Do not type the thousand separator character."
+msgstr "Nu introduceți caracterul de separare a miilor."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "(If using US convention, that would be the comma.)"
+msgstr "(Dacă se folosește convenția americană, aceasta ar fi virgula.)"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "I'm smart enough to enter them for you!"
+msgstr "Sunt suficient de inteligent să le înscriu pentru tine!"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "An unknown date calculation error occurred."
+msgstr "S-a produs o eroare necunoscută de calcul al datei."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid ""
+"Please provide us with your inputs and settings so that we can fix this. "
+"Thank you."
+msgstr ""
+"Vă rugăm să ne furnizați datele de intrare și setările dvs., astfel încât să "
+"putem remedia problema. Vă mulțumim."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Date is not valid - bad year."
+msgstr "Data nu este valabilă - an greșit."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Jan"
+msgstr "Ian"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Feb"
+msgstr "Feb"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Mar"
+msgstr "Mar"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Apr"
+msgstr "Apr"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "May"
+msgstr "Mai"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jun"
+msgstr "Iun"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jul"
+msgstr "Iul"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Aug"
+msgstr "Aug"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Sept"
+msgstr "Septembrie"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Oct"
+msgstr "Oct"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Nov"
+msgstr "Nov"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Dec"
+msgstr "Dec"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Error: dates out of sequence."
+msgstr "Eroare: datele nu se succed."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Exception"
+msgstr "Excepţie"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "occurred when accessing"
+msgstr "a apărut la accesarea"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Invalid index"
+msgstr "Indice invalid"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Internal limit reached. Balance exceeds +/- 99 trillion."
+msgstr "Limita internă a fost atinsă. Soldul depășește +/- 99 trilioane."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "YTD"
+msgstr "YTD"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Running Totals"
+msgstr "Totaluri de funcționare"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Your Personalized Loan Schedule"
+msgstr "Programul dvs. de împrumut personalizat"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Last payment amount decreased by"
+msgstr "Ultima sumă de plată a scăzut cu"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "due to rounding"
+msgstr "din cauza rotunjirilor"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Last payment amount increased by"
+msgstr "Ultima sumă de plată a crescut cu"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Auto Loan Summary"
+msgstr "Rezumat împrumut auto"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Car Price"
+msgstr "Preț mașină"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Down Payment"
+msgstr "Avans"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Loan Amount"
+msgstr "Suma împrumutului"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Number of Payments"
+msgstr "Numărul de plăți"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Annual Interest Rate"
+msgstr "Rata anuală a dobânzii"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Periodic Payment"
+msgstr "Plata periodică"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Loan Date"
+msgstr "Data împrumutului"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "1st Payment Due"
+msgstr "Prima plată datorată"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Payment Frequency"
+msgstr "Frecvența plăților"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Last Payment Due"
+msgstr "Ultima plată datorată"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total Interest Due"
+msgstr "Dobânda totală datorată"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total All Payments"
+msgstr "Total toate plățile"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Auto Loan Payment Schedule"
+msgstr "Programul de plată a împrumutului auto"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Year"
+msgstr "Anul"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Date"
+msgstr "Data"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Payment"
+msgstr "Plată"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Interest"
+msgstr "Interesați"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Principal"
+msgstr "Principal"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Balance"
+msgstr "Sold"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Calculation method: Normal"
+msgstr "Metoda de calcul: Normal"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Principal"
+msgstr "Total Principal"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Pct. of Total Payments"
+msgstr "Pct. din totalul plăților"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Annual Principal and Interest Totals"
+msgstr "Totaluri anuale ale principalului și dobânzii"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Accumulated Principal and Interest with Remaining Balance"
+msgstr "Principal și dobândă acumulate cu sold restant"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Total Principal and Interest"
+msgstr "Total principal și dobândă"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Loan"
+msgstr "Împrumut"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid ""
+"One of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" must be "
+"\"0\"."
+msgstr ""
+"Unul dintre următoarele: \"Preț\", \"Avans\" sau \"Suma împrumutului\" "
+"trebuie să fie \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"You may use our general purpose loan calculator if you don't want to "
+"consider purchase price."
+msgstr ""
+"Puteți utiliza calculatorul nostru de credite cu destinație generală dacă nu "
+"doriți să luați în considerare prețul de achiziție."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"Only one of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" "
+"can be \"0\"."
+msgstr ""
+"Doar una dintre următoarele: \"Preț\", \"Avans\" sau \"Suma împrumutului\" "
+"poate fi \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "There are too many unknown values."
+msgstr "Există prea multe valori necunoscute."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "Only one value may be \"0.\""
+msgstr "Doar o singură valoare poate fi \"0\""

@@ -1,0 +1,787 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fc auto loan calculator plugin\n"
+"POT-Creation-Date: 2021-09-18 09:18-0400\n"
+"PO-Revision-Date: 2021-09-18 15:31-0400\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-KeywordsList: __;_e;esc_attr__;esc_attr_e;esc_html__;esc_html_e;_x;"
+"_ex;esc_attr_x;esc_html_x;_n;_nx\n"
+"X-Poedit-SearchPath-0: en/calculator.gui.php\n"
+"X-Poedit-SearchPath-1: fc-autoloan-calculator.php\n"
+"X-Poedit-SearchPath-2: js/interface.AUTOLOAN-WIDGET.js\n"
+
+#: en/calculator.gui.php:48 en/calculator.gui.php:197 en/calculator.gui.php:347
+#: en/calculator.gui.php:498
+msgid "Car Price?"
+msgstr "Pris på bil?"
+
+#: en/calculator.gui.php:55 en/calculator.gui.php:204 en/calculator.gui.php:354
+msgid "Down Payment?"
+msgstr "Udbetaling?"
+
+#: en/calculator.gui.php:62 en/calculator.gui.php:211 en/calculator.gui.php:361
+#: en/calculator.gui.php:512
+msgid "Loan Amount?"
+msgstr "Lånebeløb?"
+
+#: en/calculator.gui.php:69 en/calculator.gui.php:218 en/calculator.gui.php:368
+#: en/calculator.gui.php:519
+msgid "Enter a \"0\" (zero) for one unknown value above."
+msgstr "Indtast et \"0\" (nul) for en ukendt værdi ovenfor."
+
+#: en/calculator.gui.php:74 en/calculator.gui.php:223
+msgid "Months?"
+msgstr "Måneder?"
+
+#: en/calculator.gui.php:82 en/calculator.gui.php:381 en/calculator.gui.php:532
+msgid "Annual Interest Rate?"
+msgstr "Årlig rentesats?"
+
+#: en/calculator.gui.php:90
+msgid "Payment Due?"
+msgstr "Forfalder betalingen?"
+
+#: en/calculator.gui.php:94
+msgid "Period End"
+msgstr "Periodens afslutning"
+
+#: en/calculator.gui.php:95
+msgid "Period Start"
+msgstr "Periodens start"
+
+#: en/calculator.gui.php:105
+msgid "Monthly Payment"
+msgstr "Månedlig betaling"
+
+#: en/calculator.gui.php:113 en/calculator.gui.php:262
+#: en/calculator.gui.php:413
+msgid "Down Payment Pct."
+msgstr "Udbetalingsprocent."
+
+#: en/calculator.gui.php:121 en/calculator.gui.php:270
+#: en/calculator.gui.php:421 en/calculator.gui.php:573
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Interest"
+msgstr "Renter i alt"
+
+#: en/calculator.gui.php:128 en/calculator.gui.php:277
+#: en/calculator.gui.php:428
+msgid "Total P & I"
+msgstr "P&I i alt"
+
+#: en/calculator.gui.php:141
+msgid "Calculate"
+msgstr "Beregn"
+
+#: en/calculator.gui.php:142 en/calculator.gui.php:293
+#: en/calculator.gui.php:440 en/calculator.gui.php:595
+msgid "Clear"
+msgstr "Ryd"
+
+#: en/calculator.gui.php:143 en/calculator.gui.php:294
+#: en/calculator.gui.php:441 en/calculator.gui.php:596
+msgid "Print"
+msgstr "Print"
+
+#: en/calculator.gui.php:144 en/calculator.gui.php:295
+#: en/calculator.gui.php:442 en/calculator.gui.php:597
+msgid "Help"
+msgstr "Hjælp"
+
+#: en/calculator.gui.php:147 en/calculator.gui.php:298
+#: en/calculator.gui.php:445
+msgid "Schedule"
+msgstr "Tidsplan"
+
+#: en/calculator.gui.php:148 en/calculator.gui.php:299
+#: en/calculator.gui.php:446 en/calculator.gui.php:601
+msgid "Charts"
+msgstr "Diagrammer"
+
+#: en/calculator.gui.php:157 en/calculator.gui.php:307
+#: en/calculator.gui.php:454 en/calculator.gui.php:607
+msgid "click to change currency or date format"
+msgstr "klik for at ændre valuta eller datoformat"
+
+#: en/calculator.gui.php:165 en/calculator.gui.php:315
+#: en/calculator.gui.php:462 en/calculator.gui.php:614
+msgid "Make me smaller."
+msgstr "Gør mig mindre."
+
+#: en/calculator.gui.php:166 en/calculator.gui.php:316
+#: en/calculator.gui.php:463 en/calculator.gui.php:615
+msgid "Original Size"
+msgstr "Oprindelig størrelse"
+
+#: en/calculator.gui.php:167 en/calculator.gui.php:317
+#: en/calculator.gui.php:464 en/calculator.gui.php:616
+msgid "Make me larger."
+msgstr "Gør mig større."
+
+#: en/calculator.gui.php:231
+msgid "Interest Rate?"
+msgstr "Rentesats?"
+
+#: en/calculator.gui.php:239 en/calculator.gui.php:389
+#: en/calculator.gui.php:541
+msgid "Payment Method?"
+msgstr "Betalingsmetode?"
+
+#: en/calculator.gui.php:243 en/calculator.gui.php:393
+#: en/calculator.gui.php:545
+msgid "End-of-Period"
+msgstr "Ved periodens udgang"
+
+#: en/calculator.gui.php:244 en/calculator.gui.php:394
+#: en/calculator.gui.php:546
+msgid "Start-of-Period"
+msgstr "Start af perioden"
+
+#: en/calculator.gui.php:254 en/calculator.gui.php:405
+#: en/calculator.gui.php:557
+msgid "Payment Amount"
+msgstr "Betalings Beløb"
+
+#: en/calculator.gui.php:292 en/calculator.gui.php:439
+#: en/calculator.gui.php:594
+msgid "Calc"
+msgstr "Calc"
+
+#: en/calculator.gui.php:373 en/calculator.gui.php:524
+msgid "Number of Months?"
+msgstr "Antal måneder?"
+
+#: en/calculator.gui.php:505
+msgid "Down Payment Amount?"
+msgstr "Udbetalingsbeløb?"
+
+#: en/calculator.gui.php:565
+msgid "Down Payment Percent"
+msgstr "Udbetaling Procent"
+
+#: en/calculator.gui.php:580
+msgid "Total Principal & Interest"
+msgstr "Hovedstol og renter i alt"
+
+#: en/calculator.gui.php:600
+msgid "Payment Schedule"
+msgstr "Betalings plan"
+
+#: en/calculator.gui.php:637
+msgid "Auto Loan Calculator Help"
+msgstr "Hjælp til beregneren af billån"
+
+#: en/calculator.gui.php:638
+msgid ""
+"Use this calculator to calculate loan details when the down payment is "
+"expressed as an amount."
+msgstr ""
+"Brug denne beregner til at beregne lånedetaljer, når udbetalingen er udtrykt "
+"som et beløb."
+
+#: en/calculator.gui.php:639
+msgid ""
+"Unlike a general loan calculator, this calculator allows for two unknown "
+"values. In addition to solving for the monthly payment amount, it will also "
+"calculate the \"Car Price\", the \"Down Payment Amount\" or the \"Loan Amount"
+"\". Just enter a \"0\" (zero) for one of the three values and provide the "
+"other two."
+msgstr ""
+"I modsætning til en almindelig låneberegner giver denne beregner mulighed "
+"for to ukendte værdier. Ud over at løse det månedlige betalingsbeløb "
+"beregner den også \"bilprisen\", \"udbetalingsbeløbet\" eller \"lånebeløbet"
+"\". Du skal blot indtaste et \"0\" (nul) for en af de tre værdier og angive "
+"de to andre værdier."
+
+#: en/calculator.gui.php:640
+msgid ""
+"Note that the calculator calculates what percentage the down payment is of "
+"the price of the car. This is handy when a lender requires a borrower to "
+"provide a minimum percentage cash deposit."
+msgstr ""
+"Bemærk, at beregneren beregner, hvor stor en procentdel udbetalingen udgør "
+"af bilens pris. Dette er praktisk, når en långiver kræver, at låntageren "
+"skal yde et kontant indskud i en minimumsprocent."
+
+#: en/calculator.gui.php:641
+msgid "The term (duration) of the loan is expressed as a number of months."
+msgstr "Lånets løbetid (varighed) udtrykkes i antal måneder."
+
+#: en/calculator.gui.php:643
+msgid "months"
+msgstr "måneder"
+
+#: en/calculator.gui.php:643
+msgid "years"
+msgstr "år"
+
+#: en/calculator.gui.php:644
+msgid "120 months = 10 years"
+msgstr "120 måneder = 10 år"
+
+#: en/calculator.gui.php:645
+msgid "180 months = 15 years"
+msgstr "180 måneder = 15 år"
+
+#: en/calculator.gui.php:646
+msgid "240 months = 20 years"
+msgstr "240 måneder = 20 år"
+
+#: en/calculator.gui.php:647
+msgid "360 months = 30 years"
+msgstr "360 måneder = 30 år"
+
+#: en/calculator.gui.php:649
+msgid ""
+"If you need the ability to print the amortization schedule, or more "
+"flexibility such as selecting different payment or compounding frequencies "
+"or the ability to calculate term or interest rate, please see the auto loan "
+"calculator here"
+msgstr ""
+"Hvis du har brug for muligheden for at udskrive afdragsskemaet eller mere "
+"fleksibilitet, f.eks. ved at vælge forskellige betalingshyppigheder eller "
+"rentesatser eller muligheden for at beregne løbetid eller rentesats, kan du "
+"se beregneren til billån her"
+
+#: en/calculator.gui.php:668
+msgid "Currency and Date Conventions"
+msgstr "Valuta- og datokonventioner"
+
+#: en/calculator.gui.php:816
+msgid ""
+"All calculators will remember your choice. You may also change it at any "
+"time."
+msgstr ""
+"Alle lommeregnere husker dit valg. Du kan også ændre det når som helst."
+
+#: en/calculator.gui.php:817
+msgid ""
+"Clicking <b>\"Save changes\"</b> will cause the calculator to reload. Your "
+"edits will be lost."
+msgstr ""
+"Hvis du klikker på <b>\"Save changes\" (gem ændringer</b> ), indlæses "
+"beregneren igen. Dine ændringer vil gå tabt."
+
+#: en/calculator.gui.php:820
+msgid "Cancel"
+msgstr "Annuller"
+
+#: en/calculator.gui.php:821
+msgid "Save changes"
+msgstr "Gem ændringer"
+
+#: fc-autoloan-calculator.php:185
+msgid "Please enter a valid number for \"sc_price\"."
+msgstr "Indtast venligst et gyldigt tal for \"sc_price\"."
+
+#: fc-autoloan-calculator.php:189
+msgid "Please enter a valid number for \"sc_dwn_pmt\"."
+msgstr "Indtast venligst et gyldigt tal for \"sc_dwn_pmt\"."
+
+#: fc-autoloan-calculator.php:193
+msgid "Please enter a valid number for \"sc_loan_amt\"."
+msgstr "Indtast venligst et gyldigt tal for \"sc_loan_amt\"."
+
+#: fc-autoloan-calculator.php:197
+msgid "Please enter a valid number for \"sc_n_months\"."
+msgstr "Indtast et gyldigt tal for \"sc_n_months\"."
+
+#: fc-autoloan-calculator.php:201
+msgid "Please enter a valid number for \"sc_rate\"."
+msgstr "Indtast venligst et gyldigt tal for \"sc_rate\"."
+
+#: fc-autoloan-calculator.php:242 fc-autoloan-calculator.php:245
+#: fc-autoloan-calculator.php:248 fc-autoloan-calculator.php:549
+#: fc-autoloan-calculator.php:705 fc-autoloan-calculator.php:715
+msgid "No"
+msgstr "Nej"
+
+#: fc-autoloan-calculator.php:270
+msgid "Please enter a valid number for \"op_loan_amt\"."
+msgstr "Indtast venligst et gyldigt tal for \"op_loan_amt\"."
+
+#: fc-autoloan-calculator.php:274
+msgid "Please enter a valid number for \"op_n_months\"."
+msgstr "Indtast et gyldigt tal for \"op_n_months\"."
+
+#: fc-autoloan-calculator.php:278
+msgid "Please enter a valid number for \"op_rate\"."
+msgstr "Indtast et gyldigt tal for \"op_rate\"."
+
+#: fc-autoloan-calculator.php:536
+msgid "Widget's size?"
+msgstr "Widgets størrelse?"
+
+#: fc-autoloan-calculator.php:538
+msgid "Tiny (max width = 150px)"
+msgstr "Tiny (maks. bredde = 150px)"
+
+#: fc-autoloan-calculator.php:539
+msgid "Small (max width = 290px)"
+msgstr "Lille (maks. bredde = 290px)"
+
+#: fc-autoloan-calculator.php:540
+msgid "Medium (max width = 340px)"
+msgstr "Medium (maks. bredde = 340px)"
+
+#: fc-autoloan-calculator.php:541
+msgid "Large (max width = 440px)"
+msgstr "Stor (maks. bredde = 440px)"
+
+#: fc-autoloan-calculator.php:547
+msgid "Load custom style sheet?"
+msgstr "Indlæs brugerdefineret stilark?"
+
+#: fc-autoloan-calculator.php:550 fc-autoloan-calculator.php:706
+#: fc-autoloan-calculator.php:716
+msgid "Yes"
+msgstr "Ja"
+
+#: fc-autoloan-calculator.php:554
+msgid ""
+"If \"Yes\" loads &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-calculator"
+"\\css\\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom."
+"css</b> modify the widget's look. Editing the provided custom stylesheet is "
+"the best way to change colors."
+msgstr ""
+"Hvis \"Ja\" indlæses &lt;site&gt;\\wp-content\\plugins\\fc-auto-lånsberegner"
+"\\css\\fin-calc-widgets-custom.css. Indtastninger i <b>fin-calc-widgets-"
+"custom.css</b> ændrer widgets udseende. Redigering af det medfølgende "
+"brugerdefinerede stylesheet er den bedste måde at ændre farver på."
+
+#: fc-autoloan-calculator.php:560
+msgid "Set a default currency?"
+msgstr "Indstille en standardvaluta?"
+
+#: fc-autoloan-calculator.php:562
+msgid "Use visitor's browser's settings to set currency - do not override."
+msgstr ""
+"Brug den besøgendes browsers indstillinger til at indstille valuta - "
+"tilsidesæt ikke."
+
+#: fc-autoloan-calculator.php:681
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"currency and number formatting conventions. If you wish, you may override "
+"the calculator and set a default currency. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Når en bruger besøger dit websted første gang, bruger beregneren browserens "
+"konventioner for valuta- og talformatering. Hvis du ønsker det, kan du "
+"tilsidesætte beregneren og indstille en standardvaluta. Brugeren vil have "
+"mulighed for at tilsidesætte begge indstillinger."
+
+#: fc-autoloan-calculator.php:686
+msgid "Set a date format convention?"
+msgstr "Indstille en datoformatkonvention?"
+
+#: fc-autoloan-calculator.php:688
+msgid "Use visitor's browser's settings to set date format - do not override."
+msgstr ""
+"Brug den besøgendes browsers indstillinger til at indstille datoformatet - "
+"tilsidesæt det ikke."
+
+#: fc-autoloan-calculator.php:699
+msgid ""
+"When a user first visits your site, the calculator will use the browser's "
+"date conventions to set the date format. If you wish, you may override the "
+"calculator and set a default format. The user will have the ability to "
+"override either setting."
+msgstr ""
+"Når en bruger besøger dit websted første gang, bruger beregneren browserens "
+"datokonventioner til at indstille datoformatet. Hvis du ønsker det, kan du "
+"tilsidesætte beregneren og indstille et standardformat. Brugeren vil have "
+"mulighed for at tilsidesætte begge indstillinger."
+
+#: fc-autoloan-calculator.php:703
+msgid "Hide the resize buttons?:"
+msgstr "Skjul knapperne til ændring af størrelsen?:"
+
+#: fc-autoloan-calculator.php:713
+msgid "Allow plugin to add a link to financial-calculators.com?"
+msgstr "Tillad plugin til at tilføje et link til financial-calculators.com?"
+
+#: fc-autoloan-calculator.php:720
+msgid ""
+"If \"Yes\", one discreet follow link will be inserted in the calculator. If "
+"you allow the link, you can rebrand the calculator to include your name or "
+"that of your business. Resetting this option to \"No\" at any time will "
+"remove the links. See FAQ's for details."
+msgstr ""
+"Hvis du vælger \"Ja\", indsættes et diskret link til at følge med i "
+"beregneren. Hvis du tillader linket, kan du ændre navnet på beregneren, så "
+"det indeholder dit navn eller din virksomheds navn. Hvis du når som helst "
+"nulstiller denne indstilling til \"Nej\", fjernes linksene. Se FAQ's for at "
+"få flere oplysninger."
+
+#: fc-autoloan-calculator.php:724
+msgid "Add Your Brand Name"
+msgstr "Tilføj dit varemærke"
+
+#: fc-autoloan-calculator.php:725
+msgid ""
+"You may brand this widget with your brand. <b>Example: \"<b>Abe's Auto</b>"
+"\"</b> will be preappended to \"Auto Loan Calculator\" For this to work, the "
+"above \"add link\" option must be set to \"Yes\"."
+msgstr ""
+"Du kan mærke denne widget med dit mærke. <b>Eksempel:</b> \"For at dette kan "
+"fungere, skal ovenstående <b>\"</b> tilføj link\"-indstilling være "
+"indstillet til \"Ja\"."
+
+#: fc-autoloan-calculator.php:730
+msgid "Default price"
+msgstr "Standardpris"
+
+#: fc-autoloan-calculator.php:731
+msgid "Default down payment"
+msgstr "Manglende udbetaling"
+
+#: fc-autoloan-calculator.php:734
+msgid "Default loan amount"
+msgstr "Beløb for misligholdt lån"
+
+#: fc-autoloan-calculator.php:735
+msgid "Default number of months"
+msgstr "Standard antal måneder"
+
+#: fc-autoloan-calculator.php:738
+msgid "Default interest rate"
+msgstr "Standardrentesats"
+
+#: fc-autoloan-calculator.php:740
+msgid "Enter only digits.<br>No formatting."
+msgstr "Indtast kun cifre.<br>Ingen formatering."
+
+#: fc-autoloan-calculator.php:745
+msgid ""
+"<b>Note:</b> Your visitors will be able to select the date and currency "
+"conventions they need by clicking on \"<b>$ : MM/DD/YYYY</b>\" in the "
+"calculator's lower right corner."
+msgstr ""
+"<b>Bemærk:</b> Dine besøgende vil kunne vælge den dato og de "
+"valutakonventioner, de har brug for, ved at klikke på<b>\"$ : MM/DD/YYYYYY</"
+"b>\" i beregnerens nederste højre hjørne."
+
+#: fc-autoloan-calculator.php:765 fc-autoloan-calculator.php:767
+msgid "FC Auto Loan Calculator"
+msgstr "FC-autolånsberegner"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "en"
+msgstr "dk"
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Please use the backspace key to delete."
+msgstr "Brug venligst tilbageskiftetasten til at slette."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn "
+"keys."
+msgstr ""
+"Piletasterne venstre, op og ned er deaktiveret. Det samme gælder tasterne "
+"home, end, pgup og pgdn."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "Use backspace to delete."
+msgstr "Brug tilbageskift for at slette."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid "If value is selected, just start typing new value to clear prior value."
+msgstr ""
+"Hvis værdien er valgt, skal du blot begynde at skrive en ny værdi for at "
+"slette den tidligere værdi."
+
+#: js/interface.AUTOLOAN-WIDGET.js:8
+msgid ""
+"When a number is selected (value shown in inverse), use right arrow key to "
+"clear selection without clearing value. Then backspace to edit."
+msgstr ""
+"Når et tal er valgt (værdien vises omvendt), kan du bruge højre piletast til "
+"at slette valget uden at slette værdien. Derefter tilbage for at redigere."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one "
+"input to the next or previous input."
+msgstr ""
+"TIP: Generelt er det bedst at bruge TAB- eller SHIFT-TAB-tasterne til at gå "
+"fra en indtastning til den næste eller forrige indtastning."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid ""
+"TIP 2: Generally, editing a value is inefficient. Since values are auto "
+"selected, just type the number you want."
+msgstr ""
+"TIP 2: Generelt er det ineffektivt at redigere en værdi. Da værdier er "
+"automatisk valgte, skal du blot skrive det ønskede tal."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "Do not type the thousand separator character."
+msgstr "Du må ikke skrive tusind-adskillelsestegnet."
+
+#: js/interface.AUTOLOAN-WIDGET.js:9
+msgid "(If using US convention, that would be the comma.)"
+msgstr "(Hvis man bruger amerikansk konvention, er det kommaet.)"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "I'm smart enough to enter them for you!"
+msgstr "Jeg er smart nok til at indtaste dem for dig!"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "An unknown date calculation error occurred."
+msgstr "Der er opstået en ukendt fejl i beregningen af en dato."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid ""
+"Please provide us with your inputs and settings so that we can fix this. "
+"Thank you."
+msgstr ""
+"Giv os venligst dine input og indstillinger, så vi kan løse dette problem. "
+"Tak."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Date is not valid - bad year."
+msgstr "Datoen er ikke gyldig - dårligt årstal."
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Jan"
+msgstr "Jan"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Feb"
+msgstr "Feb"
+
+#: js/interface.AUTOLOAN-WIDGET.js:10
+msgid "Mar"
+msgstr "Mar"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Apr"
+msgstr "Apr"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "May"
+msgstr "Maj"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jun"
+msgstr "Jun"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Jul"
+msgstr "Jul"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Aug"
+msgstr "Aug"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Sept"
+msgstr "Sept"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Oct"
+msgstr "Okt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Nov"
+msgstr "Nov"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Dec"
+msgstr "Dec"
+
+#: js/interface.AUTOLOAN-WIDGET.js:11
+msgid "Error: dates out of sequence."
+msgstr "Fejl: datoer i forkert rækkefølge."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Exception"
+msgstr "Undtagelse"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "occurred when accessing"
+msgstr "opstod ved adgang til"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Invalid index"
+msgstr "Ugyldigt indeks"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Internal limit reached. Balance exceeds +/- 99 trillion."
+msgstr "Intern grænse er nået. Saldoen overstiger +/- 99 billioner."
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "YTD"
+msgstr "YTD"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Running Totals"
+msgstr "Løbende totaler"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Your Personalized Loan Schedule"
+msgstr "Din personlige låneplan"
+
+#: js/interface.AUTOLOAN-WIDGET.js:12
+msgid "Last payment amount decreased by"
+msgstr "Sidste betalingsbeløb er faldet med"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "due to rounding"
+msgstr "på grund af afrunding"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Last payment amount increased by"
+msgstr "Sidste betalingsbeløb forhøjet med"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Auto Loan Summary"
+msgstr "Resumé af billånet"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Car Price"
+msgstr "Pris bil"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Down Payment"
+msgstr "Forudbetaling"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Loan Amount"
+msgstr "Lånebeløb"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Number of Payments"
+msgstr "Antal betalinger"
+
+#: js/interface.AUTOLOAN-WIDGET.js:13
+msgid "Annual Interest Rate"
+msgstr "Årlig rente"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Periodic Payment"
+msgstr "Periodisk betaling"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Loan Date"
+msgstr "Udlånsdato"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "1st Payment Due"
+msgstr "1. betaling forfalder"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Payment Frequency"
+msgstr "Betalingshyppighed"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Last Payment Due"
+msgstr "Sidste forfaldne betaling"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total Interest Due"
+msgstr "Forfaldne renter i alt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Total All Payments"
+msgstr "Alle betalinger i alt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:14
+msgid "Auto Loan Payment Schedule"
+msgstr "Betalingsskema for billån"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Year"
+msgstr "År"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Date"
+msgstr "Dato"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Payment"
+msgstr "Betaling"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Interest"
+msgstr "Rente"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Principal"
+msgstr "Hovedstol"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Balance"
+msgstr "Balance"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Calculation method: Normal"
+msgstr "Beregningsmetode: Normal"
+
+#: js/interface.AUTOLOAN-WIDGET.js:15
+msgid "Total Principal"
+msgstr "Hovedstol i alt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Pct. of Total Payments"
+msgstr "Pct. af de samlede betalinger"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Annual Principal and Interest Totals"
+msgstr "Årlig hovedstol og renter i alt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Accumulated Principal and Interest with Remaining Balance"
+msgstr "Akkumuleret hovedstol og renter med restsaldo"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Total Principal and Interest"
+msgstr "Hovedstol og renter i alt"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid "Loan"
+msgstr "Lån"
+
+#: js/interface.AUTOLOAN-WIDGET.js:16
+msgid ""
+"One of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" must be "
+"\"0\"."
+msgstr ""
+"En af følgende: \"Pris\", \"Udbetaling\" eller \"Lånebeløb\" skal være \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"You may use our general purpose loan calculator if you don't want to "
+"consider purchase price."
+msgstr ""
+"Du kan bruge vores låneberegner til generelle formål, hvis du ikke ønsker at "
+"tage hensyn til købsprisen."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid ""
+"Only one of the following: \"Price\", \"Down Payment\" or \"Loan Amount\" "
+"can be \"0\"."
+msgstr ""
+"Kun én af følgende: \"Pris\", \"Udbetaling\" eller \"Lånebeløb\" kan kun "
+"være \"0\"."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "There are too many unknown values."
+msgstr "Der er for mange ukendte værdier."
+
+#: js/interface.AUTOLOAN-WIDGET.js:17
+msgid "Only one value may be \"0.\""
+msgstr "Kun én værdi kan være \"0\""
+
+#~ msgid "check string"
+#~ msgstr "this is a translated string to GB"
