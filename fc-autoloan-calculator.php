@@ -23,16 +23,16 @@
 	*/
 
 /**
-	* Plugin Name: FC Auto Loan Calculator
-	* Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
-	* Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
-	* Version: 1.5.0
-	* Author: financial-calculators.com
-	* Author URI: https://financial-calculators.com
-	* License: GPL2
-	* Text Domain: fc-auto-loan-calculator
-	* Domain Path: /languages
-	*/
+ * Plugin Name: FC Auto Loan Calculator
+ * Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
+ * Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
+ * Version: 1.5.1
+ * Author: financial-calculators.com
+ * Author URI: https://financial-calculators.com
+ * License: GPL2
+ * Text Domain: fc-auto-loan-calculator
+ * Domain Path: /languages
+ */
 
 // [KT] 02/05/2020 - added options for website owner to set default currency and date mask
 // [KT] 09/19/2021 - added support for .PO translation files, requires WordPress 5.0 or greater
@@ -183,23 +183,23 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 
 		if (!is_numeric($price)) {
 			$price = '0';
-			_e('Please enter a valid number for "sc_price".', 'fc-auto-loan-calculator') . "<br>";
+			_e( 'Please enter a valid number for "sc_price."', 'fc-auto-loan-calculator' ) . "<br>";
 		}
 		if (!is_numeric($dwn_pmt)) {
 			$dwn_pmt = '0';
-			_e('Please enter a valid number for "sc_dwn_pmt".', 'fc-auto-loan-calculator') . "<br>";
+			_e( 'Please enter a valid number for "sc_dwn_pmt."', 'fc-auto-loan-calculator' ) . "<br>";
 		}
 		if (!is_numeric($loan_amt)) {
 			$loan_amt = '0';
-			_e('Please enter a valid number for "sc_loan_amt".', 'fc-auto-loan-calculator') . "<br>";
+			_e( 'Please enter a valid number for "sc_loan_amt."', 'fc-auto-loan-calculator' ) . "<br>";
 		}
 		if (!is_numeric($n_months)) {
 			$n_months = '0';
-			_e('Please enter a valid number for "sc_n_months".', 'fc-auto-loan-calculator') . "<br>";
+			_e( 'Please enter a valid number for "sc_n_months."', 'fc-auto-loan-calculator' ) . "<br>";
 		}
 		if (!is_numeric($rate)) {
 			$rate = '0';
-			_e('Please enter a valid number for "sc_rate".', 'fc-auto-loan-calculator') . "<br>";
+			_e( 'Please enter a valid number for "sc_rate."', 'fc-auto-loan-calculator' ) . "<br>";
 		}
 		// [KT] 02/05/2020 - added validation checks for new options
 		if (!is_numeric($currency)) {
@@ -240,13 +240,13 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 			$size = empty( $options["op_size"] ) ? 'large' : $options["op_size"];
 		}
 		if ($custom_style == null) {
-			$custom_style = empty( $options['op_custom_style'] ) ? __('No', 'fc-auto-loan-calculator') : $options['op_custom_style'];
+			$custom_style = empty( $options['op_custom_style'] ) ? __('No', 'fc-auto-loan-calculator' ) : $options['op_custom_style'];
 		}
 		if ($hide_resize == null) {
-			$hide_resize = empty( $options['op_hide_resize'] ) ? __('No', 'fc-auto-loan-calculator') : $options['op_hide_resize'];
+			$hide_resize = empty( $options['op_hide_resize'] ) ? __('No', 'fc-auto-loan-calculator' ) : $options['op_hide_resize'];
 		}
 		if ($add_link == null) {
-			$add_link = empty( $options['op_add_link'] ) ? __('No', 'fc-auto-loan-calculator') : $options['op_add_link'];
+			$add_link = empty( $options['op_add_link'] ) ? __('No', 'fc-auto-loan-calculator' ) : $options['op_add_link'];
 		}
 		if ($brand_name == null) {
 			$brand_name = empty( $options['op_brand_name'] ) ? null : $options['op_brand_name'];
@@ -268,15 +268,15 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 		}
 		if (!is_numeric($loan_amt)) {
 			$loan_amt = '0';
-			_e('Please enter a valid number for "op_loan_amt".', 'fc-auto-loan-calculator') ."<br>";
+			_e( 'Please enter a valid number for "op_loan_amt."', 'fc-auto-loan-calculator' ) ."<br>";
 		}
 		if (!is_numeric($n_months)) {
 			$n_months = '0';
-			_e('Please enter a valid number for "op_n_months".', 'fc-auto-loan-calculator') ."<br>";
+			_e( 'Please enter a valid number for "op_n_months."', 'fc-auto-loan-calculator' ) ."<br>";
 		}
 		if (!is_numeric($rate)) {
 			$rate = '0';
-			_e('Please enter a valid number for "op_rate".', 'fc-auto-loan-calculator') ."<br>";
+			_e( 'Please enter a valid number for "op_rate."', 'fc-auto-loan-calculator' ) ."<br>";
 		}
 		if (strtolower($add_link) != 'yes') {
 			$brand_name = '';
@@ -353,9 +353,7 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 	wp_register_script('fc-custom-bootstrap', plugins_url('js/bootstrap.custom.min.js', __FILE__), array( 'jquery' ), '', true);
 	// load the JavaScript math library
 	// wp_register_script('fc-auto-interface', plugins_url('js/interface.AUTOLOAN-WIDGET.min.js', __FILE__), array( 'jquery', 'fc-custom-bootstrap', 'fc-supporting'), '', true);
-	// [KT] 09/08/2021 - added WordPress support for i18n translations. Requires WordPress >= v5.0
-	// wp_register_script('fc-auto-interface', plugins_url('js/interface.AUTOLOAN-WIDGET.min.js', __FILE__), array( 'jquery', 'wp-i18n', 'fc-custom-bootstrap', 'fc-supporting'), '', true);
-	// [KT] 09/12/2021 - removed 'min' portion of the name from the minified JavaScript file so that file will work with WordPress's i18n implementation
+	// [KT] 09/12/2021 - removed 'min' portion of the name from the minified JavaScript file so that file will work with WordPress's i18n implementation, added 'wp-i18n'
 	wp_register_script('fc-auto-interface', plugins_url('js/interface.AUTOLOAN-WIDGET.js', __FILE__), array( 'jquery', 'wp-i18n', 'fc-custom-bootstrap', 'fc-supporting'), '', true);
 
 	wp_enqueue_script( 'fc-auto-interface' );
@@ -363,6 +361,7 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 	// https://wordpress.org/support/topic/wp_set_script_translations-with-wp-i18n-does-not-return-translated-strings/
 	// 6. Creating JSON file with
 	// wp i18n make-json languages/test-de_DE.po --no-purge --pretty-print
+	// cd wp-content/plugins/fc-auto-loan-calculator
 	// bash command line as executed from plugin's root folder (po files are in 'languages' folder):
 	// $ php /c/wwwroot/plugins/wp-cli.phar i18n make-json languages --no-purge --pretty-print
 	wp_set_script_translations('fc-auto-interface', 'fc-auto-loan-calculator', plugin_dir_path(__FILE__) . 'languages');
@@ -382,10 +381,10 @@ function show_fcautoloan_plugin($options = array(), $content = null, $code = "")
 
 
 /** load the textdomain for foreign language translations */
-function fc_load_textdomain() {
+function fc_load_textdomain_1() {
 	load_plugin_textdomain( 'fc-auto-loan-calculator', false, basename( dirname( __FILE__ ) ) . '/languages/' );
 }
-add_action( 'init', 'fc_load_textdomain' );
+add_action( 'init', 'fc_load_textdomain_1' );
 
 
 /**
@@ -486,7 +485,7 @@ function fcautoloanplugin_options() {
 		}
 		if (!is_numeric($newoptions['op_date_mask'])) {
 			$newoptions['op_date_mask'] = '999';
-			echo('Please enter a valid number for "Default Default Date Format".'."<br>");
+			echo('Please enter a valid number for "Default Date Format".'."<br>");
 		}
 	}
 	//debug
@@ -534,33 +533,33 @@ function fcautoloanplugin_options() {
 
 <!--HTML for widget's option page in WordPress' admin panel-->
 <p>
-	<label for="fcautocalc-op_size"><?php echo __( 'Widget\'s size?', 'fc-auto-loan-calculator') . ':'; ?>
+	<label for="fcautocalc-op_size"><?php echo __( 'Widget\'s size?', 'fc-auto-loan-calculator' ) . ':'; ?>
 		<select name="fcautocalc-op_size" id="fcautocalc-op_size" class="widefat">
-			<option value="tiny" <?php selected( $options['op_size'], 'tiny' ); ?>><?php _e('Tiny (max width = 150px)', 'fc-auto-loan-calculator'); ?></option>
-			<option value="small" <?php selected( $options['op_size'], 'small' ); ?>><?php _e('Small (max width = 290px)', 'fc-auto-loan-calculator'); ?></option>
-			<option value="medium" <?php selected( $options['op_size'], 'medium' ); ?>><?php _e('Medium (max width = 340px)', 'fc-auto-loan-calculator'); ?></option>
-			<option value="large" <?php selected( $options['op_size'], 'large' ); ?>><?php _e('Large (max width = 440px)', 'fc-auto-loan-calculator'); ?></option>
+			<option value="tiny" <?php selected( $options['op_size'], 'tiny' ); ?>><?php _e( 'Tiny (max width = 150px)', 'fc-auto-loan-calculator' ); ?></option>
+			<option value="small" <?php selected( $options['op_size'], 'small' ); ?>><?php _e( 'Small (max width = 290px)', 'fc-auto-loan-calculator' ); ?></option>
+			<option value="medium" <?php selected( $options['op_size'], 'medium' ); ?>><?php _e( 'Medium (max width = 340px)', 'fc-auto-loan-calculator' ); ?></option>
+			<option value="large" <?php selected( $options['op_size'], 'large' ); ?>><?php _e( 'Large (max width = 440px)', 'fc-auto-loan-calculator' ); ?></option>
 		</select>
 	</label>
 </p>
 
 <p>
-	<label for="fcautocalc-op_custom_style"><?php echo __( 'Load custom style sheet?', 'fc-auto-loan-calculator') . ':'; ?>
+	<label for="fcautocalc-op_custom_style"><?php echo __( 'Load custom style sheet?', 'fc-auto-loan-calculator' ) . ':'; ?>
 		<select name="fcautocalc-op_custom_style" id="fcautocalc-op_custom_style" class="widefat">
-			<option value="No" <?php selected( $options['op_custom_style'], 'No' ); ?>><?php _e('No', 'fc-auto-loan-calculator'); ?></option>
-			<option value="Yes" <?php selected( $options['op_custom_style'], 'Yes' ); ?>><?php _e('Yes', 'fc-auto-loan-calculator'); ?></option>
+			<option value="No" <?php selected( $options['op_custom_style'], 'No' ); ?>><?php _e( 'No', 'fc-auto-loan-calculator' ); ?></option>
+			<option value="Yes" <?php selected( $options['op_custom_style'], 'Yes' ); ?>><?php _e( 'Yes', 'fc-auto-loan-calculator' ); ?></option>
 		</select>
 	</label>
 </p>
-<p><?php _e('If "Yes" loads &lt;site&gt;\wp-content\plugins\fc-auto-loan-calculator\css\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom.css</b> modify the widget\'s look. Editing the provided custom stylesheet is the best way to change colors.', 'fc-auto-loan-calculator') ?></p>
+<p><?php _e( 'If "Yes" loads &lt;site&gt;\wp-content\plugins\fc-auto-loan-calculator\css\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom.css</b> modify the widget\'s look. Editing the provided custom stylesheet is the best way to change colors.', 'fc-auto-loan-calculator' ) ?></p>
 
 
 <!--[KT] 02/05/2020 new options-->
 <p>
 	<!--select default currency-->
-	<label for="fcautocalc-op_currency"><?php echo __( 'Set a default currency?', 'fc-auto-loan-calculator') . ':'; ?>
+	<label for="fcautocalc-op_currency"><?php echo __( 'Set a default currency?', 'fc-auto-loan-calculator' ) . ':'; ?>
 		<select name="fcautocalc-op_currency" id="fcautocalc-op_currency" class="widefat">
-			<option value="999" <?php selected($options['op_currency'], '999'); ?>><?php _e('Use visitor\'s browser\'s settings to set currency - do not override.', 'fc-auto-loan-calculator'); ?></option>
+			<option value="999" <?php selected($options['op_currency'], '999'); ?>><?php _e( 'Use visitor\'s browser\'s settings to set currency - do not override.', 'fc-auto-loan-calculator' ); ?></option>
 			<option value="59" <?php selected($options['op_currency'], '59'); ?>><?php echo('Albania&nbsp;&nbsp;&nbsp;&nbsp;(Lek)&nbsp;&nbsp;&nbsp;&nbsp;Lek12,345,678.99'); ?></option>
 			<option value="90" <?php selected($options['op_currency'], '90'); ?>><?php echo('Algeria&nbsp;&nbsp;&nbsp;&nbsp;(Algerian Dinar)&nbsp;&nbsp;&nbsp;&nbsp;DZD12,345,678.99'); ?></option>
 			<option value="36" <?php selected($options['op_currency'], '36'); ?>><?php echo('Argentina&nbsp;&nbsp;&nbsp;&nbsp;(Argentine Peso)&nbsp;&nbsp;&nbsp;&nbsp;$12.345.678,99'); ?></option>
@@ -679,14 +678,14 @@ function fcautoloanplugin_options() {
 			<option value="101" <?php selected($options['op_currency'], '101'); ?>><?php echo('Zimbabwe&nbsp;&nbsp;&nbsp;&nbsp;(ZWL)&nbsp;&nbsp;&nbsp;&nbsp;ZWL12,345,678.99'); ?></option>
 		</select>
 </p>
-<p><?php _e('When a user first visits your site, the calculator will use the browser\'s currency and number formatting conventions. If you wish, you may override the calculator and set a default currency. The user will have the ability to override either setting.', 'fc-auto-loan-calculator') ?></p>
+<p><?php _e( 'When a user first visits your site, the calculator will use the browser\'s currency and number formatting conventions. If you wish, you may override the calculator and set a default currency. The user will have the ability to override either setting.', 'fc-auto-loan-calculator' ) ?></p>
 
 <!--[KT] 02/05/2020 new options-->
 <p>
 	<!--select default date format-->
-	<label for="fcautocalc-op_date_mask"><?php _e( 'Set a date format convention?', 'fc-auto-loan-calculator') . ':'; ?>
+	<label for="fcautocalc-op_date_mask"><?php _e( 'Set a date format convention?', 'fc-auto-loan-calculator' ) . ':'; ?>
 		<select name="fcautocalc-op_date_mask" id="fcautocalc-op_date_mask" class="widefat">
-			<option value="999" <?php selected($options['op_date_mask'], '999'); ?>><?php _e('Use visitor\'s browser\'s settings to set date format - do not override.', 'fc-auto-loan-calculator'); ?></option>
+			<option value="999" <?php selected($options['op_date_mask'], '999'); ?>><?php _e( 'Use visitor\'s browser\'s settings to set date format - do not override.', 'fc-auto-loan-calculator' ); ?></option>
 			<option value="0" <?php selected($options['op_date_mask'], '0'); ?>><?php echo('MM/DD/YYYY'); ?></option>
 			<option value="1" <?php selected($options['op_date_mask'], '1'); ?>><?php echo('DD/MM/YYYY'); ?></option>
 			<option value="2" <?php selected($options['op_date_mask'], '2'); ?>><?php echo('YYYY-MM-DD'); ?></option>
@@ -697,53 +696,53 @@ function fcautoloanplugin_options() {
 		</select>
 </p>
 
-<p><?php _e('When a user first visits your site, the calculator will use the browser\'s date conventions to set the date format. If you wish, you may override the calculator and set a default format. The user will have the ability to override either setting.', 'fc-auto-loan-calculator') ?></p>
+<p><?php _e( 'When a user first visits your site, the calculator will use the browser\'s date conventions to set the date format. If you wish, you may override the calculator and set a default format. The user will have the ability to override either setting.', 'fc-auto-loan-calculator' ) ?></p>
 
 
 <p>
-	<label for="fcautocalc-op_hide_resize"><?php _e( 'Hide the resize buttons?', 'fc-auto-loan-calculator'). ':'; ?>
+	<label for="fcautocalc-op_hide_resize"><?php _e( 'Hide the resize buttons?', 'fc-auto-loan-calculator' ). ':'; ?>
 		<select name="fcautocalc-op_hide_resize" id="fcautocalc-op_hide_resize" class="widefat">
-			<option value="No" <?php selected( $options['op_hide_resize'], 'No' ); ?>><?php _e('No', 'fc-auto-loan-calculator'); ?></option>
-			<option value="Yes" <?php selected( $options['op_hide_resize'], 'Yes' ); ?>><?php _e('Yes', 'fc-auto-loan-calculator'); ?></option>
+			<option value="No" <?php selected( $options['op_hide_resize'], 'No' ); ?>><?php _e( 'No', 'fc-auto-loan-calculator' ); ?></option>
+			<option value="Yes" <?php selected( $options['op_hide_resize'], 'Yes' ); ?>><?php _e( 'Yes', 'fc-auto-loan-calculator' ); ?></option>
 		</select>
 	</label>
 </p>
 
 
 <p>
-	<label for="fcautocalc-op_add_link"><?php echo __( 'Allow plugin to add a link to financial-calculators.com?', 'fc-auto-loan-calculator') . ':'; ?>
+	<label for="fcautocalc-op_add_link"><?php echo __( 'Allow plugin to add a link to financial-calculators.com?', 'fc-auto-loan-calculator' ) . ':'; ?>
 		<select name="fcautocalc-op_add_link" id="fcautocalc-op_add_link" class="widefat">
-			<option value="No" <?php selected( $options['op_add_link'], 'No' ); ?>><?php _e('No', 'fc-auto-loan-calculator'); ?></option>
-			<option value="Yes" <?php selected( $options['op_add_link'], 'Yes' ); ?>><?php _e('Yes', 'fc-auto-loan-calculator'); ?></option>
+			<option value="No" <?php selected( $options['op_add_link'], 'No' ); ?>><?php _e( 'No', 'fc-auto-loan-calculator' ); ?></option>
+			<option value="Yes" <?php selected( $options['op_add_link'], 'Yes' ); ?>><?php _e( 'Yes', 'fc-auto-loan-calculator' ); ?></option>
 		</select>
 	</label>
 </p>
-<p><?php _e('If "Yes", one discreet follow link will be inserted in the calculator. If you allow the link, you can rebrand the calculator to include your name or that of your business. Resetting this option to "No" at any time will remove the links. See FAQ\'s for details.', 'fc-auto-loan-calculator') ?></p>
+<p><?php _e( 'If "Yes", one discreet follow link will be inserted in the calculator. If you allow the link, you can rebrand the calculator to include your name or that of your business. Resetting this option to "No" at any time will remove the links. See FAQ\'s for details.', 'fc-auto-loan-calculator' ) ?></p>
 
 
 
-<p><label for="fcautocalc-op_brand_name"><?php echo __('Add Your Brand Name', 'fc-auto-loan-calculator') . ':'; ?> <input class="widefat" id="fcautocalc-op_brand_name" name="fcautocalc-op_brand_name" type="text" value="<?php echo $brand_name; ?>" /></label></p>
-<p><?php _e('You may brand this widget with your brand. <b>Example: "<b>Abe\'s Auto</b>"</b> will be preappended to "Auto Loan Calculator" For this to work, the above "add link" option must be set to "Yes".', 'fc-auto-loan-calculator') ?></p>
+<p><label for="fcautocalc-op_brand_name"><?php echo __('Add Your Brand Name', 'fc-auto-loan-calculator' ) . ':'; ?> <input class="widefat" id="fcautocalc-op_brand_name" name="fcautocalc-op_brand_name" type="text" value="<?php echo $brand_name; ?>" /></label></p>
+<p><?php _e( 'You may brand this widget with your brand. <b>Example: "<b>Abe\'s Auto</b>"</b> will be preappended to "Auto Loan Calculator" For this to work, the above "add link" option must be set to "Yes."', 'fc-auto-loan-calculator' ) ?></p>
 
 
 
 <div style="width:100%; float:left; clear:both;">
-	<div style="width:45%; float:left; margin-right:4px;"><label for="fcautocalc-op_price"><?php echo __('Default price', 'fc-auto-loan-calculator') . ':'; ?> <input class="widefat" id="fcautocalc-op_price" name="fcautocalc-op_price" type="text" value="<?php echo $price; ?>" /></label></div>
-	<div style="width:45%; float:left"><label for="fcautocalc-op_dwn_pmt"><?php echo __('Default down payment', 'fc-auto-loan-calculator') . ':'; ?> <input class="widefat" id="fcautocalc-op_dwn_pmt" name="fcautocalc-op_dwn_pmt" type="text" value="<?php echo $dwn_pmt; ?>" /></label></div>
+	<div style="width:45%; float:left; margin-right:4px;"><label for="fcautocalc-op_price"><?php echo __('Default price', 'fc-auto-loan-calculator' ) . ':'; ?> <input class="widefat" id="fcautocalc-op_price" name="fcautocalc-op_price" type="text" value="<?php echo $price; ?>" /></label></div>
+	<div style="width:45%; float:left"><label for="fcautocalc-op_dwn_pmt"><?php echo __('Default down payment', 'fc-auto-loan-calculator' ) . ':'; ?> <input class="widefat" id="fcautocalc-op_dwn_pmt" name="fcautocalc-op_dwn_pmt" type="text" value="<?php echo $dwn_pmt; ?>" /></label></div>
 </div>
 <div style="width:100%; float:left; clear:both;">
-	<div style="width:45%; float:left; margin-right:4px;"><label for="fcautocalc-op_loan_amt"><?php echo __('Default loan amount', 'fc-auto-loan-calculator') . ':'; ?> <input class="widefat" id="fcautocalc-op_loan_amt" name="fcautocalc-op_loan_amt" type="text" value="<?php echo $loan_amt; ?>" /></label></div>
-	<div style="width:45%; float:left"><label for="fcautocalc-op_n_months"><?php echo __('Default number of months', 'fc-auto-loan-calculator') . ':'; ?> <input class="widefat" id="fcautocalc-op_n_months" name="fcautocalc-op_n_months" type="text" value="<?php echo $n_months; ?>" /></label></div>
+	<div style="width:45%; float:left; margin-right:4px;"><label for="fcautocalc-op_loan_amt"><?php echo __('Default loan amount', 'fc-auto-loan-calculator' ) . ':'; ?> <input class="widefat" id="fcautocalc-op_loan_amt" name="fcautocalc-op_loan_amt" type="text" value="<?php echo $loan_amt; ?>" /></label></div>
+	<div style="width:45%; float:left"><label for="fcautocalc-op_n_months"><?php echo __('Default number of months', 'fc-auto-loan-calculator' ) . ':'; ?> <input class="widefat" id="fcautocalc-op_n_months" name="fcautocalc-op_n_months" type="text" value="<?php echo $n_months; ?>" /></label></div>
 </div>
 <div style="width:100%; float:left; clear:both;">
-	<div style="width:45%; float:left; margin-right:4px;"><label for="fcautocalc-op_rate"><?php echo __('Default interest rate', 'fc-auto-loan-calculator') . ':'; ?> <input class="widefat" id="fcautocalc-op_rate" name="fcautocalc-op_rate" type="text" value="<?php echo $rate; ?>" /></label></div>
+	<div style="width:45%; float:left; margin-right:4px;"><label for="fcautocalc-op_rate"><?php echo __('Default interest rate', 'fc-auto-loan-calculator' ) . ':'; ?> <input class="widefat" id="fcautocalc-op_rate" name="fcautocalc-op_rate" type="text" value="<?php echo $rate; ?>" /></label></div>
 	<div style="width:45%; float:left">
-		<p style="text-align:center"><?php _e('Enter only digits.<br>No formatting.', 'fc-auto-loan-calculator'); ?></p>
+		<p style="text-align:center"><?php _e( 'Enter only digits.<br>No formatting.', 'fc-auto-loan-calculator' ); ?></p>
 	</div>
 </div>
 
 
-<p><?php _e('<b>Note:</b> Your visitors will be able to select the date and currency conventions they need by clicking on "<b>$ : MM/DD/YYYY</b>" in the calculator\'s lower right corner.', 'fc-auto-loan-calculator') ?></p>
+<p><?php _e( '<b>Note:</b> Your visitors will be able to select the date and currency conventions they need by clicking on "<b>$ : MM/DD/YYYY</b>" in the calculator\'s lower right corner.', 'fc-auto-loan-calculator' ) ?></p>
 
 <input type="hidden" id="fcautocalc_opts" name="fcautocalc_opts" value="<?php echo wp_create_nonce('fc_options'); ?>" />
 
@@ -763,9 +762,9 @@ function fcautoloanplugin_options() {
 	* returns: nothing
 	*/
 function fcautoloanplugin_register() {
-	$widget_ops = array('classname' => 'fcautocalc_plugin', 'description' => __('FC Auto Loan Calculator', 'fc-auto-loan-calculator') . ' by financial-calculators.com' );
+	$widget_ops = array('classname' => 'fcautocalc_plugin', 'description' => __('FC Auto Loan Calculator', 'fc-auto-loan-calculator' ) . ' by financial-calculators.com' );
 
-	$name = __('FC Auto Loan Calculator', 'fc-auto-loan-calculator');
+	$name = __('FC Auto Loan Calculator', 'fc-auto-loan-calculator' );
 
 	// Register WordPress Widgets for use in your themes sidebars.
 	// You can also modify your theme and start Customizing Your Sidebar. 

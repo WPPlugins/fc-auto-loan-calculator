@@ -18,9 +18,9 @@
 // and add "disabled" 
 
 if ($brand_name != '' && strtolower($add_link) == 'yes') {
-$title = $brand_name . "<br>Auto Loan Calculator";
+	$title = $brand_name . "<br>" . __( 'Auto Loan Calculator', 'fc-auto-loan-calculator' );
 } else {
-$title = "Auto Loan Calculator";
+	$title = __( 'Auto Loan Calculator', 'fc-auto-loan-calculator' );
 }
 
 $intl_conventions = 'yes'; // will international conventions modal be available to users?
@@ -44,7 +44,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="follow link for a more flexible version of this calculator">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 		<!--no backlink option-->
@@ -146,14 +146,14 @@ if (strtolower($size) == 'tiny'){
 		<!--buttons small-->
 		<div class="btn-group">
 			<div class="btn-row">
-				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Calculate', 'fc-auto-loan-calculator' ) ?>">C</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Clear', 'fc-auto-loan-calculator' ) ?>">Cl</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Print', 'fc-auto-loan-calculator' ) ?>">P</button></div>
-				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Help', 'fc-auto-loan-calculator' ) ?>">H</button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Calculate', 'fc-auto-loan-calculator' ) ?>"><?php _e( 'C', 'fc-auto-loan-calculator' ) ?></button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnClear-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Clear', 'fc-auto-loan-calculator' ) ?>"><?php _e( 'Cl', 'fc-auto-loan-calculator' ) ?></button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Print', 'fc-auto-loan-calculator' ) ?>"><?php _e( 'P', 'fc-auto-loan-calculator' ) ?></button></div>
+				<div class="btn-wrapper-4"><button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="top" title="<?php esc_attr_e('Help', 'fc-auto-loan-calculator' ) ?>"><?php _e( 'H', 'fc-auto-loan-calculator' ) ?></button></div>
 			</div>
 			<div class="btn-row">
-				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="<?php esc_attr_e('Schedule', 'fc-auto-loan-calculator' ) ?>">S</button></div>
-				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="<?php esc_attr_e('Charts', 'fc-auto-loan-calculator' ) ?>">Ch</button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="<?php esc_attr_e('Schedule', 'fc-auto-loan-calculator' ) ?>"><?php _e( 'S', 'fc-auto-loan-calculator' ) ?></button></div>
+				<div class="btn-wrapper-2"><button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator" data-toggle="tooltip" data-placement="bottom" title="<?php esc_attr_e('Charts', 'fc-auto-loan-calculator' ) ?>"><?php _e( 'Ch', 'fc-auto-loan-calculator' ) ?></button></div>
 			</div>
 		</div>
 
@@ -196,7 +196,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="goto financial-calculators.com for a more feature rich version">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 		<!-- start calculator inputs -->
@@ -310,7 +310,7 @@ if (strtolower($size) == 'tiny'){
 
 
 		<div class="calc-footer">
-			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>' : ' financial-calculators.com') ?></span>
+			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">financial-calculators.com</a>' : ' financial-calculators.com') ?></span>
 			<?php if (strtolower($intl_conventions) == 'yes'){ ?>
 			<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span>
 			<?php } ?>
@@ -346,7 +346,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="here is a more advanced edition of this calculator">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 
@@ -457,7 +457,7 @@ if (strtolower($size) == 'tiny'){
 
 
 		<div class="calc-footer">
-			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>' : ' financial-calculators.com') ?></span>
+			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">financial-calculators.com</a>' : ' financial-calculators.com') ?></span>
 			<?php if (strtolower($intl_conventions) == 'yes'){ ?>
 			<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span>
 			<?php } ?>
@@ -496,7 +496,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="here is an enhanced auto calculator by financial-calculators.com">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 
@@ -612,7 +612,7 @@ if (strtolower($size) == 'tiny'){
 
 
 		<div class="calc-footer">
-			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="click for more advanced calculator by financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span><?php } ?>
+			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span><?php } ?>
 		</div>
 
 	</form>

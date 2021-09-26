@@ -107,7 +107,7 @@
 		}
 		if (nunknowns > 1) {
 			// alert('Only one of the following: "Price", "Down Payment" or "Loan Amount" can be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
-			alert(FC.strs.s403 + '\n\n' + FC.strs.s404);
+			alert(FC.strs.s403 + '\n\n' + FC.strs.s402);
 			return false;
 		}
 

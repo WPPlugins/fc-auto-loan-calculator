@@ -1,6 +1,6 @@
 /**
  * -----------------------------------------------------------------------------
- * (c) 2005-2020 Pine Grove Software, LLC -- All rights reserved.
+ * (c) 2016-2021 Pine Grove Software, LLC -- All rights reserved.
  * Contact: webmaster@financial-calculators.com
  * License: GPL2
  * www.financial-calculators.com

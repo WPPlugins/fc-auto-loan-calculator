@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: fc auto loan calculator plugin\n"
-"POT-Creation-Date: 2021-09-18 14:02-0400\n"
+"POT-Creation-Date: 2021-09-25 06:52-0400\n"
 "PO-Revision-Date: 2021-09-17 08:57-0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,174 +19,207 @@ msgstr ""
 "X-Poedit-SearchPath-1: fc-autoloan-calculator.php\n"
 "X-Poedit-SearchPath-2: js/interface.AUTOLOAN-WIDGET.js\n"
 
-#: en/calculator.gui.php:48 en/calculator.gui.php:197 en/calculator.gui.php:347
-#: en/calculator.gui.php:498
+#: en/calculator.gui.php:21 en/calculator.gui.php:23
+msgid "Auto Loan Calculator"
+msgstr ""
+
+#: en/calculator.gui.php:47 en/calculator.gui.php:199 en/calculator.gui.php:349
+#: en/calculator.gui.php:499
+msgid "click for more features"
+msgstr ""
+
+#: en/calculator.gui.php:56 en/calculator.gui.php:205 en/calculator.gui.php:355
+#: en/calculator.gui.php:506
 msgid "Car Price?"
 msgstr ""
 
-#: en/calculator.gui.php:55 en/calculator.gui.php:204 en/calculator.gui.php:354
+#: en/calculator.gui.php:63 en/calculator.gui.php:212 en/calculator.gui.php:362
 msgid "Down Payment?"
 msgstr ""
 
-#: en/calculator.gui.php:62 en/calculator.gui.php:211 en/calculator.gui.php:361
-#: en/calculator.gui.php:512
+#: en/calculator.gui.php:70 en/calculator.gui.php:219 en/calculator.gui.php:369
+#: en/calculator.gui.php:520
 msgid "Loan Amount?"
 msgstr ""
 
-#: en/calculator.gui.php:69 en/calculator.gui.php:218 en/calculator.gui.php:368
-#: en/calculator.gui.php:519
+#: en/calculator.gui.php:77 en/calculator.gui.php:226 en/calculator.gui.php:376
+#: en/calculator.gui.php:527
 msgid "Enter a \"0\" (zero) for one unknown value above."
 msgstr ""
 
-#: en/calculator.gui.php:74 en/calculator.gui.php:223
+#: en/calculator.gui.php:82 en/calculator.gui.php:231
 msgid "Months?"
 msgstr ""
 
-#: en/calculator.gui.php:82 en/calculator.gui.php:381 en/calculator.gui.php:532
+#: en/calculator.gui.php:90 en/calculator.gui.php:389 en/calculator.gui.php:540
 msgid "Annual Interest Rate?"
 msgstr ""
 
-#: en/calculator.gui.php:90
+#: en/calculator.gui.php:98
 msgid "Payment Due?"
 msgstr ""
 
-#: en/calculator.gui.php:94
+#: en/calculator.gui.php:102
 msgid "Period End"
 msgstr ""
 
-#: en/calculator.gui.php:95
+#: en/calculator.gui.php:103
 msgid "Period Start"
 msgstr ""
 
-#: en/calculator.gui.php:105
+#: en/calculator.gui.php:113
 msgid "Monthly Payment"
 msgstr ""
 
-#: en/calculator.gui.php:113 en/calculator.gui.php:262
-#: en/calculator.gui.php:413
+#: en/calculator.gui.php:121 en/calculator.gui.php:270
+#: en/calculator.gui.php:421
 msgid "Down Payment Pct."
 msgstr ""
 
-#: en/calculator.gui.php:121 en/calculator.gui.php:270
-#: en/calculator.gui.php:421 en/calculator.gui.php:573
+#: en/calculator.gui.php:129 en/calculator.gui.php:278
+#: en/calculator.gui.php:429 en/calculator.gui.php:581
 #: js/interface.AUTOLOAN-WIDGET.js:15
 msgid "Total Interest"
 msgstr ""
 
-#: en/calculator.gui.php:128 en/calculator.gui.php:277
-#: en/calculator.gui.php:428
+#: en/calculator.gui.php:136 en/calculator.gui.php:285
+#: en/calculator.gui.php:436
 msgid "Total P & I"
 msgstr ""
 
-#: en/calculator.gui.php:141
+#: en/calculator.gui.php:149
 msgid "Calculate"
 msgstr ""
 
-#: en/calculator.gui.php:142 en/calculator.gui.php:293
-#: en/calculator.gui.php:440 en/calculator.gui.php:595
+#: en/calculator.gui.php:149
+msgid "C"
+msgstr ""
+
+#: en/calculator.gui.php:150 en/calculator.gui.php:301
+#: en/calculator.gui.php:448 en/calculator.gui.php:603
 msgid "Clear"
 msgstr ""
 
-#: en/calculator.gui.php:143 en/calculator.gui.php:294
-#: en/calculator.gui.php:441 en/calculator.gui.php:596
+#: en/calculator.gui.php:150
+msgid "Cl"
+msgstr ""
+
+#: en/calculator.gui.php:151 en/calculator.gui.php:302
+#: en/calculator.gui.php:449 en/calculator.gui.php:604
 msgid "Print"
 msgstr ""
 
-#: en/calculator.gui.php:144 en/calculator.gui.php:295
-#: en/calculator.gui.php:442 en/calculator.gui.php:597
+#: en/calculator.gui.php:151
+msgid "P"
+msgstr ""
+
+#: en/calculator.gui.php:152 en/calculator.gui.php:303
+#: en/calculator.gui.php:450 en/calculator.gui.php:605
 msgid "Help"
 msgstr ""
 
-#: en/calculator.gui.php:147 en/calculator.gui.php:298
-#: en/calculator.gui.php:445
+#: en/calculator.gui.php:152
+msgid "H"
+msgstr ""
+
+#: en/calculator.gui.php:155 en/calculator.gui.php:306
+#: en/calculator.gui.php:453
 msgid "Schedule"
 msgstr ""
 
-#: en/calculator.gui.php:148 en/calculator.gui.php:299
-#: en/calculator.gui.php:446 en/calculator.gui.php:601
+#: en/calculator.gui.php:155
+msgid "S"
+msgstr ""
+
+#: en/calculator.gui.php:156 en/calculator.gui.php:307
+#: en/calculator.gui.php:454 en/calculator.gui.php:609
 msgid "Charts"
 msgstr ""
 
-#: en/calculator.gui.php:157 en/calculator.gui.php:307
-#: en/calculator.gui.php:454 en/calculator.gui.php:607
-msgid "click to change currency or date format"
+#: en/calculator.gui.php:156
+msgid "Ch"
 msgstr ""
 
 #: en/calculator.gui.php:165 en/calculator.gui.php:315
-#: en/calculator.gui.php:462 en/calculator.gui.php:614
+#: en/calculator.gui.php:462 en/calculator.gui.php:615
+msgid "click to change currency or date format"
+msgstr ""
+
+#: en/calculator.gui.php:173 en/calculator.gui.php:323
+#: en/calculator.gui.php:470 en/calculator.gui.php:622
 msgid "Make me smaller."
 msgstr ""
 
-#: en/calculator.gui.php:166 en/calculator.gui.php:316
-#: en/calculator.gui.php:463 en/calculator.gui.php:615
+#: en/calculator.gui.php:174 en/calculator.gui.php:324
+#: en/calculator.gui.php:471 en/calculator.gui.php:623
 msgid "Original Size"
 msgstr ""
 
-#: en/calculator.gui.php:167 en/calculator.gui.php:317
-#: en/calculator.gui.php:464 en/calculator.gui.php:616
+#: en/calculator.gui.php:175 en/calculator.gui.php:325
+#: en/calculator.gui.php:472 en/calculator.gui.php:624
 msgid "Make me larger."
 msgstr ""
 
-#: en/calculator.gui.php:231
+#: en/calculator.gui.php:239
 msgid "Interest Rate?"
 msgstr ""
 
-#: en/calculator.gui.php:239 en/calculator.gui.php:389
-#: en/calculator.gui.php:541
+#: en/calculator.gui.php:247 en/calculator.gui.php:397
+#: en/calculator.gui.php:549
 msgid "Payment Method?"
 msgstr ""
 
-#: en/calculator.gui.php:243 en/calculator.gui.php:393
-#: en/calculator.gui.php:545
+#: en/calculator.gui.php:251 en/calculator.gui.php:401
+#: en/calculator.gui.php:553
 msgid "End-of-Period"
 msgstr ""
 
-#: en/calculator.gui.php:244 en/calculator.gui.php:394
-#: en/calculator.gui.php:546
+#: en/calculator.gui.php:252 en/calculator.gui.php:402
+#: en/calculator.gui.php:554
 msgid "Start-of-Period"
 msgstr ""
 
-#: en/calculator.gui.php:254 en/calculator.gui.php:405
-#: en/calculator.gui.php:557
+#: en/calculator.gui.php:262 en/calculator.gui.php:413
+#: en/calculator.gui.php:565
 msgid "Payment Amount"
 msgstr ""
 
-#: en/calculator.gui.php:292 en/calculator.gui.php:439
-#: en/calculator.gui.php:594
+#: en/calculator.gui.php:300 en/calculator.gui.php:447
+#: en/calculator.gui.php:602
 msgid "Calc"
 msgstr ""
 
-#: en/calculator.gui.php:373 en/calculator.gui.php:524
+#: en/calculator.gui.php:381 en/calculator.gui.php:532
 msgid "Number of Months?"
 msgstr ""
 
-#: en/calculator.gui.php:505
+#: en/calculator.gui.php:513
 msgid "Down Payment Amount?"
 msgstr ""
 
-#: en/calculator.gui.php:565
+#: en/calculator.gui.php:573
 msgid "Down Payment Percent"
 msgstr ""
 
-#: en/calculator.gui.php:580
+#: en/calculator.gui.php:588
 msgid "Total Principal & Interest"
 msgstr ""
 
-#: en/calculator.gui.php:600
+#: en/calculator.gui.php:608
 msgid "Payment Schedule"
 msgstr ""
 
-#: en/calculator.gui.php:637
+#: en/calculator.gui.php:645
 msgid "Auto Loan Calculator Help"
 msgstr ""
 
-#: en/calculator.gui.php:638
+#: en/calculator.gui.php:646
 msgid ""
 "Use this calculator to calculate loan details when the down payment is "
 "expressed as an amount."
 msgstr ""
 
-#: en/calculator.gui.php:639
+#: en/calculator.gui.php:647
 msgid ""
 "Unlike a general loan calculator, this calculator allows for two unknown "
 "values. In addition to solving for the monthly payment amount, it will also "
@@ -195,42 +228,42 @@ msgid ""
 "other two."
 msgstr ""
 
-#: en/calculator.gui.php:640
+#: en/calculator.gui.php:648
 msgid ""
 "Note that the calculator calculates what percentage the down payment is of "
 "the price of the car. This is handy when a lender requires a borrower to "
 "provide a minimum percentage cash deposit."
 msgstr ""
 
-#: en/calculator.gui.php:641
+#: en/calculator.gui.php:649
 msgid "The term (duration) of the loan is expressed as a number of months."
 msgstr ""
 
-#: en/calculator.gui.php:643
+#: en/calculator.gui.php:651
 msgid "months"
 msgstr ""
 
-#: en/calculator.gui.php:643
+#: en/calculator.gui.php:651
 msgid "years"
 msgstr ""
 
-#: en/calculator.gui.php:644
+#: en/calculator.gui.php:652
 msgid "120 months = 10 years"
 msgstr ""
 
-#: en/calculator.gui.php:645
+#: en/calculator.gui.php:653
 msgid "180 months = 15 years"
 msgstr ""
 
-#: en/calculator.gui.php:646
+#: en/calculator.gui.php:654
 msgid "240 months = 20 years"
 msgstr ""
 
-#: en/calculator.gui.php:647
+#: en/calculator.gui.php:655
 msgid "360 months = 30 years"
 msgstr ""
 
-#: en/calculator.gui.php:649
+#: en/calculator.gui.php:657
 msgid ""
 "If you need the ability to print the amortization schedule, or more "
 "flexibility such as selecting different payment or compounding frequencies "
@@ -238,98 +271,98 @@ msgid ""
 "calculator here"
 msgstr ""
 
-#: en/calculator.gui.php:668
+#: en/calculator.gui.php:676
 msgid "Currency and Date Conventions"
 msgstr ""
 
-#: en/calculator.gui.php:816
+#: en/calculator.gui.php:824
 msgid ""
 "All calculators will remember your choice. You may also change it at any "
 "time."
 msgstr ""
 
-#: en/calculator.gui.php:817
+#: en/calculator.gui.php:825
 msgid ""
 "Clicking <b>\"Save changes\"</b> will cause the calculator to reload. Your "
 "edits will be lost."
 msgstr ""
 
-#: en/calculator.gui.php:820
+#: en/calculator.gui.php:828
 msgid "Cancel"
 msgstr ""
 
-#: en/calculator.gui.php:821
+#: en/calculator.gui.php:829
 msgid "Save changes"
 msgstr ""
 
-#: fc-autoloan-calculator.php:185
-msgid "Please enter a valid number for \"sc_price\"."
+#: fc-autoloan-calculator.php:186
+msgid "Please enter a valid number for \"sc_price.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:189
-msgid "Please enter a valid number for \"sc_dwn_pmt\"."
+#: fc-autoloan-calculator.php:190
+msgid "Please enter a valid number for \"sc_dwn_pmt.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:193
-msgid "Please enter a valid number for \"sc_loan_amt\"."
+#: fc-autoloan-calculator.php:194
+msgid "Please enter a valid number for \"sc_loan_amt.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:197
-msgid "Please enter a valid number for \"sc_n_months\"."
+#: fc-autoloan-calculator.php:198
+msgid "Please enter a valid number for \"sc_n_months.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:201
-msgid "Please enter a valid number for \"sc_rate\"."
+#: fc-autoloan-calculator.php:202
+msgid "Please enter a valid number for \"sc_rate.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:242 fc-autoloan-calculator.php:245
-#: fc-autoloan-calculator.php:248 fc-autoloan-calculator.php:549
-#: fc-autoloan-calculator.php:705 fc-autoloan-calculator.php:715
+#: fc-autoloan-calculator.php:243 fc-autoloan-calculator.php:246
+#: fc-autoloan-calculator.php:249 fc-autoloan-calculator.php:548
+#: fc-autoloan-calculator.php:704 fc-autoloan-calculator.php:714
 msgid "No"
 msgstr ""
 
-#: fc-autoloan-calculator.php:270
-msgid "Please enter a valid number for \"op_loan_amt\"."
+#: fc-autoloan-calculator.php:271
+msgid "Please enter a valid number for \"op_loan_amt.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:274
-msgid "Please enter a valid number for \"op_n_months\"."
+#: fc-autoloan-calculator.php:275
+msgid "Please enter a valid number for \"op_n_months.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:278
-msgid "Please enter a valid number for \"op_rate\"."
+#: fc-autoloan-calculator.php:279
+msgid "Please enter a valid number for \"op_rate.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:536
+#: fc-autoloan-calculator.php:535
 msgid "Widget's size?"
 msgstr ""
 
-#: fc-autoloan-calculator.php:538
+#: fc-autoloan-calculator.php:537
 msgid "Tiny (max width = 150px)"
 msgstr ""
 
-#: fc-autoloan-calculator.php:539
+#: fc-autoloan-calculator.php:538
 msgid "Small (max width = 290px)"
 msgstr ""
 
-#: fc-autoloan-calculator.php:540
+#: fc-autoloan-calculator.php:539
 msgid "Medium (max width = 340px)"
 msgstr ""
 
-#: fc-autoloan-calculator.php:541
+#: fc-autoloan-calculator.php:540
 msgid "Large (max width = 440px)"
 msgstr ""
 
-#: fc-autoloan-calculator.php:547
+#: fc-autoloan-calculator.php:546
 msgid "Load custom style sheet?"
 msgstr ""
 
-#: fc-autoloan-calculator.php:550 fc-autoloan-calculator.php:706
-#: fc-autoloan-calculator.php:716
+#: fc-autoloan-calculator.php:549 fc-autoloan-calculator.php:705
+#: fc-autoloan-calculator.php:715
 msgid "Yes"
 msgstr ""
 
-#: fc-autoloan-calculator.php:554
+#: fc-autoloan-calculator.php:553
 msgid ""
 "If \"Yes\" loads &lt;site&gt;\\wp-content\\plugins\\fc-auto-loan-calculator"
 "\\css\\fin-calc-widgets-custom.css. Entries in <b>fin-calc-widgets-custom."
@@ -337,15 +370,15 @@ msgid ""
 "the best way to change colors."
 msgstr ""
 
-#: fc-autoloan-calculator.php:560
+#: fc-autoloan-calculator.php:559
 msgid "Set a default currency?"
 msgstr ""
 
-#: fc-autoloan-calculator.php:562
+#: fc-autoloan-calculator.php:561
 msgid "Use visitor's browser's settings to set currency - do not override."
 msgstr ""
 
-#: fc-autoloan-calculator.php:681
+#: fc-autoloan-calculator.php:680
 msgid ""
 "When a user first visits your site, the calculator will use the browser's "
 "currency and number formatting conventions. If you wish, you may override "
@@ -353,15 +386,15 @@ msgid ""
 "override either setting."
 msgstr ""
 
-#: fc-autoloan-calculator.php:686
+#: fc-autoloan-calculator.php:685
 msgid "Set a date format convention?"
 msgstr ""
 
-#: fc-autoloan-calculator.php:688
+#: fc-autoloan-calculator.php:687
 msgid "Use visitor's browser's settings to set date format - do not override."
 msgstr ""
 
-#: fc-autoloan-calculator.php:699
+#: fc-autoloan-calculator.php:698
 msgid ""
 "When a user first visits your site, the calculator will use the browser's "
 "date conventions to set the date format. If you wish, you may override the "
@@ -369,15 +402,15 @@ msgid ""
 "override either setting."
 msgstr ""
 
-#: fc-autoloan-calculator.php:703
+#: fc-autoloan-calculator.php:702
 msgid "Hide the resize buttons?"
 msgstr ""
 
-#: fc-autoloan-calculator.php:713
+#: fc-autoloan-calculator.php:712
 msgid "Allow plugin to add a link to financial-calculators.com?"
 msgstr ""
 
-#: fc-autoloan-calculator.php:720
+#: fc-autoloan-calculator.php:719
 msgid ""
 "If \"Yes\", one discreet follow link will be inserted in the calculator. If "
 "you allow the link, you can rebrand the calculator to include your name or "
@@ -385,49 +418,49 @@ msgid ""
 "remove the links. See FAQ's for details."
 msgstr ""
 
-#: fc-autoloan-calculator.php:724
+#: fc-autoloan-calculator.php:723
 msgid "Add Your Brand Name"
 msgstr ""
 
-#: fc-autoloan-calculator.php:725
+#: fc-autoloan-calculator.php:724
 msgid ""
 "You may brand this widget with your brand. <b>Example: \"<b>Abe's Auto</b>"
 "\"</b> will be preappended to \"Auto Loan Calculator\" For this to work, the "
-"above \"add link\" option must be set to \"Yes\"."
+"above \"add link\" option must be set to \"Yes.\""
 msgstr ""
 
-#: fc-autoloan-calculator.php:730
+#: fc-autoloan-calculator.php:729
 msgid "Default price"
 msgstr ""
 
-#: fc-autoloan-calculator.php:731
+#: fc-autoloan-calculator.php:730
 msgid "Default down payment"
 msgstr ""
 
-#: fc-autoloan-calculator.php:734
+#: fc-autoloan-calculator.php:733
 msgid "Default loan amount"
 msgstr ""
 
-#: fc-autoloan-calculator.php:735
+#: fc-autoloan-calculator.php:734
 msgid "Default number of months"
 msgstr ""
 
-#: fc-autoloan-calculator.php:738
+#: fc-autoloan-calculator.php:737
 msgid "Default interest rate"
 msgstr ""
 
-#: fc-autoloan-calculator.php:740
+#: fc-autoloan-calculator.php:739
 msgid "Enter only digits.<br>No formatting."
 msgstr ""
 
-#: fc-autoloan-calculator.php:745
+#: fc-autoloan-calculator.php:744
 msgid ""
 "<b>Note:</b> Your visitors will be able to select the date and currency "
 "conventions they need by clicking on \"<b>$ : MM/DD/YYYY</b>\" in the "
 "calculator's lower right corner."
 msgstr ""
 
-#: fc-autoloan-calculator.php:765 fc-autoloan-calculator.php:767
+#: fc-autoloan-calculator.php:764 fc-autoloan-calculator.php:766
 msgid "FC Auto Loan Calculator"
 msgstr ""
 

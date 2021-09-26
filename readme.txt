@@ -4,7 +4,7 @@ Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 5.0.0
 Tested up to: 5.8
-Stable tag: 1.5
+Stable tag: 1.5.1
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ Activate the plugin through the *Plugins -> Installed Plugins* menu in WordPress
 
 There are 3 mutually exclusive ways you can deploy the calculator to an individual page (though you can use all three methods on different pages within a site):
 
-1. If your theme supports widgets, add the plugin to a widget area through the Appearance -> Widgets menu in WordPress. WordPress introduced the block editor to the Admin's widget management screen in v5.8. To install this plugin as a widget in 5.8 or later, install the widget shortcode and then copy the plugin's shortcode to it.
+1. If your theme supports widgets, add the plugin to a widget area through the Appearance -> Widgets menu in WordPress. WordPress v5.8 introduced the block editor to the Admin's widget management screen. To install this plugin as a widget in WordPress v5.8 or later, install first the widget shortcode and then copy this plugin's shortcode into it.
 2. Add the following code **&lt;?php show_fcautoloan_plugin(); ?&gt;** to your template where you want the calculator to appear. See below for options.
 3. Add the shortcode **[fcautoloanplugin]** in the content area of your page or post and configure shortcode parameters.
 
@@ -186,10 +186,13 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.5.1 =
+* Fixed small PHP parsing bug which had prevented calculator's tooltip on title from displaying correctly.
 = 1.5.0 =
 * Added initial support for language translations
 * Change in the minimum required WordPress version to v5.0 (requires i18n support)
 * Added documentation how site owners can hide or disable an input from visitors near the top of source file: en/calulator.gui.php
+* Renamed file js/interface.AUTOLOAN-WIDGET.min.js to js/interface.AUTOLOAN-WIDGET.js (the file is still minified)
 = 1.4.4 =
 * Fixed a style which made the calculator way too tall on some themes (specifically Neve Theme by Themeisle).
 = 1.4.3 =
