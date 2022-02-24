@@ -33,7 +33,7 @@ if (strtolower($size) == 'tiny'){
 
 
 
-<!-- Copyright 2020 financial-calculators.com -->
+<!-- Copyright 2016-2022 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap tiny">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -186,7 +186,7 @@ if (strtolower($size) == 'tiny'){
 <?php
 } elseif(strtolower($size) == "small"){
 ?>
-<!-- Copyright 2020 financial-calculators.com -->
+<!-- Copyright 2016-2022 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap small">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -335,7 +335,7 @@ if (strtolower($size) == 'tiny'){
 <?php
 } elseif(strtolower($size) == "medium"){
 ?>
-<!-- Copyright 2020 financial-calculators.com -->
+<!-- Copyright 2016-2022 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap medium">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -485,7 +485,7 @@ if (strtolower($size) == 'tiny'){
 ?>
 
 <!-- default size - large -->
-<!-- Copyright 2020 financial-calculators.com -->
+<!-- Copyright 2016-2022 financial-calculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap large">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->

@@ -2,7 +2,7 @@
 /**
 	* financial-calculators.com auto loan calculator plugin
 	*
-	* Copyright (c) 2021 financial-calculators.com
+	* Copyright (c) 2022 financial-calculators.com
 	* https://financial-calculators.com
 	*
 	* This is an add-on for WordPress
@@ -25,8 +25,8 @@
 /**
  * Plugin Name: FC Auto Loan Calculator
  * Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
- * Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions.
- * Version: 1.5.1
+ * Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions. If upgrading, if you've translated the plugin, backup your translations.
+ * Version: 1.5.2
  * Author: financial-calculators.com
  * Author URI: https://financial-calculators.com
  * License: GPL2

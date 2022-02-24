@@ -1,6 +1,6 @@
 /**
  * -----------------------------------------------------------------------------
- * (c) 2016-2021 Pine Grove Software, LLC -- All rights reserved.
+ * (c) 2016-2022 Pine Grove Software, LLC -- All rights reserved.
  * Contact: webmaster@financial-calculators.com
  * License: GPL2
  * www.financial-calculators.com
@@ -16,7 +16,7 @@
 
 
 /** 
- * @preserve Copyright 2021 Pine Grove Software, LLC
+ * @preserve Copyright 2016-2022 Pine Grove Software, LLC
  * financial-calculators.com
  * License: GPL2
  * common.LIB.gpl.js
@@ -1569,7 +1569,13 @@ FC$ = (function (STRS) {
 	 * @return {number}
 	 */
 	NE.prototype.getUSNumber = function () {
-		var n = FC.getUSNumStr(this.element.value, this.sep, this.dPnt, this.ccy, this.ccy_r);
+		var n = this.element.value;
+
+		// 02/23/2022 - fix.
+		// If element's value is already a number, as when being initilized from shortcode, do not try to convert it
+		if (isNaN(n)) {
+			n = FC.getUSNumStr(n, this.sep, this.dPnt, this.ccy, this.ccy_r);
+		}
 
 		if (this.precision !== 0) {
 			return parseFloat(n);

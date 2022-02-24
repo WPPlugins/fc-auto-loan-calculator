@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 5.0.0
-Tested up to: 5.8
-Stable tag: 1.5.1
+Tested up to: 5.9
+Stable tag: 1.5.2
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Either (a) upload the *fc-auto-loan-calculator* folder with all its files to the
 
 Activate the plugin through the *Plugins -> Installed Plugins* menu in WordPress
 
+*Upgrading*
+
+If you translated the plugin from English to another language, please backup your work prior to upgrading the plugin.
 
 *Usage*
 
@@ -186,6 +189,8 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.5.2 =
+* Fixed problem initializing calculator when site selected a currency convention that uses ',' as the decimal separator.
 = 1.5.1 =
 * Fixed small PHP parsing bug which had prevented calculator's tooltip on title from displaying correctly.
 = 1.5.0 =

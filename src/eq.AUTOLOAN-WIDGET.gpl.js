@@ -4,7 +4,7 @@
 
 
 /** 
- * @preserve Copyright 2021 Pine Grove Software, LLC
+ * @preserve Copyright 2016-2022 Pine Grove Software, LLC
  * financial-calculators.com
  * License: GPL2
  * equations.js
