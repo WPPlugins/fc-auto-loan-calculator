@@ -55,21 +55,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al"><?php _e( 'Car Price?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al"><?php _e( 'Down Payment?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al"><?php _e( 'Loan Amount?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -81,7 +81,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al"><?php _e( 'Months?', 'fc-auto-loan-calculator' ) ?> (#):</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -89,7 +89,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al"><?php _e( 'Annual Interest Rate?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -112,7 +112,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Monthly Payment', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -120,7 +120,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Down Payment Pct.', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -128,14 +128,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Total Interest', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label"><?php _e( 'Total P & I', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -204,21 +204,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al"><?php _e( 'Car Price?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al"><?php _e( 'Down Payment?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al"><?php _e( 'Loan Amount?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -230,7 +230,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al"><?php _e( 'Months?', 'fc-auto-loan-calculator' ) ?> (#):</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -238,7 +238,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al"><?php _e( 'Interest Rate?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -261,7 +261,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Payment Amount', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -269,7 +269,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Down Payment Pct.', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -277,14 +277,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Total Interest', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label"><?php _e( 'Total P & I', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -354,21 +354,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al"><?php _e( 'Car Price?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al"><?php _e( 'Down Payment?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al"><?php _e( 'Loan Amount?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -380,7 +380,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al"><?php _e( 'Number of Months?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -388,7 +388,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al"><?php _e( 'Annual Interest Rate?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -412,7 +412,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Payment Amount', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -420,7 +420,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Down Payment Pct.', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -428,14 +428,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Total Interest', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label"><?php _e( 'Total P & I', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -505,21 +505,21 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edPrice-al"><?php _e( 'Car Price?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPrice-al" maxlength="14" size="16" value=<?php echo $price ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edDwnPmt-al"><?php _e( 'Down Payment Amount?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmt-al" maxlength="14" size="16" value=<?php echo $dwn_pmt ?>>
 			</div>
 		</div>
 
 		<div class="control-group">
 			<label class="label" for="edPV-al"><?php _e( 'Loan Amount?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPV-al" maxlength="14" size="16" value=<?php echo $loan_amt ?>>
 			</div>
 		</div>
 
@@ -531,7 +531,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edNumPmts-al"><?php _e( 'Number of Months?', 'fc-auto-loan-calculator' ) ?> (#):</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edNumPmts-al" maxlength="3" size="16" value=<?php echo $n_months ?>>
 			</div>
 		</div>
 
@@ -539,7 +539,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label" for="edRate-al"><?php _e( 'Annual Interest Rate?', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edRate-al" maxlength="8" size="16" value=<?php echo $rate ?>>
 			</div>
 		</div>
 
@@ -564,7 +564,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Payment Amount', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edPmt-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -572,7 +572,7 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Down Payment Percent', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edDwnPmtPct-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
@@ -580,14 +580,14 @@ if (strtolower($size) == 'tiny'){
 		<div class="control-group">
 			<label class="label"><?php _e( 'Total Interest', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edInterest-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 
 		<div class="control-group tail-md">
 			<label class="label"><?php _e( 'Total Principal & Interest', 'fc-auto-loan-calculator' ) ?>:</label>
 			<div class="wrapper">
-				<input type="tel" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
+				<input type="tel" inputmode="decimal" class="calc-control num" id="edTotalPI-al" maxlength="14" size="16" disabled>
 			</div>
 		</div>
 

@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 5.0.0
-Tested up to: 5.9
-Stable tag: 1.5.2
+Tested up to: 6.0
+Stable tag: 1.5.3
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -189,6 +189,8 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.5.3 =
+* Fixed issue impacting some IOS devices preventing users from entering decimal precision. Example, users could only enter 4%, not 4.25%.
 = 1.5.2 =
 * Fixed problem initializing calculator when site selected a currency convention that uses ',' as the decimal separator.
 = 1.5.1 =
