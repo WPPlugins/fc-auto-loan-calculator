@@ -1,14 +1,15 @@
 
-/*global Cookies: false */
+/*global jQuery: false, GUI$: false */
 /*jslint vars: true */
 
 
 /** 
-* @preserve Copyright 2016-2022 Pine Grove Software, LLC
-* financial-calculators.com
+* @preserve Copyright 2020 Pine Grove Software, LLC
+* AccurateCalculators.com
+* pine-grove.com
 * interface.AUTO-LOAN.js
 */
-(function ($, FC) {
+(function ($, GUI) {
 	'use strict';
 
 	// don't try to initialize the wrong calculator
@@ -42,10 +43,10 @@
 		numPmtsInput.setValue(numPmtsInput.getUSNumber());
 		rateInput.setValue(rateInput.getUSNumber());
 
-		document.getElementById('edPmt-al').value = FC.formatLocalFloat(0.0, FC.moneyConventions, 2);
-		document.getElementById('edDwnPmtPct-al').value = FC.formatLocalFloat(0.0, FC.rateConventions, 1);
-		document.getElementById('edInterest-al').value = FC.formatLocalFloat(0.0, FC.moneyConventions, 2);
-		document.getElementById('edTotalPI-al').value = FC.formatLocalFloat(0.0, FC.moneyConventions, 2);
+		document.getElementById('edPmt-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edDwnPmtPct-al').value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
+		document.getElementById('edInterest-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edTotalPI-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
 
 	} // initGUI
 
@@ -63,10 +64,10 @@
 		numPmtsInput.setValue(0);
 		rateInput.setValue(0.0);
 
-		document.getElementById('edPmt-al').value = FC.formatLocalFloat(0.0, FC.moneyConventions, 2);
-		document.getElementById('edDwnPmtPct-al').value = FC.formatLocalFloat(0.0, FC.rateConventions, 1);
-		document.getElementById('edInterest-al').value = FC.formatLocalFloat(0.0, FC.moneyConventions, 2);
-		document.getElementById('edTotalPI-al').value = FC.formatLocalFloat(0.0, FC.moneyConventions, 2);
+		document.getElementById('edPmt-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edDwnPmtPct-al').value = GUI.formatLocalFloat(0.0, GUI.rateConventions, 1);
+		document.getElementById('edInterest-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
+		document.getElementById('edTotalPI-al').value = GUI.formatLocalFloat(0.0, GUI.moneyConventions, 2);
 
 	}
 
@@ -76,7 +77,7 @@
 	function getInputs() {
 		var pr, dwnPmt, selPmtMthd, nunknowns = 0;
 
-		obj = new FC.fin_params();
+		obj = new GUI.fin_params();
 
 		pr = priceInput.getUSNumber();
 
@@ -89,8 +90,7 @@
 		if (pr !== 0 && dwnPmt !== 0 && obj.pv !== 0) {
 			// Are the inputs valid? They may have already been calculated
 			if (Math.abs((pr - dwnPmt) - obj.pv) > 0.01) {
-				// alert('One of the following: "Price", "Down Payment" or "Loan Amount" must be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
-				alert(FC.strs.s401 + '\n\n' + FC.strs.s402);
+				alert('One of the following: "Price", "Down Payment" or "Loan Amount" must be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
 				return false;
 			}
 		}
@@ -106,27 +106,26 @@
 			nunknowns += 1;
 		}
 		if (nunknowns > 1) {
-			// alert('Only one of the following: "Price", "Down Payment" or "Loan Amount" can be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
-			alert(FC.strs.s403 + '\n\n' + FC.strs.s402);
+			alert('Only one of the following: "Price", "Down Payment" or "Loan Amount" can be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
 			return false;
 		}
 
 		if (obj.pv === 0) {
-			obj.pv = FC.roundMoney(pr - dwnPmt);
+			obj.pv = GUI.roundMoney(pr - dwnPmt);
 			pvInput.setValue(obj.pv);
 		}
 
 		if (dwnPmt === 0) {
-			dwnPmt = FC.roundMoney(pr - obj.pv);
+			dwnPmt = GUI.roundMoney(pr - obj.pv);
 			dwnPmtInput.setValue(dwnPmt);
 		}
 
 		if (pr === 0) {
-			pr = FC.roundMoney(obj.pv + dwnPmt);
+			pr = GUI.roundMoney(obj.pv + dwnPmt);
 			priceInput.setValue(pr);
 		}
 
-		dwnPmtPct = FC.roundMoney((1 - (obj.pv / pr)) * 100, 1);
+		dwnPmtPct = GUI.roundMoney((1 - (obj.pv / pr)) * 100, 1);
 
 		obj.n = numPmtsInput.getUSNumber();
 
@@ -166,12 +165,11 @@
 		obj.cf = 0.0;
 
 		if (nUnknowns > 0) {
-			// alert('There are too many unknown values.');
-			alert(FC.strs.s405 + '\n\n' + FC.strs.s406);
+			alert('There are too many unknown values.');
 			return null;
 		}
 
-		obj.cf = FC.roundMoney(FC.CF.calc(obj));
+		obj.cf = GUI.roundMoney(GUI.CF.calc(obj));
 		if (obj.cf !== Infinity) {
 			//pmtInput.setValue(Math.abs(obj.cf));
 			pmtInput.setValue(-obj.cf);
@@ -181,9 +179,9 @@
 
 		if (obj.cf !== 0) {
 			// these are approximate values - could calculate a complete schedule and pickup running totals after rounding
-			document.getElementById('edDwnPmtPct-al').value = FC.formatLocalFloat(dwnPmtPct, FC.rateConventions, 1);
-			document.getElementById('edInterest-al').value = FC.formatLocalFloat((obj.n * Math.abs(obj.cf)) - obj.pv, FC.moneyConventions, 2);
-			document.getElementById('edTotalPI-al').value = FC.formatLocalFloat(obj.n * Math.abs(obj.cf), FC.moneyConventions, 2);
+			document.getElementById('edDwnPmtPct-al').value = GUI.formatLocalFloat(dwnPmtPct, GUI.rateConventions, 1);
+			document.getElementById('edInterest-al').value = GUI.formatLocalFloat((obj.n * Math.abs(obj.cf)) - obj.pv, GUI.moneyConventions, 2);
+			document.getElementById('edTotalPI-al').value = GUI.formatLocalFloat(obj.n * Math.abs(obj.cf), GUI.moneyConventions, 2);
 		}
 
 	} // function calc()
@@ -196,42 +194,62 @@
 		// otherwise if website set default currency use it
 		// otherwise use currency determined by user's locale - previously initialized
 		var currency = parseInt(document.getElementById('currency-al').value, 10);
-
 		if (Cookies.get('ccy_format')) {
-			FC.updateNumConventions(parseInt(Cookies.get('ccy_format'), 10));
-
+			GUI.updateNumConventions(parseInt(Cookies.get('ccy_format'), 10));
+			// GUI.moneyConventions = new GUI.LocalConventions(parseInt(Cookies.get('ccy_format'), 10));
+			// // clones moneyConventions and sets ccy_r = '%'
+			// GUI.rateConventions = GUI.moneyConventions.rateConvention(); // clones currency conventions with'%' symbol
+			// GUI.numConventions = GUI.moneyConventions.numConvention(); // clones currency conventions without currency
 		} else if (currency !== undefined && currency !== null && typeof currency === 'number' && currency !== 999) {
-			FC.updateNumConventions(currency);
+			GUI.updateNumConventions(currency);
 		}
 
 		// If user has a date_format cookie, use its value first
 		// otherwise if website set default date_mask use it
 		// otherwise use date_mask determined by user's locale - previously initialized
 		var date_mask = parseInt(document.getElementById('date_mask-al').value, 10);
-
 		if (Cookies.get('date_format')) {
-			FC.dateConventions = new FC.LocalDateConventions(parseInt(Cookies.get('date_format'), 10));
+			GUI.dateConventions = new GUI.LocalDateConventions(parseInt(Cookies.get('date_format'), 10));
 		} else if (date_mask !== undefined && date_mask !== null && typeof date_mask === 'number' && date_mask !== 999) {
-			FC.updateDateConventions(date_mask);
+			GUI.updateDateConventions(date_mask);
 		}
 
 
 		//
 		// initialize GUI controls & dialog / modal controls here
+		// attach
 		//
 
+		// only required on the AccurateCalculators.com site
+		// here for each comment reply link of WordPress
+		// $('.comment-reply-link').addClass('btn btn-primary');
+
+		// here for the submit button of the comment reply form
+		// $('#submit').addClass('btn btn-primary');
+
+		// Style contact form submit button
+		// $('.wpcf7-submit').addClass('btn btn-primary');
+
+		// Add thumbnail styling
+		// $('.wp-caption').addClass('thumbnail');
+
+		// Now we'll add some classes for the WordPress default widgets - let's go
+		// Add Bootstrap style for drop-downs
+		// $('.postform').addClass('form-control');
+		// end: only required on the AccurateCalculators.com site
+
 		// main window
-		priceInput = new FC.NE('edPrice-al', FC.moneyConventions, 2);
+		priceInput = new GUI.NE('edPrice-al', GUI.moneyConventions, 2);
 
-		dwnPmtInput = new FC.NE('edDwnPmt-al', FC.moneyConventions, 2);
+		dwnPmtInput = new GUI.NE('edDwnPmt-al', GUI.moneyConventions, 2);
 			
-		pvInput = new FC.NE('edPV-al', FC.moneyConventions, 2);
+		pvInput = new GUI.NE('edPV-al', GUI.moneyConventions, 2);
 
-		numPmtsInput = new FC.NE('edNumPmts-al', FC.numConventions, 0);
+		numPmtsInput = new GUI.NE('edNumPmts-al', GUI.numConventions, 0);
 
-		rateInput = new FC.NE('edRate-al', FC.rateConventions, 4);
+		rateInput = new GUI.NE('edRate-al', GUI.rateConventions, 4);
 
-		pmtInput = new FC.NE('edPmt-al', FC.moneyConventions, 2);
+		pmtInput = new GUI.NE('edPmt-al', GUI.moneyConventions, 2);
 
 		initGUI();
 
@@ -244,45 +262,48 @@
 
 		$('#btnClear-al').click(function () {
 			clearGUI();  // clear and reset GUI's values
-		});
+		}); // '#btnClear
 
 
 		$('#btnPrint-al').click(function () {
+			//alert("print");
 			getInputs();
 			calc();
-			FC.print_calc();
-		});
+			GUI.print_calc();
+		}); // '#btnPrint
 
 
 		$('#btnHelp-al').click(function () {
-			FC.show_help('#hText-autoloan');
+			GUI.show_help('#hText-autoloan');
 		});
 
 
 		$('#btnSchedule-al').click(function () {
 			var schedule;
-
-			FC.summary.cashFlowType = 0; // loan
+			GUI.summary.cashFlowType = 0; // loan
 			getInputs();
 			schedule = calc();
-			FC.showLoanSchedule(FC.LOAN_SCHEDULE.calc(obj, schedule));
+			GUI.showLoanSchedule(GUI.LOAN_SCHEDULE.calc(obj, schedule));
 		});
 
 
 		$('#btnCharts-al').click(function () {
 			var schedule;
-
-			FC.summary.cashFlowType = 0; // loan
+			GUI.summary.cashFlowType = 0; // loan
 			getInputs();
 			schedule = calc();
-			FC.showLoanCharts(FC.LOAN_SCHEDULE.calc(obj, schedule));
+			GUI.showLoanCharts(GUI.LOAN_SCHEDULE.calc(obj, schedule));
 		});
 
 		$('#CCY-al').click(function () {
-			FC.init_CURRENCYDATE_Dlg();
+			GUI$.init_CURRENCYDATE_Dlg();
 		});
 
 	}); // $(document).ready
 
-}(jQuery, FC$));
+}(jQuery, GUI$));
+
+
+
+
 

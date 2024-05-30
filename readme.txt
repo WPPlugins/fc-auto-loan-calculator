@@ -3,8 +3,8 @@ Contributors: financialcalculators
 Donate link:
 Tags: calculator, loan, car, auto, car loan calculator, auto loan calculator, amortization schedule, plugin, sidebar, widget
 Requires at least: 5.0.0
-Tested up to: 6.0
-Stable tag: 1.5.3
+Tested up to: 6.5
+Stable tag: 1.5.4
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Calculates loan payment and downpayment or affordable car price. Prepares an amo
 
 == Description ==
 
- The FC Auto Loan Calculator calculates the monthly payment as well as the affordable car price, down payment required or the loan amount. It will create a detailed amortization schedule with date based payments as well as a set of colorful charts. A site's users can select their own currency and date convention used in loan schedule. Ideal if site attracts visitors from around the globe. Four predefined sizes or modify CSS file to customize size and colors. Supports touch and a responsive designed website. [Auto Loan Calculator Plugin](https://financial-calculators.com/calculator-plugins/auto-loan-plugin) is based on and uses the code from my [Auto Loan Calculator](https://financial-calculator.com/auto-loan-calculator).
+ The FC Auto Loan Calculator calculates the monthly payment as well as the affordable car price, down payment required or the loan amount. It will create a detailed amortization schedule with date based payments as well as a set of colorful charts. A site's users can select their own currency and date convention used in loan schedule. Ideal if site attracts visitors from around the globe. Four predefined sizes or modify CSS file to customize size and colors. Supports touch and a responsive designed website. [Auto Loan Calculator Plugin](https://AccurateCalculators.com/calculator-plugins/auto-loan-plugin) is based on and uses the code from my [Auto Loan Calculator](https://AccurateCalculators.com/auto-loan-calculator).
 
 *Rebranding with your site's brand name is supported and encouraged.*
 
@@ -80,7 +80,7 @@ Valid values for options are the same as the shortcode above.
 
 *Notes:*
 
-1. If you want to add your brand to the calculator, the	*_add_link option must be set to "Yes" (i.e. create a subtle follow link to financial-calculators.com).
+1. If you want to add your brand to the calculator, the	*_add_link option must be set to "Yes" (i.e. create a subtle follow link to AccurateCalculators.com).
 1. When branding, the brand name will be added before "Auto Loan Calculator".
 1. If _custom_style is set to "Yes", the plugin will load fin-calc-widgets-custom.css located in the plugin's CSS folder.
 If you set the option to "Yes" without making any changes, the calculator will change to a horrendous red which indicates the custom css is being used.
@@ -131,7 +131,7 @@ I'm happy to offer support for all my plugins. If you have a question or face an
 
 *Other Calculators*
 
-As of this writing, financial-calculators.com has seven plugins listed in the WordPress Plugin Directory with several more available on the website. All plugins have the same general feature set and are consistent in their styling and the way they work. This means you can install all these plugins and maintain a consistent look and feel across your website or blog. If you blog about money, you are encouraged to install all the plugins on your site. It's simple. The more pages, the more opportunity.
+As of this writing, AccurateCalculators.com has seven plugins listed in the WordPress Plugin Directory with several more available on the website. All plugins have the same general feature set and are consistent in their styling and the way they work. This means you can install all these plugins and maintain a consistent look and feel across your website or blog. If you blog about money, you are encouraged to install all the plugins on your site. It's simple. The more pages, the more opportunity.
 
 Below links take you to the indicated WordPress Plugin Directory page.
 
@@ -173,11 +173,11 @@ Yes. Users use the calculator with all types of devices. (A previous issue with 
 
 __Do you offer other calculator plugins?__
 
-Yes. I have a conventional [Loan Calculator](https://wordpress.org/plugins/fc-loan-calculator/) hosted in this directory. And here is my [widgets and plugin](https://financial-calculators.com/widgets-and-wordpress-plugins) page where you'll find other free plugins as well as some "plus" versions which are free for a limited time only.
+Yes. I have a conventional [Loan Calculator](https://wordpress.org/plugins/fc-loan-calculator/) hosted in this directory. And here is my [widgets and plugin](https://AccurateCalculators.com/calculator-plugins) page where you'll find other free plugins as well as some "plus" versions which are free for a limited time only.
 
 __I like your plugin and I'd like to contribute something but I notice you don't have a link for contributions, why not?__
 
-Thank you. That's very kind of you. Actually, you can contribute, and it won't cost you a cent. Please stop by my [website](https://financial-calculators.com) and check it out. In addition to providing some very advanced calculators, I think that I'm the only one who hosts a public question and answer site to provide support for their calculators. Take a look, and if you like what you see, please spread the word. That's better than any monetary compensation.
+Thank you. That's very kind of you. Actually, you can contribute, and it won't cost you a cent. Please stop by my [website](https://AccurateCalculators.com) and check it out. In addition to providing some very advanced calculators, I think that I'm the only one who hosts a public question and answer site to provide support for their calculators. Take a look, and if you like what you see, please spread the word. That's better than any monetary compensation.
 
 
 
@@ -189,6 +189,8 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 4. Plugin's settings dialogue, as seen under *Appearance* *Widgets* page in WordPress's administration area.
 
 == Changelog ==
+= 1.5.4 =
+* Changed all references to author's website from financial-calculators.com to AccurateCalculators.com.
 = 1.5.3 =
 * Fixed issue impacting some IOS devices preventing users from entering decimal precision. Example, users could only enter 4%, not 4.25%.
 = 1.5.2 =
@@ -247,7 +249,7 @@ Thank you. That's very kind of you. Actually, you can contribute, and it won't c
 
 = 1.1 =
 * Improved styling
-* Converted project to use a single file CSS regardless of calculator size selected. Single file will be compatible across all financial-calculator.com plugins so site owners can modify style once and copy to all other plugins.
+* Converted project to use a single file CSS regardless of calculator size selected. Single file will be compatible across all AccurateCalculators.com plugins so site owners can modify style once and copy to all other plugins.
 
 = 1.0 =
 *	First release

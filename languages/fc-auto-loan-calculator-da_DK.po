@@ -406,8 +406,8 @@ msgid "Hide the resize buttons?:"
 msgstr "Skjul knapperne til ændring af størrelsen?:"
 
 #: fc-autoloan-calculator.php:713
-msgid "Allow plugin to add a link to financial-calculators.com?"
-msgstr "Tillad plugin til at tilføje et link til financial-calculators.com?"
+msgid "Allow plugin to add a link to AccurateCalculators.com?"
+msgstr "Tillad plugin til at tilføje et link til AccurateCalculators.com?"
 
 #: fc-autoloan-calculator.php:720
 msgid ""

@@ -33,7 +33,7 @@ if (strtolower($size) == 'tiny'){
 
 
 
-<!-- Copyright 2016-2022 financial-calculators.com -->
+<!-- Copyright 2016-2023 AccurateCalculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap tiny">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -44,7 +44,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 		<!--no backlink option-->
@@ -159,7 +159,7 @@ if (strtolower($size) == 'tiny'){
 
 		<div class="calc-footer">
 			<span class="cr">
-				<?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">©' . date("Y") . '</a>' : ' <a href="#" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">©' . date("Y") . '</a>' ) ?>
+				<?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://AccurateCalculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) AccurateCalculators.com">©' . date("Y") . '</a>' : ' <a href="#" data-toggle="tooltip" data-placement="right" title="(c) AccurateCalculators.com">©' . date("Y") . '</a>' ) ?>
 			</span>
 			<?php if (strtolower($intl_conventions) == 'yes'){ ?>
 			<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span>
@@ -186,7 +186,7 @@ if (strtolower($size) == 'tiny'){
 <?php
 } elseif(strtolower($size) == "small"){
 ?>
-<!-- Copyright 2016-2022 financial-calculators.com -->
+<!-- Copyright 2016-2023 AccurateCalculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap small">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -196,7 +196,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 		<!-- start calculator inputs -->
@@ -310,7 +310,7 @@ if (strtolower($size) == 'tiny'){
 
 
 		<div class="calc-footer">
-			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">financial-calculators.com</a>' : ' financial-calculators.com') ?></span>
+			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://AccurateCalculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) AccurateCalculators.com">AccurateCalculators.com</a>' : ' AccurateCalculators.com') ?></span>
 			<?php if (strtolower($intl_conventions) == 'yes'){ ?>
 			<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span>
 			<?php } ?>
@@ -335,7 +335,7 @@ if (strtolower($size) == 'tiny'){
 <?php
 } elseif(strtolower($size) == "medium"){
 ?>
-<!-- Copyright 2016-2022 financial-calculators.com -->
+<!-- Copyright 2016-2023 AccurateCalculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap medium">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -346,7 +346,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 
@@ -457,7 +457,7 @@ if (strtolower($size) == 'tiny'){
 
 
 		<div class="calc-footer">
-			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">financial-calculators.com</a>' : ' financial-calculators.com') ?></span>
+			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://AccurateCalculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) AccurateCalculators.com">AccurateCalculators.com</a>' : ' AccurateCalculators.com') ?></span>
 			<?php if (strtolower($intl_conventions) == 'yes'){ ?>
 			<span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span>
 			<?php } ?>
@@ -485,7 +485,7 @@ if (strtolower($size) == 'tiny'){
 ?>
 
 <!-- default size - large -->
-<!-- Copyright 2016-2022 financial-calculators.com -->
+<!-- Copyright 2016-2023 AccurateCalculators.com -->
 
 <div id="autoloan-wrap" class="calc-wrap large">
 	<!--default max-width: 440px, medium: 340px, small: 290px, tiny: 150px-->
@@ -496,7 +496,7 @@ if (strtolower($size) == 'tiny'){
 		<!-- calculator title -->
 		<!--auto loan calculator-->
 		<div class="calc-name">
-			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://financial-calculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
+			<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-toggle="tooltip" data-placement="right" title="' . esc_attr__( 'click for more features', 'fc-auto-loan-calculator' ) . '">' . $title . '</a>' : $title) ?>
 		</div>
 
 
@@ -612,7 +612,7 @@ if (strtolower($size) == 'tiny'){
 
 
 		<div class="calc-footer">
-			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://financial-calculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) financial-calculators.com">financial-calculators.com</a>, all rights reserved' : ' financial-calculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span><?php } ?>
+			<span class="cr">©<?php echo date("Y"); ?><?php echo ((strtolower($add_link) == 'yes') ? ' <a href="https://AccurateCalculators.com" target="_blank" data-toggle="tooltip" data-placement="right" title="(c) AccurateCalculators.com">AccurateCalculators.com</a>, all rights reserved' : ' AccurateCalculators.com, all rights reserved') ?></span><?php if (strtolower($intl_conventions) == 'yes'){ ?><span id="CCY-al" class="localization" data-toggle="tooltip" data-placement="right" title="<?php esc_attr_e('click to change currency or date format', 'fc-auto-loan-calculator' ) ?>">$ : mm/dd/yyyy</span><?php } ?>
 		</div>
 
 	</form>
@@ -654,7 +654,7 @@ if (strtolower($size) == 'tiny'){
 				<li><?php _e( '240 months = 20 years', 'fc-auto-loan-calculator' ) ?></li>
 				<li class="tail"><?php _e( '360 months = 30 years', 'fc-auto-loan-calculator' ) ?></li>
 			</ul>
-			<p><?php _e( 'If you need the ability to print the amortization schedule, or more flexibility such as selecting different payment or compounding frequencies or the ability to calculate term or interest rate, please see the auto loan calculator here', 'fc-auto-loan-calculator' ) ?>: <b>https://financial-calculators.com/auto-loan-calculator</b></p>
+			<p><?php _e( 'If you need the ability to print the amortization schedule, or more flexibility such as selecting different payment or compounding frequencies or the ability to calculate term or interest rate, please see the auto loan calculator here', 'fc-auto-loan-calculator' ) ?>: <b>https://AccurateCalculators.com/auto-loan-calculator</b></p>
 		</div>
 	</div>
 </div>

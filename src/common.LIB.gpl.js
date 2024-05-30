@@ -1,9 +1,9 @@
 /**
  * -----------------------------------------------------------------------------
- * (c) 2016-2022 Pine Grove Software, LLC -- All rights reserved.
- * Contact: webmaster@financial-calculators.com
+ * (c) 2005-2020 Pine Grove Software, LLC -- All rights reserved.
+ * Contact: webmaster@AccurateCalculators.com
  * License: GPL2
- * www.financial-calculators.com
+ * www.AccurateCalculators.com
  * -----------------------------------------------------------------------------
  * Common code and global variables.
  * -----------------------------------------------------------------------------
@@ -16,39 +16,40 @@
 
 
 /** 
- * @preserve Copyright 2016-2022 Pine Grove Software, LLC
- * financial-calculators.com
- * License: GPL2
+ * @preserve Copyright 2020 Pine Grove Software, LLC
+ * AccurateCalculators.com
  * common.LIB.gpl.js
  */
 
+// eslint-disable-next-line no-unused-vars
+var LIB$; 
+
 /** 
  * @nocollapse
+ * @const
  * @return {Object}
  */
-FC$ = (function (STRS) {
+LIB$ = (function () {
 	'use strict';
 
 	// object wrappers to expose shared constants, variables & routines
-	var FC = STRS || {};
+	/** @const */
+	var FC = {};
 
 	/**
 	 * Error messages for numeric text input
 	 */
 	FC.ERR_MSGS = {
-		// noDelKey: 'Please use the backspace key to delete.',
-		noDelKey: FC.strs.s001,
-		noCurKeys: FC.strs.s002 + '\n\n' + FC.strs.s003 + '\n\n' + FC.strs.s004 + '\n\n' + FC.strs.s005 + '\n\n' + FC.strs.s006 + '\n\n' + FC.strs.s007,
-		// 'Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn keys.\n\nUse backspace to delete.\n\nIf value is selected, just start typing new value to clear prior value.\n\nWhen a number is selected (value shown in inverse), use right arrow key to clear selection without clearing value. Then backspace to edit.\n\nTIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one input to the next or previous input.\n\nTIP 2: Generally, editing a value is inefficient. Since values are auto selected, just type the number you want.',
-		noSeparators: FC.strs.s008 + '\n\n' + FC.strs.s009 + '\n\n' + FC.strs.s010
-		// 'Do not type the thousand separator character.\n\n(If using US convention, that would be the comma.)\n\nI\'m smart enough to enter them for you!'
+		noDelKey: 'Please use the backspace key to delete.',
+		noCurKeys: 
+			'Left, up & down arrow keys are disabled. So are the home, end, pgup and pgdn keys.\n\nUse backspace to delete.\n\nIf value is selected, just start typing new value to clear prior value.\n\nWhen a number is selected (value shown in inverse), use right arrow key to clear selection without clearing value. Then backspace to edit.\n\nTIP: Generally it is best to use the TAB or SHIFT-TAB keys to move from one input to the next or previous input.\n\nTIP 2: Generally, editing a value is inefficient. Since values are auto selected, just type the number you want.',
+		noSeparators: 
+			'Do not type the thousand separator character.\n\n(If using US convention, that would be the comma.)\n\nI\'m smart enough to enter them for you!'
 	};
 
 	// error strings
-	// var esInvalidDateMath = 'An unknown date calculation error occurred.\nPlease provide us with your inputs and settings so that we can fix this. Thank you.';
-	var esInvalidDateMath = FC.strs.s011 + '\n\n' + FC.strs.s012;
-	// var esInvalidYear = 'Date is not valid - bad year.';
-	var esInvalidYear = FC.strs.s013;
+	var esInvalidDateMath = 'An unknown date calculation error occurred.\nPlease provide us with your inputs and settings so that we can fix this. Thank you.';
+	var esInvalidYear = 'Date is not valid - bad year.';
 
 
 	// errors
@@ -578,8 +579,7 @@ FC$ = (function (STRS) {
 	/** @const */
 	FC.US_DECIMAL = '.';
 	/** @const */
-	// FC.MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
-	FC.MONTHS = [FC.strs.s014, FC.strs.s015, FC.strs.s016, FC.strs.s017, FC.strs.s018, FC.strs.s019, FC.strs.s020, FC.strs.s021, FC.strs.s022, FC.strs.s023, FC.strs.s024, FC.strs.s025];
+	FC.MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
 	//Date objects are based on a time value that is the number of milliseconds since 1 January, 1970 UTC.
 	/** @const */
 	FC.MIN_YEAR = 1970;
@@ -1569,13 +1569,7 @@ FC$ = (function (STRS) {
 	 * @return {number}
 	 */
 	NE.prototype.getUSNumber = function () {
-		var n = this.element.value;
-
-		// 02/23/2022 - fix.
-		// If element's value is already a number, as when being initilized from shortcode, do not try to convert it
-		if (isNaN(n)) {
-			n = FC.getUSNumStr(n, this.sep, this.dPnt, this.ccy, this.ccy_r);
-		}
+		var n = FC.getUSNumStr(this.element.value, this.sep, this.dPnt, this.ccy, this.ccy_r);
 
 		if (this.precision !== 0) {
 			return parseFloat(n);
@@ -1668,8 +1662,7 @@ FC$ = (function (STRS) {
 				oddDays = 0;
 
 				if (fDate.getTime() > lDate.getTime()) {
-					// alert('Error: dates out of sequence.');
-					alert(FC.strs.s026);
+					alert('Error: dates out of sequence.');
 					return false;
 				} else if (fDate.getTime() === lDate.getTime()) {
 					term.days = days;
@@ -1909,8 +1902,7 @@ FC$ = (function (STRS) {
 			return this.data[i];
 		} catch (e) {
 			// exception
-			// return 'Exception ' + e + ' occurred when accessing ' + i;
-			return FC.strs.s027 + ' ' + e + ' ' + FC.strs.s028 + ' ' + i;
+			return 'Exception ' + e + ' occurred when accessing ' + i;
 		}
 	};
 
@@ -1938,8 +1930,7 @@ FC$ = (function (STRS) {
 			this.size += 1;
 		} catch (e) {
 			// exception
-			// return 'Invalid index ' + i;
-			return FC.strs.s029 + ' ' + i;
+			return 'Invalid index ' + i;
 		}
 	};
 
@@ -1960,8 +1951,7 @@ FC$ = (function (STRS) {
 			return element;
 		} catch (e) {
 			// exception
-			// return 'Invalid index ' + index;
-			return FC.strs.s029 + ' ' + index;
+			return 'Invalid index ' + index;
 		}
 	};
 
@@ -2105,4 +2095,4 @@ FC$ = (function (STRS) {
 	};
 
 	return FC;
-}(FC$));
+}());

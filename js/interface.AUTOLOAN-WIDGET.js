@@ -1,6 +1,6 @@
 /*
  Copyright 2016-2022 Pine Grove Software, LLC
- financial-calculators.com
+ AccurateCalculators.com
  License: GPL2
  strs.AUTOLOAN-WIDGET.gpl.js
 */
@@ -16,7 +16,7 @@ s027:wp.i18n.__("Exception","fc-auto-loan-calculator"),s028:wp.i18n.__("occurred
 "fc-auto-loan-calculator"),s228:wp.i18n.__("Pct. of Total Payments","fc-auto-loan-calculator"),s229:wp.i18n.__("Annual Principal and Interest Totals","fc-auto-loan-calculator"),s230:wp.i18n.__("Accumulated Principal and Interest with Remaining Balance","fc-auto-loan-calculator"),s231:wp.i18n.__("Total Principal and Interest","fc-auto-loan-calculator"),s232:wp.i18n.__("Loan","fc-auto-loan-calculator"),s401:wp.i18n.__('One of the following: "Price", "Down Payment" or "Loan Amount" must be "0".',"fc-auto-loan-calculator"),
 s402:wp.i18n.__("You may use our general purpose loan calculator if you don't want to consider purchase price.","fc-auto-loan-calculator"),s403:wp.i18n.__('Only one of the following: "Price", "Down Payment" or "Loan Amount" can be "0".',"fc-auto-loan-calculator"),s405:wp.i18n.__("There are too many unknown values.","fc-auto-loan-calculator"),s406:wp.i18n.__('Only one value may be "0."',"fc-auto-loan-calculator")};return d}(FC$);/*
  Copyright 2016-2022 Pine Grove Software, LLC
- financial-calculators.com
+ AccurateCalculators.com
  License: GPL2
  common.LIB.gpl.js
 */
@@ -73,7 +73,7 @@ function(c){try{return this.data[c]}catch(a){return b.strs.s027+" "+a+" "+b.strs
 this.data=a};d.prototype.trimToSize=function(){var c,a=[];for(c=0;c<this.getSize();c+=1)a[c]=this.data[c];this.size=a.length;this.data=a};d.prototype.sort=function(c){var a;for(a=1;a<this.getSize();a+=1){var e=this.data[a];var f=e[c];var g=a-1;var t=this.data[g];for(t=t[c];0<=g&&t>f;)this.data[g+1]=this.data[g],--g,0<=g&&(t=this.data[g],t=t[c]);this.data[g+1]=e}};d.prototype.clone=function(){var c,a=new b.Vector(this.size);for(c=0;c<this.size;c+=1)"function"===typeof this.data[c].clone?a.addElement(this.data[c].clone()):
 a.addElement(this.data[c]);return a};d.prototype.toString=function(){var c,a,e="Vector Object properties:\nIncrement: "+this.increment+"\nSize: "+this.size+"\nElements:\n";for(c=0;c<this.getSize();c+=1)for(a in this.data[c])if(this.data[c].hasOwnProperty(a)){var f=this.data[c];e+="\tObject."+a+" = "+f[a]+"\n"}return e};d.prototype.overwriteElementAt=function(c,a){this.data[a]=c};return b}(FC$);/*
  Copyright 2016-2022 Pine Grove Software, LLC
- financial-calculators.com
+ AccurateCalculators.com
  License: GPL2
  equations.js
 */
@@ -89,7 +89,7 @@ m[0].length-3)+"-99",m[1]=r,m[2]=d.ROW_TYPES.RUNNING_TOTALS,m[3]=u.strs.s102+":"
 1][7]+w),x=d.roundMoney(a[a.length-1][8]+x),y=d.roundMoney(a[a.length-1][9]+y),m=[],m[0]=a[p][0],m[0]=m[0].substr(0,m[0].length-3)+"-99",m[1]=r,m[2]=d.ROW_TYPES.ANNUAL_TOTALS,m[3]=a[a.length-1][13]+" "+u.strs.s101+":",m[4]=null,m[5]=f,m[6]=g,m[7]=t,m[8]=h,m[9]=k,m[11]=null,m[12]=12,m[13]=a[a.length-1][13],a.push(m),m=[],m[0]=a[p][0],m[0]=m[0].substr(0,m[0].length-3)+"-99",m[1]=r,m[2]=d.ROW_TYPES.RUNNING_TOTALS,m[3]=u.strs.s102+":",m[4]=null,m[5]=e,m[6]=v,m[7]=w,m[8]=x,m[9]=y,m[11]=null,m[12]=12,m[13]=
 a[a.length-1][13],a.push(m));u.summary.totalInterest[r]=x;u.summary.totalPmts[r]=e;c=l}return c}};return u}(FC$);/*
  Copyright 2016-2022 Pine Grove Software, LLC
- financial-calculators.com
+ AccurateCalculators.com
  License: GPL2
  sc.AUTOLOAN-WIDGET.gpl.js
 */
@@ -100,7 +100,7 @@ d.moneyConventions,2);v=d.STR_FREQUENCIES[d.summary.pmtFreq];h=e[e.length-1];var
 g.append('<tr><td class="label hCell">'+n.strs.s208+':</td><td class="right">'+l+'</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">'+n.strs.s209+':</td><td class="right">'+h+"</td></tr>");g.append('<tr><td class="label hCell">'+n.strs.s210+':</td><td class="right">'+r+'</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">'+n.strs.s211+':</td><td class="right">'+x+"</td></tr>");g.append('<tr><td class="label hCell">'+n.strs.s212+':</td><td class="right">'+
 k+'</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">'+n.strs.s213+':</td><td class="right">'+w+"</td></tr>");g.append('<tr><td class="label hCell">'+n.strs.s214+':</td><td class="right">'+v+'</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">'+n.strs.s215+':</td><td class="right">'+A+"</td></tr>");g.append('<tr><td class="label hCell">'+n.strs.s216+':</td><td class="right">'+y+'</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">'+
 n.strs.s217+':</td><td class="right">'+m+"</td></tr>");g.append("</tbody>");g.append("</table>");g.append('<table id="rpt">');g.append("<thead>");g.append('<tr class="label rpt_title center bold i"><td colspan="6">'+n.strs.s218+"</td></tr>");g.append('<tr class="empty"><td colspan="6"></td></tr>');g.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/'+n.strs.s219+'</td><td class="rpt6colnarrow center">'+n.strs.s220+'</td><td class="rpt6col right">'+n.strs.s221+'</td><td class="rpt6col right">'+
-n.strs.s222+'</td><td class="rpt6col right">'+n.strs.s223+'</td><td class="rpt6colwide right">'+n.strs.s224+"</td></tr>");g.append("</thead>");g.append("<tfoot>");g.append('<tr class="label rpt_footer left"><td colspan="2">'+B+'</td><td colspan="2"></td><td colspan="2" class="right" style="vertical-align: text-top">'+C+"</td></tr>");g.append('<tr class="label rpt_footer center"><td colspan="6">financial-calculators.com</td></tr>');g.append("</tfoot>");g.append("<tbody>");for(v=0;v<=t;v+=1)h=e[v],
+n.strs.s222+'</td><td class="rpt6col right">'+n.strs.s223+'</td><td class="rpt6colwide right">'+n.strs.s224+"</td></tr>");g.append("</thead>");g.append("<tfoot>");g.append('<tr class="label rpt_footer left"><td colspan="2">'+B+'</td><td colspan="2"></td><td colspan="2" class="right" style="vertical-align: text-top">'+C+"</td></tr>");g.append('<tr class="label rpt_footer center"><td colspan="6">AccurateCalculators.com</td></tr>');g.append("</tfoot>");g.append("<tbody>");for(v=0;v<=t;v+=1)h=e[v],
 p=0<v?h[3]:n.strs.s232+":",k=h[4],x=d.formatLocalFloat(h[5],d.numConventions,2),r=d.formatLocalFloat(h[8],d.numConventions,2),w=d.formatLocalFloat(h[9],d.numConventions,2),l=d.formatLocalFloat(h[11],d.numConventions,2),h[2]===d.ROW_TYPES.DETAIL?g.append("<tr><td>"+p+'</td><td class="center">'+k+'</td><td class="right">'+x+'</td><td class="right">'+r+'</td><td class="right">'+w+'</td><td class="right">'+l+"</td></tr>"):h[2]===d.ROW_TYPES.ANNUAL_TOTALS?g.append('<tr class="totals medium"><td class="right" colspan="2">'+
 p+'</td><td class="right brder">'+x+'</td><td class="right brder">'+r+'</td><td class="right brder">'+w+"</td><td></td></tr>"):(g.append('<tr class="totals medium"><td class="right" colspan="2">'+p+'</td><td class="right">'+x+'</td><td class="right">'+r+'</td><td class="right">'+w+"</td><td></td></tr>"),g.append('<tr class="empty"><td colspan="6"></td></tr>'));g.append("</tbody>");g.append("</table>")}f.append("<!DOCTYPE html>");f.append('<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1">');
 f.append(u);f.append(q);f.append('<body><div class="wrapper">');f.append(g.toString());f.append("</div></body></html>");b.featherlight({iframe:"about:blank",beforeOpen:function(){b("body").css({"overflow-y":"hidden"})},afterClose:function(){b("body").css({"overflow-y":"scroll"})}});e=document.getElementById("featherlight-id-fc");e=e.contentWindow.document||e.contentDocument;e.open();e.write(f.toString());e.close()},a={html3:'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Financial Calculators Charts</title><style type="text/css" media="screen">html,body{margin:0;padding:0;color:#333;height:100%;width:100%;overflow: hidden;} body{overflow-y: scroll} #container{width: 95%; margin: 10px auto;} canvas {margin-bottom:25px;}</style></head><body><div id="container"><canvas id="canvas1"></canvas><canvas id="canvas2"></canvas><canvas id="canvas3"></canvas></div></body></html>',
@@ -115,7 +115,7 @@ callbacks:{label:function(g,t){var h=t.datasets[g.datasetIndex].data[g.index],k=
 Math.round(h[11])}h=e[t];a.interest=h[8];a.prin=h[9];a.payments=h[5];h=e[0];a.strDate=h[4];h=e[t-2];a.strDate2=h[4];a.rate=100*d.summary.nominalRate[d.schedule.schedule1];a.chart0Title=n.strs.s229;a.chart1Title=n.strs.s230;a.chart2Title=n.strs.s231}b.featherlight({iframe:"about:blank",beforeOpen:function(){b("body").css({"overflow-y":"hidden"})},beforeClose:function(){a.clear();a.annualTotals.destroy();a.annualTotals=null;a.runningTotals.destroy();a.runningTotals=null;a.totalsPie.destroy();a.totalsPie=
 null},afterClose:function(){b("body").css({"overflow-y":"scroll"})}});e=document.getElementById("featherlight-id-fc");var l=e.contentWindow.document||e.contentDocument;l.open();l.write(a.html3);l.close();setTimeout(function(){a.initAnnualTotalChart(l)},500);setTimeout(function(){a.initAccumulatedTotalChart(l)},500);setTimeout(function(){a.initPIPieChart(l)},500)}};n.showLoanSchedule=function(e){c(e)};n.showLoanCharts=function(e){a.createLoanCharts(e)};return n}(FC$,jQuery);/*
  Copyright 2016-2022 Pine Grove Software, LLC
- financial-calculators.com
+ AccurateCalculators.com
  interface.SHARED.js
 */
 FC$=function(d,b){var n=b||{};d(document.body).addClass("fc-calculator");d("#fc-modals").appendTo("body");n.show_help=function(q){d.featherlight(q,{beforeOpen:function(){d("body").css({"overflow-y":"hidden"})},afterClose:function(){d("body").css({"overflow-y":"scroll"})}});d(".featherlight-content").css("overflow-y","auto")};var u=function(q){n.zoomLevel=void 0===q||null===q?1:.5<n.zoomLevel+q&&1.5>n.zoomLevel+q?n.zoomLevel+q:n.zoomLevel;d(".calc-wrap").css({"-webkit-transform":"scale("+n.zoomLevel+
@@ -123,7 +123,7 @@ FC$=function(d,b){var n=b||{};d(document.body).addClass("fc-calculator");d("#fc-
 n.init_CURRENCYDATE_Dlg=function(){document.getElementById("ccy-select").value=n.moneyConventions.ccy_format;document.getElementById("date-select").value=n.dateConventions.date_format;d("#CURRENCYDATE").modal()};d("#CURRENCYDATE_save").click(function(q){q.preventDefault();n.resetNumConventions(parseInt(document.getElementById("ccy-select").value,10));n.resetDateConventions(parseInt(document.getElementById("date-select").value,10));window.location.reload(!1)});d(function(){d('[data-toggle="tooltip"]').tooltip()});
 d("input").focus(function(){if("checkbox"===this.type||"radio"===this.type)return!1;this.setSelectionRange(0,999);return!1}).mouseup(function(){return!1});document.getElementById("pop-up-help")&&d("#pop-up-help").addClass("pop-up");return n}(jQuery,FC$);/*
  Copyright 2016-2022 Pine Grove Software, LLC
- financial-calculators.com
+ AccurateCalculators.com
  interface.AUTO-LOAN.js
 */
 (function(d,b){function n(){var k=0;q=new b.fin_params;var l=c.getUSNumber();var r=a.getUSNumber();q.pv=e.getUSNumber();if(0!==l&&0!==r&&0!==q.pv&&.01<Math.abs(l-r-q.pv))return alert(b.strs.s401+"\n\n"+b.strs.s402),!1;0===l&&(k+=1);0===r&&(k+=1);0===q.pv&&(k+=1);if(1<k)return alert(b.strs.s403+"\n\n"+b.strs.s402),!1;0===q.pv&&(q.pv=b.roundMoney(l-r),e.setValue(q.pv));0===r&&(r=b.roundMoney(l-q.pv),a.setValue(r));0===l&&(l=b.roundMoney(q.pv+r),c.setValue(l));h=b.roundMoney(100*(1-q.pv/l),1);q.n=f.getUSNumber();

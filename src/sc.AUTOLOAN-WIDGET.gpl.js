@@ -1,29 +1,25 @@
-/*global Chart */
+/*global EQ$, jQuery, Chart */
 /*jslint vars: true */
 
-
 /** 
- * @preserve Copyright 2016-2022 Pine Grove Software, LLC
- * financial-calculators.com
- * License: GPL2
- * sc.AUTOLOAN-WIDGET.gpl.js
- */
+* @preserve Copyright 2016 Pine Grove Software, LLC
+* AccurateCalculators.com
+*/
 
 /**
 * Schedules and Charts
 * @const
 */
-FC$ = (function (EQ, $) {
+var SC$ = (function (EQ, $) {
 	'use strict';
 
-	var FC = EQ || {};
+	var SC = EQ || {};
 
 	// print preview
 	var strOpenTag = '<!DOCTYPE html>';
 	var strHTMLHead = '<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1">';
 
-	// var strHTMLTitle = '<title>Your Personalized Loan Schedule</title>';
-	var strHTMLTitle = '<title>' + FC.strs.s201 + '</title>';
+	var strHTMLTitle = '<title>Your Personalized Loan Schedule</title>';
 
 	var strStyleScreen = '<style type="text/css" media="screen">';
 
@@ -51,12 +47,12 @@ FC$ = (function (EQ, $) {
 	// create HTML schedule
 	//
 	var createLoanScheduleTableMIT = function (schedule) {
-		var L, i, strReportPage, strSchedule, rate, pmt, interest, prin, bal, num, freq, strDate, strDateFirst, strDateLast, periodYear, totalInterest, totalPI, transaction, roundingMsg, strAmortMthd, strUnadjustedBal, pri, dwnPmt;
+		var L, i, strReportPage, strSchedule, rate, pmt, interest, prin, bal, num, freq, strDate, strDateFirst, strDateLast, periodYear, totalInterest, totalPI, transaction, roundingMsg, strAmortMthd, strUnadjustedBal, whichSchedule, pri, dwnPmt;
 
 		strReportPage = new EQ.StringBuffer();
 		strSchedule = new EQ.StringBuffer();
 		L = schedule.length - 1;
-		// whichSchedule = EQ.schedule.schedule1;
+		whichSchedule = EQ.schedule.schedule1;
 
 
 		// [KT] 11/13/2016 - check for populated array
@@ -89,63 +85,42 @@ FC$ = (function (EQ, $) {
 
 			strUnadjustedBal = EQ.formatLocalFloat(EQ.summary.unadjustedBalance, EQ.moneyConventions, 2);
 			if (EQ.summary.unadjustedBalance < 0.0) {
-				// roundingMsg = 'Last payment amount decreased by ' + strUnadjustedBal + ' due to rounding';
-				roundingMsg = FC.strs.s202 + ' ' + strUnadjustedBal + ' ' + FC.strs.s203;
+				roundingMsg = 'Last payment amount decreased by ' + strUnadjustedBal + ' due to rounding';
 			} else if (EQ.summary.unadjustedBalance > 0.0) {
-				// roundingMsg = 'Last payment amount increased by ' + strUnadjustedBal + ' due to rounding';
-				roundingMsg = FC.strs.s204 + ' ' + strUnadjustedBal + ' ' + FC.strs.s203;
+				roundingMsg = 'Last payment amount increased by ' + strUnadjustedBal + ' due to rounding';
 			} else {
 				roundingMsg = '';
 			}
 
-			// strAmortMthd = 'Calculation method:&nbsp;Normal';
-			strAmortMthd = FC.strs.s225;
+			strAmortMthd = 'Calculation method:&nbsp;Normal';
 
 			strSchedule.append('<table>');
 			strSchedule.append('<thead>');
-			// strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">Auto Loan Summary</td></tr>');
-			strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">' + FC.strs.s205 + '</td></tr>');
+			strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">Auto Loan Summary</td></tr>');
 			strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
 			strSchedule.append('</thead>');
 
 			strSchedule.append('<tbody>');
-
-			// report header section
-			// strSchedule.append('<tr><td class="label hCell">Car Price:</td><td class="right">' + pri + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Down Payment:</td><td class="right">' + dwnPmt + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + FC.strs.s206 + ':</td><td class="right">' + pri + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + FC.strs.s207 + ':</td><td class="right">' + dwnPmt + '</td></tr>');
-
-			// strSchedule.append('<tr><td class="label hCell">Loan Amount:</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Number of Payments:</td><td class="right">' + num + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + FC.strs.s208 + ':</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + FC.strs.s209 + ':</td><td class="right">' + num + '</td></tr>');
-
-			// strSchedule.append('<tr><td class="label hCell">Annual Interest Rate:</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Periodic Payment:</td><td class="right">' + pmt + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + FC.strs.s210 + ':</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + FC.strs.s211 + ':</td><td class="right">' + pmt + '</td></tr>');
-
-			// strSchedule.append('<tr><td class="label hCell">Loan Date:</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">1st Payment Due:</td><td class="right">' + strDateFirst + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + FC.strs.s212 + ':</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + FC.strs.s213 + ':</td><td class="right">' + strDateFirst + '</td></tr>');
-
-			// strSchedule.append('<tr><td class="label hCell">Payment Frequency:</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Last Payment Due:</td><td class="right">' + strDateLast + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + FC.strs.s214 + ':</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + FC.strs.s215 + ':</td><td class="right">' + strDateLast + '</td></tr>');
-
-			// strSchedule.append('<tr><td class="label hCell">Total Interest Due:</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Total All Payments:</td><td class="right">' + totalPI + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + FC.strs.s216 + ':</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + FC.strs.s217 + ':</td><td class="right">' + totalPI + '</td></tr>');
-
+			strSchedule.append('<tr><td class="label hCell">Car Price:</td><td class="right">' + pri + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Down Payment:</td><td class="right">' + dwnPmt + '</td></tr>');
+			strSchedule.append('<tr><td class="label hCell">Loan Amount:</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Number of Payments:</td><td class="right">' + num + '</td></tr>');
+			strSchedule.append('<tr><td class="label hCell">Annual Interest Rate:</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Periodic Payment:</td><td class="right">' + pmt + '</td></tr>');
+			strSchedule.append('<tr><td class="label hCell">Loan Date:</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">1st Payment Due:</td><td class="right">' + strDateFirst + '</td></tr>');
+			strSchedule.append('<tr><td class="label hCell">Payment Frequency:</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Last Payment Due:</td><td class="right">' + strDateLast + '</td></tr>');
+			strSchedule.append('<tr><td class="label hCell">Total Interest Due:</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Total All Payments:</td><td class="right">' + totalPI + '</td></tr>');
 			strSchedule.append('</tbody>');
 			strSchedule.append('</table>');
 
 			//c: cell
 			strSchedule.append('<table id="rpt">');
 			strSchedule.append('<thead>');
-			// strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">Auto Loan Payment Schedule</td></tr>');
-			strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">' + FC.strs.s218 + '</td></tr>');
+			strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">Auto Loan Payment Schedule</td></tr>');
 			strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
-			// column headers
-			// strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/Year</td><td class="rpt6colnarrow center">Date</td><td class="rpt6col right">Payment</td><td class="rpt6col right">Interest</td><td class="rpt6col right">Principal</td><td class="rpt6colwide right">Balance</td></tr>');
-			strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/' + FC.strs.s219 + '</td><td class="rpt6colnarrow center">' + FC.strs.s220 + '</td><td class="rpt6col right">' + FC.strs.s221 + '</td><td class="rpt6col right">' + FC.strs.s222 + '</td><td class="rpt6col right">' + FC.strs.s223 + '</td><td class="rpt6colwide right">' + FC.strs.s224 + '</td></tr>');
+			strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/Year</td><td class="rpt6colnarrow center">Date</td><td class="rpt6col right">Payment</td><td class="rpt6col right">Interest</td><td class="rpt6col right">Principal</td><td class="rpt6colwide right">Balance</td></tr>');
 			strSchedule.append('</thead>');
 
 			strSchedule.append('<tfoot>');
 			strSchedule.append('<tr class="label rpt_footer left"><td colspan="2">' + roundingMsg + '</td><td colspan="2"></td><td colspan="2" class="right" style="vertical-align: text-top">' + strAmortMthd + '</td></tr>');
-			strSchedule.append('<tr class="label rpt_footer center"><td colspan="6">financial-calculators.com</td></tr>');
+			strSchedule.append('<tr class="label rpt_footer center"><td colspan="6">AccurateCalculators.com</td></tr>');
 			strSchedule.append('</tfoot>');
 
 			strSchedule.append('<tbody>');
@@ -156,8 +131,7 @@ FC$ = (function (EQ, $) {
 				if (i > 0) {
 					periodYear = transaction[PER_STR];
 				} else {
-					// periodYear = 'Loan:';
-					periodYear = FC.strs.s232 + ':';
+					periodYear = 'Loan:';
 				}
 
 				strDate = transaction[DATE_STR];
@@ -304,20 +278,17 @@ FC$ = (function (EQ, $) {
 				labels: createChartsMIT.category, // year labels for x-axis
 				datasets: [{
 					type: 'bar',
-					// label: 'Principal',
-					label: FC.strs.s223,
+					label: 'Principal',
 					backgroundColor: 'rgba(92,184,92,0.75)',
 					data: createChartsMIT.annual_prin // annual principal totals
 				}, {
 					type: 'bar',
-					// label: 'Interest',
-					label: FC.strs.s222,
+					label: 'Interest',
 					backgroundColor: 'rgba(217,83,79,0.75)',
 					data: createChartsMIT.annual_int // annual interest totals
 				}, {
 					type: 'line',
-					// label: 'Payment',
-					label: FC.strs.s221,
+					label: 'Payment',
 					borderWidth: 1, // width in pixels
 					borderColor: 'rgba(51,51,51,0.5)', // line color
 					pointBackgroundColor: 'rgba(0,0,0,0.75)',
@@ -377,21 +348,18 @@ FC$ = (function (EQ, $) {
 				datasets: [{
 					type: 'bar',
 					yAxisID: 'y-axis-0',
-					// label: 'Principal',
-					label: FC.strs.s223,
+					label: 'Principal',
 					backgroundColor: 'rgba(92,184,92,0.75)',
 					data: createChartsMIT.running_prin
 				}, {
 					type: 'bar',
 					yAxisID: 'y-axis-0',
-					// label: 'Interest',
-					label: FC.strs.s222,
+					label: 'Interest',
 					backgroundColor: 'rgba(217,83,79,0.75)',
 					data: createChartsMIT.running_int
 				}, {
 					type: 'line',
-					// label: 'Payment',
-					label: FC.strs.s221,
+					label: 'Payment',
 					id: 'y-axis-0',
 					borderWidth: 1, // width in pixels
 					borderColor: 'rgba(51,51,51,0.5)', // line color
@@ -400,8 +368,7 @@ FC$ = (function (EQ, $) {
 				}, {
 					type: 'line',
 					yAxisID: 'y-axis-1',
-					// label: 'Balance',
-					label: FC.strs.s224,
+					label: 'Balance',
 					borderWidth: 1, // width in pixels
 					borderColor: 'rgba(151,187,205,0.5)', // line color
 					pointBackgroundColor: 'rgba(0,0,0,0.75)',
@@ -481,13 +448,9 @@ FC$ = (function (EQ, $) {
 							'rgba(217,83,79,0.75)'
 						]
 					}],
-					// labels: [
-					// 	'Total Principal',
-					// 	'Total Interest'
-					// ]
 					labels: [
-						FC.strs.s226,
-						FC.strs.s227
+						'Total Principal',
+						'Total Interest'
 					]
 				},
 				options: {
@@ -501,8 +464,7 @@ FC$ = (function (EQ, $) {
 								var label = [];
 
 								label[0] = data.labels[tooltipItems.index] + ': ' + EQ.formatLocalFloat(tooltipData, EQ.moneyConventions, 0);
-								// label[1] = 'Pct. of Total Payments: ' + EQ.formatLocalFloat(EQ.roundMoney((tooltipData / createChartsMIT.payments) * 100, 1), EQ.rateConventions, 1);
-								label[1] = FC.strs.s228 + ': ' + EQ.formatLocalFloat(EQ.roundMoney((tooltipData / createChartsMIT.payments) * 100, 1), EQ.rateConventions, 1);
+								label[1] = 'Pct. of Total Payments: ' + EQ.formatLocalFloat(EQ.roundMoney((tooltipData / createChartsMIT.payments) * 100, 1), EQ.rateConventions, 1);
 								return label;
 							}
 						}
@@ -580,12 +542,9 @@ FC$ = (function (EQ, $) {
 				transaction = schedule[L - 2];
 				createChartsMIT.strDate2 = transaction[DATE_STR];
 				createChartsMIT.rate = EQ.summary.nominalRate[EQ.schedule.schedule1] * 100;
-				// createChartsMIT.chart0Title = 'Annual Principal and Interest Totals';
-				createChartsMIT.chart0Title = FC.strs.s229;
-				// createChartsMIT.chart1Title = 'Accumulated Principal and Interest with Remaining Balance';
-				createChartsMIT.chart1Title = FC.strs.s230;
-				// createChartsMIT.chart2Title = 'Total Principal and Interest';
-				createChartsMIT.chart2Title = FC.strs.s231;
+				createChartsMIT.chart0Title = 'Annual Principal and Interest Totals';
+				createChartsMIT.chart1Title = 'Accumulated Principal and Interest with Remaining Balance';
+				createChartsMIT.chart2Title = 'Total Principal and Interest';
 			} // L > 0
 
 			// init lightbox with empty iframe, prevent parent page from scrolling while lightbox is open - inserting iframe ID DID NOT WORK WITH IE 11 (of course), tried afterOpen(), afterContent()
@@ -625,16 +584,16 @@ FC$ = (function (EQ, $) {
 	};
 
 
-	FC.showLoanSchedule = function (schedule) {
+	SC.showLoanSchedule = function (schedule) {
 		createLoanScheduleTableMIT(schedule);
 	};
 
 
-	FC.showLoanCharts = function (schedule) {
+	SC.showLoanCharts = function (schedule) {
 		createChartsMIT.createLoanCharts(schedule);
 	};
 
 
-	return FC;
+	return SC;
 
-}(FC$, jQuery));
+}(EQ$, jQuery));

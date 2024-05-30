@@ -403,8 +403,8 @@ msgid "Hide the resize buttons?"
 msgstr "Piilota kokoa muuttavat painikkeet?"
 
 #: fc-autoloan-calculator.php:713
-msgid "Allow plugin to add a link to financial-calculators.com?"
-msgstr "Salli plugin lisätä linkki financial-calculators.com?"
+msgid "Allow plugin to add a link to AccurateCalculators.com?"
+msgstr "Salli plugin lisätä linkki AccurateCalculators.com?"
 
 #: fc-autoloan-calculator.php:720
 msgid ""

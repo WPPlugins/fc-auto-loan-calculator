@@ -1,9 +1,9 @@
 <?php
 /**
-	* financial-calculators.com auto loan calculator plugin
+	* AccurateCalculators.com auto loan calculator plugin
 	*
-	* Copyright (c) 2022 financial-calculators.com
-	* https://financial-calculators.com
+	* Copyright (c) 2023 AccurateCalculators.com
+	* https://AccurateCalculators.com
 	*
 	* This is an add-on for WordPress
 	* http://wordpress.org/
@@ -24,11 +24,11 @@
 
 /**
  * Plugin Name: FC Auto Loan Calculator
- * Plugin URI: https://financial-calculators.com/calculator-plugins/auto-loan-calculator-plugin
+ * Plugin URI: https://AccurateCalculators.com/calculator-plugins/auto-loan-plugin
  * Description: A responsive auto loan calculator with amortization schedule and charts. Rebrand with your brand name. Supports multiple currency and date conventions. If upgrading, if you've translated the plugin, backup your translations.
- * Version: 1.5.3
- * Author: financial-calculators.com
- * Author URI: https://financial-calculators.com
+ * Version: 1.5.4
+ * Author: AccurateCalculators.com
+ * Author URI: https://AccurateCalculators.com
  * License: GPL2
  * Text Domain: fc-auto-loan-calculator
  * Domain Path: /languages
@@ -36,6 +36,7 @@
 
 // [KT] 02/05/2020 - added options for website owner to set default currency and date mask
 // [KT] 09/19/2021 - added support for .PO translation files, requires WordPress 5.0 or greater
+// [KT] 03/28/2023 - updated to reflect change in support domain from financial-calculators.com to AccurateCalculators.com
 
 /*
 	Prefixes:
@@ -397,7 +398,7 @@ add_action( 'init', 'fc_load_textdomain_1' );
 	*/
 function fcautoloanplugin_options() {
 
-	// financial-calculators.com loan calculator widget options
+	// AccurateCalculators.com loan calculator widget options
 	$options = $newoptions = get_option('fcautocalc_plugin');
 
 	// [KT] 02/05/2020 - updated for 2 new parameters op_currency, op_date_mask
@@ -710,7 +711,7 @@ function fcautoloanplugin_options() {
 
 
 <p>
-	<label for="fcautocalc-op_add_link"><?php echo __( 'Allow plugin to add a link to financial-calculators.com?', 'fc-auto-loan-calculator' ) . ':'; ?>
+	<label for="fcautocalc-op_add_link"><?php _e( 'Allow plugin to add a link to AccurateCalculators.com?:', 'fc-auto-loan-calculator' ) . ':'; ?>
 		<select name="fcautocalc-op_add_link" id="fcautocalc-op_add_link" class="widefat">
 			<option value="No" <?php selected( $options['op_add_link'], 'No' ); ?>><?php _e( 'No', 'fc-auto-loan-calculator' ); ?></option>
 			<option value="Yes" <?php selected( $options['op_add_link'], 'Yes' ); ?>><?php _e( 'Yes', 'fc-auto-loan-calculator' ); ?></option>
@@ -762,7 +763,7 @@ function fcautoloanplugin_options() {
 	* returns: nothing
 	*/
 function fcautoloanplugin_register() {
-	$widget_ops = array('classname' => 'fcautocalc_plugin', 'description' => __('FC Auto Loan Calculator', 'fc-auto-loan-calculator' ) . ' by financial-calculators.com' );
+	$widget_ops = array('classname' => 'fcautocalc_plugin', 'description' => __('FC Auto Loan Calculator', 'fc-auto-loan-calculator' ) . ' by AccurateCalculators.com' );
 
 	$name = __('FC Auto Loan Calculator', 'fc-auto-loan-calculator' );
 
