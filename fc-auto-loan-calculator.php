@@ -27,7 +27,7 @@
  * Plugin Name: AC Auto Loan Calculator
  * Plugin URI: https://AccurateCalculators.com/calculator-plugins/auto-loan-plugin
  * Description: A responsive auto loan calculator with down payment support, payment schedules, and interactive charts. Rebrand with your name. Supports 90 currencies, 6 date formats, and 15 languages. Highly customizable via extensive configuration options. Version 2.0 is a major update—test before upgrading.
- * Version: 2.0
+ * Version: 2.1
  * Author: AccurateCalculators.com
  * Author URI: https://AccurateCalculators.com
  * License: GPL2
@@ -169,7 +169,7 @@ if (!defined('CALCULATOR_MAX_WIDTH_LARGE')) {
 	define('CALCULATOR_MAX_WIDTH_LARGE', '440px');
 }
 
-// Globals - 
+// Globals -
 
 // prevent duplicate modals from being loaded
 global $ac_rendered_modals;
@@ -196,50 +196,50 @@ if (!isset($ac_rendered_conventions)) {
  */
 // function fc_autoloan_information($result, $action, $args)
 // {
-// 	// Ensure this runs only for plugin information requests
-// 	if ($action !== 'plugin_information') {
-// 		return $result;
-// 	}
+// // Ensure this runs only for plugin information requests
+// if ($action !== 'plugin_information') {
+// return $result;
+// }
 
-// 	// Check if the correct plugin is being queried
-// 	if (isset($args->slug) && $args->slug === fc_autoloan_PLUGIN_SLUG) {
-// 		// Fetch the update information from the update endpoint
-// 		$response = wp_remote_get(fc_autoloan_UPDATE_ENDPOINT, ['timeout' => fc_autoloan_TIMEOUT_SECS]);
+// // Check if the correct plugin is being queried
+// if (isset($args->slug) && $args->slug === fc_autoloan_PLUGIN_SLUG) {
+// // Fetch the update information from the update endpoint
+// $response = wp_remote_get(fc_autoloan_UPDATE_ENDPOINT, ['timeout' => fc_autoloan_TIMEOUT_SECS]);
 
-// 		// Check if there was an error with the request
-// 		if (is_wp_error($response)) {
-// 			error_log('Error fetching plugin update information: ' . $response->get_error_message());
-// 			return $result;
-// 		}
+// // Check if there was an error with the request
+// if (is_wp_error($response)) {
+// error_log('Error fetching plugin update information: ' . $response->get_error_message());
+// return $result;
+// }
 
-// 		// Decode the JSON response from the server
-// 		$plugin_data = json_decode(wp_remote_retrieve_body($response), true);
+// // Decode the JSON response from the server
+// $plugin_data = json_decode(wp_remote_retrieve_body($response), true);
 
-// 		// Check for errors in JSON decoding
-// 		if (json_last_error() !== JSON_ERROR_NONE) {
-// 			return $result;
-// 		}
+// // Check for errors in JSON decoding
+// if (json_last_error() !== JSON_ERROR_NONE) {
+// return $result;
+// }
 
-// 		// Ensure that the plugin data is valid
-// 		if (isset($plugin_data['new_version']) && isset($plugin_data['changelog'])) {
-// 			// Construct the result object using returned data or constants
-// 			$result = new stdClass();
-// 			$result->name = $plugin_data['name'] ?? fc_autoloan_PLUGIN_NAME;
-// 			$result->slug = fc_autoloan_PLUGIN_SLUG;
-// 			$result->version = $plugin_data['new_version'];
-// 			$result->tested = get_bloginfo('version');
-// 			$result->author = $plugin_data['author'] ?? fc_autoloan_PLUGIN_AUTHOR;
-// 			$result->author_profile = $plugin_data['author_homepage'] ?? fc_autoloan_PLUGIN_AUTHOR_HOMEPAGE;
-// 			$result->homepage = $plugin_data['homepage'] ?? fc_autoloan_PLUGIN_HOMEPAGE;
-// 			$result->sections = [
-// 				'description' => $plugin_data['description'] ?? fc_autoloan_PLUGIN_DESCRIPTION,
-// 				'changelog' => $plugin_data['changelog'],
-// 				'installation' => $plugin_data['installation']
-// 			];
-// 		}
-// 	}
+// // Ensure that the plugin data is valid
+// if (isset($plugin_data['new_version']) && isset($plugin_data['changelog'])) {
+// // Construct the result object using returned data or constants
+// $result = new stdClass();
+// $result->name = $plugin_data['name'] ?? fc_autoloan_PLUGIN_NAME;
+// $result->slug = fc_autoloan_PLUGIN_SLUG;
+// $result->version = $plugin_data['new_version'];
+// $result->tested = get_bloginfo('version');
+// $result->author = $plugin_data['author'] ?? fc_autoloan_PLUGIN_AUTHOR;
+// $result->author_profile = $plugin_data['author_homepage'] ?? fc_autoloan_PLUGIN_AUTHOR_HOMEPAGE;
+// $result->homepage = $plugin_data['homepage'] ?? fc_autoloan_PLUGIN_HOMEPAGE;
+// $result->sections = [
+// 'description' => $plugin_data['description'] ?? fc_autoloan_PLUGIN_DESCRIPTION,
+// 'changelog' => $plugin_data['changelog'],
+// 'installation' => $plugin_data['installation']
+// ];
+// }
+// }
 
-// 	return $result;
+// return $result;
 // } // fc_autoloan_information
 
 
@@ -254,70 +254,68 @@ if (!isset($ac_rendered_conventions)) {
 // function fc_autoloan_get_update_info()
 // {
 
-// 	// Fetch the update info from the remote server.
-// 	$response = wp_remote_get(fc_autoloan_UPDATE_ENDPOINT, array('timeout' => fc_autoloan_TIMEOUT_SECS));
+// // Fetch the update info from the remote server.
+// $response = wp_remote_get(fc_autoloan_UPDATE_ENDPOINT, array('timeout' => fc_autoloan_TIMEOUT_SECS));
 
-// 	// Check if the response is valid.
-// 	if (is_wp_error($response)) {
-// 		error_log('Error fetching update info: ' . $response->get_error_message());
-// 		return [];
-// 	} elseif (wp_remote_retrieve_response_code($response) == 200) {
-// 		$body = wp_remote_retrieve_body($response);
+// // Check if the response is valid.
+// if (is_wp_error($response)) {
+// error_log('Error fetching update info: ' . $response->get_error_message());
+// return [];
+// } elseif (wp_remote_retrieve_response_code($response) == 200) {
+// $body = wp_remote_retrieve_body($response);
 
-// 		// Decode the JSON response.
-// 		$update_info = json_decode($body, true);
+// // Decode the JSON response.
+// $update_info = json_decode($body, true);
 
-// 		if (json_last_error() === JSON_ERROR_NONE) {
-// 			return $update_info;
-// 		} else {
-// 			error_log('JSON decoding error: ' . json_last_error_msg());
-// 			return [];
-// 		}
-// 	} else {
-// 		error_log('Unexpected HTTP response code: ' . wp_remote_retrieve_response_code($response));
-// 		return [];
-// 	}
+// if (json_last_error() === JSON_ERROR_NONE) {
+// return $update_info;
+// } else {
+// error_log('JSON decoding error: ' . json_last_error_msg());
+// return [];
+// }
+// } else {
+// error_log('Unexpected HTTP response code: ' . wp_remote_retrieve_response_code($response));
+// return [];
+// }
 // }
 
 
 /**
  * Check for plugin updates and notify WordPress if there's a new version.
- * 
+ *
  * @param object $transient WordPress update transient object.
  * @return object $transient Modified transient with update information if available.
  */
 // function fc_autoloan_check_for_update($transient)
 // {
 
-// 	if (empty($transient->checked)) {
+// if (empty($transient->checked)) {
 
-// 		return $transient;
-// 	}
+// return $transient;
+// }
 
-// 	// Get update information.
-// 	$update_info = fc_autoloan_get_update_info();
-// 	if (empty($update_info)) {
-// 		return $transient;
-// 	}
+// // Get update information.
+// $update_info = fc_autoloan_get_update_info();
+// if (empty($update_info)) {
+// return $transient;
+// }
 
-// 	// Compare current version with new version.
-// 	if (version_compare($transient->checked[fc_autoloan_PLUGIN_SLUG], $update_info['new_version'], '<')) {
-// 		$plugin_info = new stdClass();
-// 		$plugin_info->slug = fc_autoloan_PLUGIN_SLUG;
-// 		$plugin_info->new_version = $update_info['new_version'];
-// 		$plugin_info->package = $update_info['download_url'];
-// 		// $plugin_info->url = $update_info['details_url'];
-// 		// $plugin_info->url = 'https://accuratecalculators.com/calculator-plugins/---plus-plugin';
-// 		$plugin_info->url = $update_info['details_url']; // documented as a required array element, see: wp-includes/update.php
+// // Compare current version with new version.
+// if (version_compare($transient->checked[fc_autoloan_PLUGIN_SLUG], $update_info['new_version'], '<')) { // $plugin_info=new stdClass(); // $plugin_info->slug = fc_autoloan_PLUGIN_SLUG;
+// $plugin_info->new_version = $update_info['new_version'];
+// $plugin_info->package = $update_info['download_url'];
+// // $plugin_info->url = $update_info['details_url'];
+// // $plugin_info->url = 'https://accuratecalculators.com/calculator-plugins/---plus-plugin';
+// $plugin_info->url = $update_info['details_url']; // documented as a required array element, see: wp-includes/update.php
 
-// 		// Add the update info to the transient.
-// 		$transient->response[fc_autoloan_PLUGIN_SLUG] = $plugin_info;
-// 	}
-// 	// else {
-// 	// 	error_log('Current plugin version is up to date: ' . fc_autoloan_VER);
-// 	// }
+// // Add the update info to the transient.
+// $transient->response[fc_autoloan_PLUGIN_SLUG] = $plugin_info;
+// }
+// // else {
+// // error_log('Current plugin version is up to date: ' . fc_autoloan_VER);
+// // }
 
-// 	return $transient;
+// return $transient;
 // } // fc_autoloan_check_for_update
 // add_filter('pre_set_site_transient_update_plugins', 'fc_autoloan_check_for_update', 20);
 
@@ -934,9 +932,9 @@ function fc_autoloan_enqueue_scripts()
 add_action('wp_enqueue_scripts', 'fc_autoloan_enqueue_scripts');
 
 
-/** 
+/**
  * Initialize the plugin: load text domain and setup plugin update hooks.
- * 
+ *
  */
 function fc_autoloan_init()
 {

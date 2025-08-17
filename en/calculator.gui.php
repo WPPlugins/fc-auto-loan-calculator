@@ -65,9 +65,9 @@ if (strtolower($size) == 'tiny') {
 
 			<!-- calculator title -->
 			<!--auto loan calculator-->
-			<div class="calc-name">
+			<h3 id="plugin-1" class="calc-name">
 				<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" title="' . esc_attr__('click for more features', 'fc-auto-loan-calculator') . '">' . $title . '</a>' : $title) ?>
-			</div>
+			</h3>
 
 			<!-- start calculator inputs -->
 			<label class="label" for="edPrice-al"><?php _e('Car Price?', 'fc-auto-loan-calculator') ?>:</label>
@@ -114,14 +114,14 @@ if (strtolower($size) == 'tiny') {
 			<!--buttons small-->
 			<div class="btn-group abbreviated">
 				<div class="btn-row">
-					<button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Calculate', 'fc-auto-loan-calculator') ?>"><?php _e('C', 'fc-auto-loan-calculator') ?></button>
-					<button type="button" id="btnClear-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Clear', 'fc-auto-loan-calculator') ?>"><?php _e('Cl', 'fc-auto-loan-calculator') ?></button>
-					<button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Print', 'fc-auto-loan-calculator') ?>"><?php _e('P', 'fc-auto-loan-calculator') ?></button>
-					<button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Help', 'fc-auto-loan-calculator') ?>"><?php _e('H', 'fc-auto-loan-calculator') ?></button>
+					<button type="button" id="btnCalc-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Calculate', 'fc-auto-loan-calculator') ?>" aria-label="<?php esc_attr_e('Calculate', 'fc-auto-loan-calculator') ?>"><?php _e('C', 'fc-auto-loan-calculator') ?></button>
+					<button type="button" id="btnClear-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Clear', 'fc-auto-loan-calculator') ?>" aria-label="<?php esc_attr_e('Clear', 'fc-auto-loan-calculator') ?>"><?php _e('Cl', 'fc-auto-loan-calculator') ?></button>
+					<button type="button" id="btnPrint-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Print', 'fc-auto-loan-calculator') ?>" aria-label="<?php esc_attr_e('Print', 'fc-auto-loan-calculator') ?>"><?php _e('P', 'fc-auto-loan-calculator') ?></button>
+					<button type="button" id="btnHelp-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php esc_attr_e('Help', 'fc-auto-loan-calculator') ?>" aria-label="<?php esc_attr_e('Help', 'fc-auto-loan-calculator') ?>"><?php _e('H', 'fc-auto-loan-calculator') ?></button>
 				</div>
 				<div class="btn-row">
-					<button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php esc_attr_e('Schedule', 'fc-auto-loan-calculator') ?>"><?php _e('S', 'fc-auto-loan-calculator') ?></button>
-					<button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php esc_attr_e('Charts', 'fc-auto-loan-calculator') ?>"><?php _e('Ch', 'fc-auto-loan-calculator') ?></button>
+					<button type="button" id="btnSchedule-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php esc_attr_e('Schedule', 'fc-auto-loan-calculator') ?>" aria-label="<?php esc_attr_e('Schedule', 'fc-auto-loan-calculator') ?>"><?php _e('S', 'fc-auto-loan-calculator') ?></button>
+					<button type="button" id="btnCharts-al" class="btn btn-primary btn-calculator" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?php esc_attr_e('Charts', 'fc-auto-loan-calculator') ?>" aria-label="<?php esc_attr_e('Charts', 'fc-auto-loan-calculator') ?>"><?php _e('Ch', 'fc-auto-loan-calculator') ?></button>
 				</div>
 			</div>
 
@@ -192,9 +192,9 @@ if (strtolower($size) == 'tiny') {
 
 			<!-- calculator title -->
 			<!--auto loan calculator-->
-			<div class="calc-name">
+			<h3 id="plugin-1" class="calc-name">
 				<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" title="' . esc_attr__('click for more features', 'fc-auto-loan-calculator') . '">' . $title . '</a>' : $title) ?>
-			</div>
+			</h3>
 
 			<!-- start calculator inputs -->
 			<label class="label" for="edPrice-al"><?php _e('Car Price?', 'fc-auto-loan-calculator') ?>:</label>
@@ -320,9 +320,9 @@ if (strtolower($size) == 'tiny') {
 
 			<!-- calculator title -->
 			<!--auto loan calculator-->
-			<div class="calc-name">
+			<h3 id="plugin-1" class="calc-name">
 				<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" title="' . esc_attr__('click for more features', 'fc-auto-loan-calculator') . '">' . $title . '</a>' : $title) ?>
-			</div>
+			</h3>
 
 			<!-- start calculator inputs -->
 			<label class="label" for="edPrice-al"><?php _e('Car Price?', 'fc-auto-loan-calculator') ?>:</label>
@@ -449,9 +449,9 @@ if (strtolower($size) == 'tiny') {
 
 			<!-- calculator title -->
 			<!--auto loan calculator-->
-			<div class="calc-name">
+			<h3 id="plugin-1" class="calc-name">
 				<?php echo ((strtolower($add_link) == 'yes') ? '<a href="https://AccurateCalculators.com/auto-loan-calculator" target="_blank" data-bs-toggle="tooltip" data-bs-placement="right" title="' . esc_attr__('click for more features', 'fc-auto-loan-calculator') . '">' . $title . '</a>' : $title) ?>
-			</div>
+			</h3>
 
 			<!-- start calculator inputs -->
 			<label class="label" for="edPrice-al"><?php _e('Car Price?', 'fc-auto-loan-calculator') ?>:</label>
@@ -559,7 +559,7 @@ if (!in_array('TITLEPG', $ac_rendered_modals)) {
 	$ac_rendered_modals[] = 'TITLEPG';
 ?>
 	<!-- generic printer title page dialog -->
-	<!-- <div class="modal ac-modal-plugin fade" id="TITLEPG" tabindex="-1">
+	<!-- <div class="modal ac-modal-plugin fade" id="TITLEPG" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title-page-title" aria-hidden="true">
 
 	</div> -->
 	<!-- end generic printer title page dialog -->
@@ -574,16 +574,17 @@ if (!in_array('CURRENCYDATE', $ac_rendered_modals)) {
 	$ac_rendered_modals[] = 'CURRENCYDATE';
 ?>
 	<!-- currency date options -->
-	<div class="modal ac-modal-plugin fade" id="CURRENCYDATE" tabindex="-1">
+	<div class="modal ac-modal-plugin fade" id="CURRENCYDATE" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="currency-title" aria-hidden="true">
 		<div class="modal-dialog">
 			<div class="modal-content ac-modal-content">
 
 				<div class="modal-header">
-					<h4 class="modal-title">
+					<h4 id="currency-title" class="modal-title">
 						<?php _e('Currency and Date Conventions', 'fc-auto-loan-calculator') ?>
 					</h4>
-					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-						<span class="sym text-3xl" aria-hidden="true">&times;</span>
+
+					<button type="button" class="ac-modal-close-text" data-bs-dismiss="modal" aria-label="Close">
+						&#10005;
 					</button>
 				</div>
 				<div class="modal-body">
@@ -761,16 +762,16 @@ if (!in_array('RPT', $ac_rendered_modals)) {
 	$ac_rendered_modals[] = 'RPT';
 ?>
 	<!-- report/schedule  -->
-	<div class="modal ac-modal-plugin fade" id="RPT" tabindex="-1">
-		<!-- should not use .modal-dialog-centered as modal get covered by ad at bottom of browser -->
+	<div class="modal ac-modal-plugin fade" id="RPT" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rpt-title" aria-hidden="true">
+		<!-- should not use .modal-dialog-centered as modal can get covered by ad at bottom of browser -->
 		<div class="modal-dialog preview">
 			<div class="modal-content ac-modal-content">
 				<div class="modal-header">
 					<h4 id="rpt-title" class="modal-title">
 						<?php _e('Cash flow forecast...', 'fc-auto-loan-calculator') ?>
 					</h4>
-					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-						<span class="sym text-3xl" aria-hidden="true">&times;</span>
+					<button type="button" class="ac-modal-close-text" data-bs-dismiss="modal" aria-label="Close">
+						&#10005;
 					</button>
 				</div>
 				<div class="modal-body report p-0 m-0">
@@ -796,16 +797,17 @@ if (!in_array('CHART', $ac_rendered_modals)) {
 	$ac_rendered_modals[] = 'CHART';
 ?>
 	<!-- charts -->
-	<div class="modal ac-modal-plugin fade" id="CHART" tabindex="-1">
-		<!-- should not use .modal-dialog-centered as modal get covered by ad at bottom of browser -->
+	<div class="modal ac-modal-plugin fade" id="CHART" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="chart-title" aria-hidden="true">
+		<!-- should not use .modal-dialog-centered as modal can get covered by ad at bottom of browser -->
 		<div class="modal-dialog modal-dialog-scrollable preview">
 			<div class="modal-content ac-modal-content">
 				<div class="modal-header">
 					<h4 id="chart-title" class="modal-title">
 						<?php _e('Charts', 'fc-auto-loan-calculator') ?>
 					</h4>
-					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-						<span class="sym text-3xl" aria-hidden="true">&times;</span>
+
+					<button type="button" class="ac-modal-close-text" data-bs-dismiss="modal" aria-label="Close">
+						&#10005;
 					</button>
 				</div>
 				<div class="modal-body charts p-0 m-0">
@@ -843,15 +845,16 @@ if (!in_array('HLP', $ac_rendered_modals)) {
 	$ac_rendered_modals[] = 'HLP';
 ?>
 	<!-- user help modal -->
-	<div class="modal ac-modal-plugin fade" id="HLP" tabindex="-1">
+	<div class="modal ac-modal-plugin fade" id="HLP" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="hlp-title" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-scrollable">
 			<div class="modal-content ac-modal-content">
 				<div class="modal-header">
 					<h4 id="hlp-title" class="modal-title">
 						<?php _e('Help', 'fc-auto-loan-calculator') ?>
 					</h4>
-					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-						<span class="sym text-3xl" aria-hidden="true">&times;</span>
+
+					<button type="button" class="ac-modal-close-text" data-bs-dismiss="modal" aria-label="Close">
+						&#10005;
 					</button>
 				</div>
 				<div id="hlp-content" class="modal-body hlp-content">
@@ -877,15 +880,16 @@ if (!in_array('MSG', $ac_rendered_modals)) {
 	$ac_rendered_modals[] = 'MSG';
 ?>
 	<!-- message modal -->
-	<div class="modal ac-modal-plugin fade" id="MSG" tabindex="-1">
+	<div class="modal ac-modal-plugin fade" id="MSG" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="msg-title" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-scrollable">
 			<div class="modal-content ac-modal-content">
 				<div class="modal-header">
 					<h4 id="msg-title" class="modal-title">
 						<?php _e('Message', 'fc-auto-loan-calculator') ?>
 					</h4>
-					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-						<span class="sym text-3xl" aria-hidden="true">&times;</span>
+
+					<button type="button" class="ac-modal-close-text" data-bs-dismiss="modal" aria-label="Close">
+						&#10005;
 					</button>
 				</div>
 				<div id="msg-content" class="modal-body">

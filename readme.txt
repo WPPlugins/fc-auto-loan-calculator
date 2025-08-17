@@ -3,8 +3,8 @@ Contributors: accuratecalculators
 Donate link: N/A
 Tags: calculator, car loan calculator, auto loan calculator, amortization schedule, payment calculator
 Requires at least: 5.8
-Tested up to: 6.7
-Stable tag: 2.0
+Tested up to: 6.8
+Stable tag: 2.1
 License: GNU General Public License
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -278,6 +278,10 @@ __What are the differences between the "Plus" version of your plugins and the "N
 5. With "Payment Method" hidden from user.
 
 == Changelog ==
+= 2.1 =
+* Enhancement: Improved compatibility with page builders - specifically Elementor and Avada Builder (formerly Fusion Builder).
+* Enhancement: Improved screen reader accessibility.
+* Enhancement: A few CSS style tweaks.
 = 2.0 =
 * Improved design responsiveness, particularly at smaller screen sizes.
 * Added dozens of easily configurable display and style options. No programming required.
@@ -289,6 +293,7 @@ Supported and updated continuously since 2016. See: changelog.txt
 
 
 == Upgrade Notice ==
+Upgrading to v2.x from v1.x
 Added new configuration options so you can easily match your site's color choices.
 Added ability for site owner to hide the "payment method" via an easy configuration option.
 Improved responsiveness.

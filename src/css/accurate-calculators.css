@@ -59,6 +59,7 @@
 	--ac-calculator-max-width-medium: 400px;
 	--ac-calculator-min-width-large: 200px;
 	--ac-calculator-max-width-large: 440px;
+	--ac-dummy-var: #000;  /* change value to force CSS rebuild */
 }
 
 
@@ -72,17 +73,27 @@
 	font-size: var(--ac-theme-base-font-size);
 }
 
-.fade {
+/* 08/05/2025 v2.1 - added 'ac-modal-plugin' */
+/* .fade { */
+.ac-modal-backdrop.fade,
+.ac-modal-plugin.fade {
 	transition: opacity 0.15s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.fade {
+/* 08/05/2025 v2.1 - added 'ac-modal-plugin' */
+/* .fade { */
+.ac-modal-backdrop.fade,
+.ac-modal-plugin.fade {
 		transition: none;
 	}
 }
 
-.fade:not(.show) {
+
+/* 08/05/2025 v2.1 - added 'ac-modal-plugin' */
+/* .fade:not(.show) { */
+.ac-modal-backdrop.fade:not(.show),
+.ac-modal-plugin.fade:not(.show) {
 	opacity: 0;
 }
 
@@ -104,13 +115,42 @@
 	cursor: pointer;
 }
 
-.ac-modal-plugin button.close {
+/* .ac-modal-plugin button.close {
 	color: (var(--ac-theme-text-color));
 	background-color: var(--ac-theme-background-color-disabled);
 	border: 1px groove var(--ac-theme-background-color-disabled);
 	font-size: .7em;
 	padding: 0 .7em;
+} */
+
+/* 08/05/2025 v.2.1 new class 'ac-modal-close-text' */
+/* removed border and padding since centering does not work without padding hack */
+.ac-modal-plugin .ac-modal-close-text {
+	/* position: absolute; */
+	/* top: 1rem; */
+	/* right: 1rem; */
+	/* display: flex; */
+	/* align-items: center; */
+	/* justify-content: center; */
+  /* width: 2rem; */
+  /* height: 2rem; */
+	background: none;
+	/* border: 1px solid rgba(0, 0, 0, 0.25); */
+	border: none;
+	font-size: 1.6rem;
+	line-height: 1;
+	/* padding: 0 0 0.2rem 0; */
+	padding: 0;
+	cursor: pointer;
+	/* color: var(--ac-theme-text-color); */
+	color: inherit;
+	opacity: 1;
 }
+
+.ac-modal-plugin .ac-modal-close-text:hover {
+	opacity: 0.6;
+}
+/* end v2.1 change */
 
 .ac-calculator,
 .ac-modal-plugin {
@@ -590,7 +630,9 @@
 	background-color: var(--bs-backdrop-bg);
 }
 
-.modal-backdrop.fade {
+/* 08/05/2025 v2.1 - play nice in case other Bootstrap modals */
+/* .modal-backdrop.fade { */
+.ac-modal-backdrop.fade {
 	opacity: 0;
 }
 
@@ -605,10 +647,10 @@
 	background-color: var(--ac-theme-background-muted);
 	padding: var(--ac-modal-header-padding);
 	border-bottom: var(--ac-theme-border-width) solid var(--ac-theme-border-color);
-	border-top-left-radius: var(--ac-modal-inner-border-radius);
-	border-top-right-radius: var(--ac-modal-inner-border-radius);
-	border-bottom-right-radius: var(--ac-modal-inner-border-radius);
-	border-bottom-left-radius: var(--ac-modal-inner-border-radius);
+	/* border-top-left-radius: var(--ac-modal-inner-border-radius); */
+	/* border-top-right-radius: var(--ac-modal-inner-border-radius); */
+	/* border-bottom-right-radius: var(--ac-modal-inner-border-radius); */
+	/* border-bottom-left-radius: var(--ac-modal-inner-border-radius); */
 	justify-content: space-between;
 	font-size: 1.25em;
 }
@@ -667,8 +709,10 @@
 }
 
 .ac-modal-plugin h4 {
+	color: inherit;
 	font-size: inherit;
 	font-weight: inherit;
+	padding: 0;
 }
 
 .ac-modal-plugin h4,
@@ -718,6 +762,7 @@
 
 .ac-modal-plugin .grid {
 	display: grid;
+	gap: 1rem;
 }
 
 .ac-modal-plugin .h-full {

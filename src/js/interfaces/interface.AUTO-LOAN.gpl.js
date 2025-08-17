@@ -99,7 +99,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	];
 
 
-	static initializeModalEvents () {
+	static initializeModalEvents() {
 
 		// Set up show/hide event handlers for the RPT modal
 		const rptModalElement = document.getElementById('RPT');
@@ -131,7 +131,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	}
 
 
-	static onRPTModalClosing () {
+	static onRPTModalClosing() {
 		const rptModalElement = document.getElementById('RPT');
 
 		if (document.activeElement instanceof HTMLElement) {
@@ -148,7 +148,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	}
 
 
-	static onCHARTModalClosing () {
+	static onCHARTModalClosing() {
 		const chartModalElement = document.getElementById('CHART');
 
 		if (document.activeElement instanceof HTMLElement) {
@@ -164,7 +164,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	}
 
 
-	static clearResults () {
+	static clearResults() {
 		document.getElementById('selPmtMthd-al').value = Globals.PMT_METHOD.ARREARS;
 		document.getElementById('edPmt-al').value = Utils.formatNumericValueWithSym(0.0);
 		document.getElementById('edDwnPmtPct-al').value = Utils.formatNumericValueWithSym(0.0, Locales.rateConventions, 1);
@@ -176,7 +176,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * clearGUI() -- reset GUI's values
 	 */
-	static clearGUI () {
+	static clearGUI() {
 		// main window
 		this.priceInput.setValue(0.0);
 		this.dwnPmtInput.setValue(0.0);
@@ -188,7 +188,7 @@ export class AutoLoanCalculatorHtmlInterface {
 
 
 	// print the calculator `div` element
-	static print () {
+	static print() {
 		Utils.printCalculator('autoloan-plugin'); // print the calculator via ID
 	}
 
@@ -198,7 +198,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * Show the modal.
 	 * @param {*} modal
 	 */
-	static showCURRENCYDATEModal (modal) {
+	static showCURRENCYDATEModal(modal) {
 		const ccyModalElement = document.getElementById('CURRENCYDATE');
 
 		ccyModalElement.activeContext = this;
@@ -212,7 +212,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * showHLPModal() -- open help modal
 	 * @param {*} modal
 	 */
-	static showHLPModal (modal) {
+	static showHLPModal(modal) {
 		let txt = '';
 
 		const hlpModalElement = document.getElementById('HLP');
@@ -241,7 +241,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * modal close, remove the text
 	 * @param {*} modal
 	 */
-	static onHLPModalClosing () {
+	static onHLPModalClosing() {
 		const hlpModalElement = document.getElementById('HLP');
 
 		if (document.activeElement instanceof HTMLElement) {
@@ -260,7 +260,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * onCURRENCYDATESaveClick() -- save button click event handler
 	 */
-	static onCURRENCYDATESaveClick () {
+	static onCURRENCYDATESaveClick() {
 		// const ccyModalElement = document.getElementById('CURRENCYDATE');
 		let ccy_format = document.getElementById('ccy-select').value;
 		let date_format = document.getElementById('date-select').value;
@@ -289,20 +289,20 @@ export class AutoLoanCalculatorHtmlInterface {
 	} // onCURRENCYDATESaveClick
 
 
-	static onCURRENCYDATEModalOpening () {
+	static onCURRENCYDATEModalOpening() {
 		this.current_ccy_format = document.getElementById('ccy-select').value;
 		this.current_date_format = document.getElementById('date-select').value;
 	}
 
 
-	static onCURRENCYDATEModalClosing () {
+	static onCURRENCYDATEModalClosing() {
 		if (document.activeElement instanceof HTMLElement) {
 			document.activeElement.blur();
 		}
 	}
 
 
-	static onCURRENCYDATEModalClosed () {
+	static onCURRENCYDATEModalClosed() {
 		const ccyModalElement = document.getElementById('CURRENCYDATE');
 
 		if (ccyModalElement.activeContext === this) {
@@ -314,7 +314,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * onRPTPrintClick() -- print button click event handler
 	 */
-	static onRPTPrintClick () {
+	static onRPTPrintClick() {
 		Utils.printSchedule('rptFrame');
 	}
 
@@ -323,7 +323,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * onMSGCloseClick() -- close button click event handler
 	 * clear the message content
 	 */
-	static onMSGCloseClick () {
+	static onMSGCloseClick() {
 		const modalBody = document.getElementById('msg-content');
 
 		modalBody.innerHTML = '';
@@ -334,7 +334,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * getInputs() -- get user inputs and initialize obj equation interface object
 	 */
-	static getInputs () {
+	static getInputs() {
 		const PENNY = 0.01;
 		let selPmtMthd, nunknowns = 0;
 
@@ -411,7 +411,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * calc() -- initialize CashInputs data structures for equation classes
 	 */
-	static calc () {
+	static calc() {
 		const CF = 5, INT = 8;
 		let totPI, totI, nUnknowns = 0;
 
@@ -469,7 +469,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	} // calc()
 
 
-	static showSchedule () {
+	static showSchedule() {
 		const rptModalElement = document.getElementById('RPT');
 
 		rptModalElement.activeContext = this;
@@ -494,7 +494,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	} // showSchedule
 
 
-	static showCharts () {
+	static showCharts() {
 		this.displayScheduleData = [];
 
 		let schedule = this.calc();
@@ -522,7 +522,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * @memberof AutoLoanCalculatorHtmlInterface
 	 * @returns {void}
 	 */
-	static initInputs () {
+	static initInputs() {
 
 		// for development purposes, use constants
 		// this.pvInput.setValue(DEFAULT_AMOUNT);
@@ -543,7 +543,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * init() -- init the GUI
 	 */
-	static initGUI () {
+	static initGUI() {
 
 		// create new editors per GUI requirements
 		// main window
@@ -584,6 +584,24 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (!document.getElementById('autoloan-plugin')) {
 		return;
 	}
+
+	// 08/05/2025 v2.1
+	// explicitly to make the plugin compatible with Elementor, but probably works for making it compatible with other themes too.
+	document.querySelectorAll('.modal').forEach(function (modal) {
+		if (modal.parentElement !== document.body) {
+			document.body.appendChild(modal);
+		}
+	});
+
+	// 08/05/2025 v2.1
+	document.addEventListener('shown.bs.modal', function () {
+		// Find the last backdrop element added to the DOM
+		const backdrop = document.querySelector('.modal-backdrop:last-of-type');
+
+		if (backdrop) {
+			backdrop.classList.add('ac-modal-backdrop');
+		}
+	});
 
 	AutoLoanCalculatorHtmlInterface.initGUI();
 });
