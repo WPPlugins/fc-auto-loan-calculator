@@ -1,8 +1,8 @@
 /**
  * -----------------------------------------------------------------------------
- * (c) 2016-2025 Pine Grove Software, LLC -- All rights reserved.
+ * (c) 2016-2026 Pine Grove Software, LLC -- All rights reserved.
  * Contact: webmaster@AccurateCalculators.com
- * License: Commercial
+ * License: GPL2
  * www.AccurateCalculators.com
  * -----------------------------------------------------------------------------
  * number editor
@@ -10,9 +10,9 @@
  */
 
 /**
- * @preserve Copyright 2016-2025 Pine Grove Software, LLC
+ * @preserve Copyright 2016-2026 Pine Grove Software, LLC
  * AccurateCalculators.com
- * License: Commercial
+ * License: GPL2
  * editorNumeric.gpl.js
  */
 

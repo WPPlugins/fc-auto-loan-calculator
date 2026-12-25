@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "ru_RU",
+        "plural-forms": "nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);"
+      },
+      "Reset": [
+        "Сбросить"
+      ],
+      "Calculator preview": [
+        "Предпросмотр калькулятора"
+      ],
+      "The calculator preview could not be loaded.": [
+        "Не удалось загрузить предпросмотр калькулятора."
+      ],
+      "Retry": [
+        "Повторить"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Используйте только один калькулятор автокредита на странице. Найден другой блок или шорткод."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Оставьте цену, первоначальный взнос или сумму кредита равной нулю для её расчёта либо введите согласованные значения."
+      ],
+      "Automatic": [
+        "Автоматически"
+      ],
+      "Layout": [
+        "Макет"
+      ],
+      "Default price": [
+        "Цена по умолчанию"
+      ],
+      "Default down payment": [
+        "Первоначальный взнос по умолчанию"
+      ],
+      "Default loan amount": [
+        "Сумма кредита по умолчанию"
+      ],
+      "Default number of months": [
+        "Количество месяцев по умолчанию"
+      ],
+      "Default interest rate": [
+        "Процентная ставка по умолчанию"
+      ],
+      "Load custom style sheet?": [
+        "Загрузить пользовательскую таблицу стилей?"
+      ],
+      "Link to": [
+        "Ссылка на"
+      ],
+      "Add Your Brand Name": [
+        "Добавить название вашего бренда"
+      ],
+      "Hide the resize buttons?": [
+        "Скрыть кнопки изменения размера?"
+      ],
+      "Hide international conventions?": [
+        "Скрыть международные соглашения?"
+      ],
+      "Hide the Payment Method?": [
+        "Скрыть момент платежа?"
+      ],
+      "Set a default currency?": [
+        "Установить валюту по умолчанию?"
+      ],
+      "Default Date Format": [
+        "Формат даты по умолчанию"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Очень маленький"
+      ],
+      "Small": [
+        "Маленький"
+      ],
+      "Medium": [
+        "Средний"
+      ],
+      "Large": [
+        "Большой"
+      ],
+      "MM/DD/YYYY": [
+        "ММ/ДД/ГГГГ"
+      ],
+      "DD/MM/YYYY": [
+        "ДД/ММ/ГГГГ"
+      ],
+      "YYYY-MM-DD": [
+        "ГГГГ-ММ-ДД"
+      ],
+      "DD.MM.YYYY": [
+        "ДД.ММ.ГГГГ"
+      ],
+      "DD-MM-YYYY": [
+        "ДД-ММ-ГГГГ"
+      ],
+      "YYYY.MM.DD": [
+        "ГГГГ.ММ.ДД"
+      ],
+      "YYYY/MM/DD": [
+        "ГГГГ/ММ/ДД"
+      ],
+      "Loan values": [
+        "Параметры кредита"
+      ],
+      "Layout and visibility": [
+        "Макет и видимость"
+      ],
+      "Branding": [
+        "Брендинг"
+      ],
+      "Currency and date": [
+        "Валюта и дата"
+      ],
+      "Style options.": [
+        "Опции стиля."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Калькулятор Автокредита"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Калькулятор автокредита с графиками платежей и диаграммами."
+      ]
+    }
+  }
+}

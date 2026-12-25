@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "hu_HU",
+        "plural-forms": "nplurals=2; plural=(n != 1);"
+      },
+      "Reset": [
+        "Visszaállítás"
+      ],
+      "Calculator preview": [
+        "A kalkulátor előnézete"
+      ],
+      "The calculator preview could not be loaded.": [
+        "A kalkulátor előnézetét nem sikerült betölteni."
+      ],
+      "Retry": [
+        "Újrapróbálkozás"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Oldalanként csak egy autóhitel-kalkulátort használjon. Egy másik blokk vagy rövidkód is található."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Hagyja az árat, az önerőt vagy a hitelösszeget nullán a kiszámításához, vagy adjon meg egymással összhangban lévő értékeket."
+      ],
+      "Automatic": [
+        "Automatikus"
+      ],
+      "Layout": [
+        "Elrendezés"
+      ],
+      "Default price": [
+        "Alapértelmezett ár"
+      ],
+      "Default down payment": [
+        "Alapértelmezett önerő"
+      ],
+      "Default loan amount": [
+        "Alapértelmezett hitelösszeg"
+      ],
+      "Default number of months": [
+        "Alapértelmezett hónapok száma"
+      ],
+      "Default interest rate": [
+        "Alapértelmezett kamatláb"
+      ],
+      "Load custom style sheet?": [
+        "Egyéni stíluslap betöltése?"
+      ],
+      "Link to": [
+        "Hivatkozás létrehozása"
+      ],
+      "Add Your Brand Name": [
+        "Márkanév hozzáadása"
+      ],
+      "Hide the resize buttons?": [
+        "Elrejteni a méretváltoztató gombokat?"
+      ],
+      "Hide international conventions?": [
+        "Nemzetközi beállítások elrejtése?"
+      ],
+      "Hide the Payment Method?": [
+        "Fizetési időzítés elrejtése?"
+      ],
+      "Set a default currency?": [
+        "Alapértelmezett pénznem beállítása?"
+      ],
+      "Default Date Format": [
+        "Alapértelmezett dátumformátum"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Nagyon kicsi"
+      ],
+      "Small": [
+        "Kicsi"
+      ],
+      "Medium": [
+        "Közepes"
+      ],
+      "Large": [
+        "Nagy"
+      ],
+      "MM/DD/YYYY": [
+        "HH/NN/ÉÉÉÉ"
+      ],
+      "DD/MM/YYYY": [
+        "NN/HH/ÉÉÉÉ"
+      ],
+      "YYYY-MM-DD": [
+        "ÉÉÉÉ-HH-NN"
+      ],
+      "DD.MM.YYYY": [
+        "NN.HH.ÉÉÉÉ"
+      ],
+      "DD-MM-YYYY": [
+        "NN-HH-ÉÉÉÉ"
+      ],
+      "YYYY.MM.DD": [
+        "ÉÉÉÉ.HH.NN"
+      ],
+      "YYYY/MM/DD": [
+        "ÉÉÉÉ/HH/NN"
+      ],
+      "Loan values": [
+        "Hitelértékek"
+      ],
+      "Layout and visibility": [
+        "Elrendezés és láthatóság"
+      ],
+      "Branding": [
+        "Márkajelzés"
+      ],
+      "Currency and date": [
+        "Pénznem és dátum"
+      ],
+      "Style options.": [
+        "Stílusbeállítások."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Autóhitel Kalkulátor"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Autóhitel-kalkulátor fizetési ütemezésekkel és diagramokkal."
+      ]
+    }
+  }
+}

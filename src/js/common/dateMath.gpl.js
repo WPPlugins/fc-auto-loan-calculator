@@ -1,6 +1,6 @@
 /**
  * -----------------------------------------------------------------------------
- * (c) 2016-2025 Pine Grove Software, LLC -- All rights reserved.
+ * (c) 2016-2026 Pine Grove Software, LLC -- All rights reserved.
  * Contact: webmaster@AccurateCalculators.com
  * License: GPL2
  * www.AccurateCalculators.com
@@ -10,7 +10,7 @@
  */
 
 /**
- * @preserve Copyright 2016-2025 Pine Grove Software, LLC
+ * @preserve Copyright 2016-2026 Pine Grove Software, LLC
  * AccurateCalculators.com
  * License: GPL2
  * dateMath.gpl.js

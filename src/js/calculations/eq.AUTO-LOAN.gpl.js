@@ -183,177 +183,142 @@ export class AutoLoanCalculation {
 	} // calcInterest
 
 
-	/**
-	 * insertSubTotals()
-	 * Insert subtotals into schedule based on declared fiscal year end
-	 * Last month of year, i.e. before total rows 1..12
-	 */
+	/** Fresh accumulator for annual or running totals. */
+	static emptyTotals () {
+		return { cf: 0.0, credit: 0.0, debit: 0.0, interest: 0.0, principal: 0.0, net: 0.0, extra: 0.0 };
+	}
+
+	/** Round after every addition, retaining the original accumulation order. */
+	static accumulateRoundedTotals (totals, row) {
+		totals.cf = Utils.roundNumber(row[CF] + totals.cf);
+		totals.credit = Utils.roundNumber(row[CREDIT] + totals.credit);
+		totals.debit = Utils.roundNumber(row[DEBIT] + totals.debit);
+		totals.interest = Utils.roundNumber(row[INT] + totals.interest);
+		totals.principal = Utils.roundNumber(row[PRIN] + totals.principal);
+		totals.net = Utils.roundNumber(row[NET] + totals.net);
+	}
+
+	static accumulateScheduleTotals (annual, running, row) {
+		this.accumulateRoundedTotals(annual, row);
+		this.accumulateRoundedTotals(running, row);
+		if (row[PER_STR].toUpperCase() === 'XPMT') {
+			annual.extra = Utils.roundNumber(row[PRIN] + annual.extra);
+			running.extra = Utils.roundNumber(row[PRIN] + running.extra);
+		}
+	}
+
+	static createTotalRow (dateSource, year, type, label, values) {
+		const totals = [];
+
+		totals[EVENT_DATE] = dateSource[EVENT_DATE];
+		totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - INDEX_ADJUST) + '-99';
+		totals[LOAN_NO] = SCHEDULE_INDEX;
+		totals[ROW_TYPE] = type;
+		totals[PER_STR] = label;
+		totals[DATE_STR] = null;
+		totals[CF] = values.cf;
+		totals[CREDIT] = values.credit;
+		totals[DEBIT] = values.debit;
+		totals[INT] = values.interest;
+		totals[NET] = values.net;
+		totals[PRIN] = values.principal;
+		totals[BAL] = null;
+		totals[MONTH] = DECM;
+		totals[YEAR] = year;
+		return totals;
+	}
+
+	static createAnnualTotalRow (source, year, values) {
+		return this.createTotalRow(source, year, Globals.ROW_TYPES.ANNUAL_TOTALS, year + ' ' + autoStrings.strs.s101 + ':', values);
+	}
+
+	static createRunningTotalRow (source, year, values) {
+		return this.createTotalRow(source, year, Globals.ROW_TYPES.RUNNING_TOTALS, autoStrings.strs.s102 + ':', values);
+	}
+
+	static isFiscalYearEnd (previous, next) {
+		return (previous[YEAR] !== next[YEAR] && (previous[MONTH] <= DECM || next[MONTH] > DECM))
+			|| (previous[YEAR] === next[YEAR] && previous[MONTH] <= DECM && DECM < next[MONTH]);
+	}
+
+	/** Mutates indexed rows in place; callers rely on the inserted row positions. */
 	static insertSubTotals (schedule) {
-		var i, ytdCF = 0.0, ytdCredit = 0.0, ytdDebit = 0.0, ytdInterest = 0.0, ytdPrincipal = 0.0, ytdNetChange = 0.0, ytdXPmt = 0.0, runningCF = 0.0, runningCredit = 0.0, runningDebit = 0.0, runningInterest = 0.0, runningPrincipal = 0.0, runningNetChange = 0.0, runningXPmt = 0.0, totals = [];
+		let annual = this.emptyTotals();
+		const running = this.emptyTotals();
+		let i = 0;
 
-		i = 0;
 		do {
+			i += 1;
+			this.accumulateScheduleTotals(annual, running, schedule[i - 1]);
+			if (this.isFiscalYearEnd(schedule[i - 1], schedule[i])) {
+				const totals = this.createAnnualTotalRow(schedule[i - 1], schedule[i - 1][YEAR], annual);
 
-			i += 1; // totals can only be inserted after array row 1
-
-			// note, pick up values from last row after loop exit
-			ytdCF = Utils.roundNumber(schedule[i - 1][CF] + ytdCF);
-			ytdCredit = Utils.roundNumber(schedule[i - 1][CREDIT] + ytdCredit);
-			ytdDebit = Utils.roundNumber(schedule[i - 1][DEBIT] + ytdDebit);
-			ytdInterest = Utils.roundNumber(schedule[i - 1][INT] + ytdInterest);
-			ytdPrincipal = Utils.roundNumber(schedule[i - 1][PRIN] + ytdPrincipal);
-			ytdNetChange = Utils.roundNumber(schedule[i - 1][NET] + ytdNetChange);
-			runningCF = Utils.roundNumber(schedule[i - 1][CF] + runningCF);
-			runningCredit = Utils.roundNumber(schedule[i - 1][CREDIT] + runningCredit);
-			runningDebit = Utils.roundNumber(schedule[i - 1][DEBIT] + runningDebit);
-			runningInterest = Utils.roundNumber(schedule[i - 1][INT] + runningInterest);
-			runningPrincipal = Utils.roundNumber(schedule[i - 1][PRIN] + runningPrincipal);
-			runningNetChange = Utils.roundNumber(schedule[i - 1][NET] + runningNetChange);
-			if (schedule[i - 1][PER_STR].toUpperCase() === 'XPMT') {
-				ytdXPmt = Utils.roundNumber(schedule[i - 1][PRIN] + ytdXPmt);
-				runningXPmt = Utils.roundNumber(schedule[i - 1][PRIN] + runningXPmt);
-			}
-
-			// one test for when consecutive cash flows are in different calendar year and another test when cash flows are in same calendar year
-			if (((schedule[i - 1][YEAR] !== schedule[i][YEAR] && (schedule[i - 1][MONTH] <= DECM || schedule[i][MONTH] > DECM))) || ((schedule[i - 1][YEAR] === schedule[i][YEAR] && (schedule[i - 1][MONTH] <= DECM && DECM < schedule[i][MONTH])))) {
-
-				// insert the 2 total rows into schedule at fiscal year end
-				totals = [];
-				totals[EVENT_DATE] = schedule[i - 1][EVENT_DATE];
-				totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - INDEX_ADJUST) + '-99';
-				totals[LOAN_NO] = SCHEDULE_INDEX;
-				totals[ROW_TYPE] = Globals.ROW_TYPES.ANNUAL_TOTALS; // YTD total row marker
-				// ' YTD:'
-				totals[PER_STR] = schedule[i - 1][YEAR] + ' ' + autoStrings.strs.s101 + ':';
-				totals[DATE_STR] = null;
-				totals[CF] = ytdCF;
-				totals[CREDIT] = ytdCredit;
-				totals[DEBIT] = ytdDebit;
-				totals[INT] = ytdInterest;
-				totals[NET] = ytdNetChange;
-				totals[PRIN] = ytdPrincipal;
-				totals[BAL] = null;
-				totals[MONTH] = DECM; // schedule[i - 1][MONTH];
-				totals[YEAR] = schedule[i - 1][YEAR];
-
-				// reset year-to-date
-				ytdCF = 0;
-				ytdCredit = 0.0;
-				ytdDebit = 0.0;
-				ytdInterest = 0.0; // schedule[0][INT];
-				ytdPrincipal = 0.0;
-				ytdNetChange = 0.0;
-				ytdXPmt = 0.0;
-
+				annual = this.emptyTotals();
 				schedule.splice(i, 0, totals);
-				i += 1; // increment for row just insert
-
-				totals = [];
-				totals[EVENT_DATE] = schedule[i - 1][EVENT_DATE];
-				totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - INDEX_ADJUST) + '-99';
-				totals[LOAN_NO] = SCHEDULE_INDEX;
-				totals[ROW_TYPE] = Globals.ROW_TYPES.RUNNING_TOTALS; // running total row marker
-				// 'Running Totals:'
-				totals[PER_STR] = autoStrings.strs.s102 + ':';
-				totals[DATE_STR] = null;
-				totals[CF] = runningCF;
-				totals[CREDIT] = runningCredit;
-				totals[DEBIT] = runningDebit;
-				totals[INT] = runningInterest;
-				totals[NET] = runningNetChange;
-				totals[PRIN] = runningPrincipal;
-				totals[BAL] = null;
-				totals[MONTH] = DECM; // schedule[i - 1][MONTH];
-				totals[YEAR] = schedule[i - 1][YEAR];
-
-				schedule.splice(i, 0, totals);
-				i += 1; // increment for row just insert
+				i += 1;
+				schedule.splice(i, 0, this.createRunningTotalRow(schedule[i - 1], schedule[i - 1][YEAR], running));
+				i += 1;
 			}
 		} while (i < schedule.length - 1);
-
 		if (schedule[schedule.length - 1][ROW_TYPE] !== Globals.ROW_TYPES.RUNNING_TOTALS) {
-			// pick up the values from the last row
-			ytdCF = Utils.roundNumber(schedule[schedule.length - 1][CF] + ytdCF);
-			ytdCredit = Utils.roundNumber(schedule[schedule.length - 1][CREDIT] + ytdCredit);
-			ytdDebit = Utils.roundNumber(schedule[schedule.length - 1][DEBIT] + ytdDebit);
-			ytdInterest = Utils.roundNumber(schedule[schedule.length - 1][INT] + ytdInterest);
-			ytdPrincipal = Utils.roundNumber(schedule[schedule.length - 1][PRIN] + ytdPrincipal);
-			ytdNetChange = Utils.roundNumber(schedule[schedule.length - 1][NET] + ytdNetChange);
-			runningCF = Utils.roundNumber(schedule[schedule.length - 1][CF] + runningCF);
-			runningCredit = Utils.roundNumber(schedule[schedule.length - 1][CREDIT] + runningCredit);
-			runningDebit = Utils.roundNumber(schedule[schedule.length - 1][DEBIT] + runningDebit);
-			runningInterest = Utils.roundNumber(schedule[schedule.length - 1][INT] + runningInterest);
-			runningPrincipal = Utils.roundNumber(schedule[schedule.length - 1][PRIN] + runningPrincipal);
-			runningNetChange = Utils.roundNumber(schedule[schedule.length - 1][NET] + runningNetChange);
-			if (schedule[schedule.length - 1][PER_STR].toUpperCase() === 'XPMT') {
-				ytdXPmt = Utils.roundNumber(schedule[schedule.length - 1][PRIN] + ytdXPmt);
-				runningXPmt = Utils.roundNumber(schedule[schedule.length - 1][PRIN] + runningXPmt);
-			}
-
-			// add final set of total rows
-			totals = [];
-			totals[EVENT_DATE] = schedule[i][EVENT_DATE];
-			// mangle the date
-			totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - INDEX_ADJUST) + '-99';
-			totals[LOAN_NO] = SCHEDULE_INDEX;
-			totals[ROW_TYPE] = Globals.ROW_TYPES.ANNUAL_TOTALS; // YTD total row marker
-			// ' YTD:'
-			totals[PER_STR] = schedule[schedule.length - 1][YEAR] + ' ' + autoStrings.strs.s101 + ':';
-			totals[DATE_STR] = null;
-			totals[CF] = ytdCF;
-			totals[CREDIT] = ytdCredit;
-			totals[DEBIT] = ytdDebit;
-			totals[INT] = ytdInterest;
-			totals[PRIN] = ytdPrincipal;
-			totals[NET] = ytdNetChange;
-			totals[BAL] = null;
-			totals[MONTH] = DECM; // schedule[schedule.length - 1][MONTH];
-			totals[YEAR] = schedule[schedule.length - 1][YEAR];
-			schedule.push(totals);
-
-			totals = [];
-			totals[EVENT_DATE] = schedule[i][EVENT_DATE];
-			// mangle the date
-			totals[EVENT_DATE] = totals[EVENT_DATE].substr(0, totals[EVENT_DATE].length - INDEX_ADJUST) + '-99';
-			totals[LOAN_NO] = SCHEDULE_INDEX;
-			totals[ROW_TYPE] = Globals.ROW_TYPES.RUNNING_TOTALS; // running total row marker
-			// 'Running Totals:'
-			totals[PER_STR] = autoStrings.strs.s102 + ':';
-			totals[DATE_STR] = null;
-			totals[CF] = runningCF;
-			totals[CREDIT] = runningCredit;
-			totals[DEBIT] = runningDebit;
-			totals[INT] = runningInterest;
-			totals[PRIN] = runningPrincipal;
-			totals[NET] = runningNetChange;
-			totals[BAL] = null;
-			totals[MONTH] = DECM;
-			totals[YEAR] = schedule[schedule.length - 1][YEAR];
-			schedule.push(totals);
+			this.accumulateScheduleTotals(annual, running, schedule[schedule.length - 1]);
+			schedule.push(this.createAnnualTotalRow(schedule[i], schedule[schedule.length - 1][YEAR], annual));
+			schedule.push(this.createRunningTotalRow(schedule[i], schedule[schedule.length - 1][YEAR], running));
 		}
-
-		this.summary.totalInterest[SCHEDULE_INDEX] = runningInterest;
-		this.summary.totalPmts[SCHEDULE_INDEX] = runningCF;
+		this.summary.totalInterest[SCHEDULE_INDEX] = running.interest;
+		this.summary.totalPmts[SCHEDULE_INDEX] = running.cf;
 		return null;
+	}
 
-	} // insertSubTotals()
 
-
-	/**
-	 * initLoanScheduleArray()
-	 * @param {Object} obj (required)
-	 */
-	static initLoanScheduleData (obj, periodicRate) {
-		const MAX_BALANCE = 99999999999995.50;
-		const THIRD_CASH_FLOW = 2; // zero base
-		let L, balance, pmt, deposit, withdrawal, scheduledDateStr, sortDateStr, periodYearString, periods, nYears = 1, interestAccrued = 0, principalPaid = 0, trans = [], priorDate = new Date(0), transDate = new Date(0), schedule = [];
-
-		this.initDates(obj);
-
+	/** Retain summary metadata before generating any schedule rows. */
+	static initializeScheduleSummary (obj) {
 		this.summary.nominalRate[SCHEDULE_INDEX] = obj.nominalRate;
 		this.summary.pmtFreq = obj.pmtFreq;
 		this.summary.cmpFreq = obj.cmpFreq;
 		this.summary.amortMthd = obj.amortMthd;
+
+	}
+
+	static createDetailRow (sortDate, period, dateString, payment, deposit, withdrawal, interest, principal, balance, date) {
+		return [sortDate, SCHEDULE_INDEX, Globals.ROW_TYPES.DETAIL, period, dateString, payment, deposit, withdrawal, interest, principal, null, balance, date.getMonth() + 1, date.getFullYear(), date, date.valueOf()];
+	}
+
+	static calculatePaymentRowAmounts (rate, priorBalance, periods, payment, cashFlow, recurring) {
+		let interestAccrued = Utils.roundNumber(this.calcInterest(rate, priorBalance, periods));
+
+		if (recurring) {
+			interestAccrued = Utils.roundNumber(interestAccrued);
+		}
+		const principalPaid = Utils.roundNumber(payment - interestAccrued);
+		const balance = Utils.roundNumber(priorBalance + interestAccrued + cashFlow);
+
+		return { interestAccrued, principalPaid, balance };
+	}
+
+	static adjustFinalPayment (schedule) {
+		let trans;
+
+		trans = schedule[schedule.length - 1];
+		this.summary.unadjustedBalance = trans[BAL];
+		this.summary.cf[SCHEDULE_INDEX] = trans[CF]; // prior to any rounding
+		trans[CF] = trans[CF] + this.summary.unadjustedBalance;
+		trans[BAL] = trans[BAL] - this.summary.unadjustedBalance;
+		trans[PRIN] = trans[PRIN] + this.summary.unadjustedBalance;
+		return trans;
+	}
+
+	static updateScheduleSummary (schedule, trans, L) {
+		this.summary.totalNDebits[SCHEDULE_INDEX] = L - 1;
+		this.summary.totalNCredits[SCHEDULE_INDEX] = 1;
+		this.summary.lastDebitDateStr[SCHEDULE_INDEX] = schedule[0][DATE_STR]; // loan date
+		this.summary.lastCreditDateStr[SCHEDULE_INDEX] = trans[DATE_STR];
+
+	}
+
+	static createInitialScheduleRows (obj, periodicRate) {
+		let L, balance, pmt, deposit, withdrawal, scheduledDateStr, sortDateStr, periodYearString, periods, nYears = 1, interestAccrued = 0, principalPaid = 0;
+		const priorDate = new Date(0), transDate = new Date(0), schedule = [];
 
 		// Assume regular length. Periods must be 1 or 0.
 		periods = DateMath.countMonths(obj.oDate, obj.fDate);
@@ -372,7 +337,7 @@ export class AutoLoanCalculation {
 		L = 0;
 		periodYearString = L + ':' + nYears;
 
-		schedule.push([sortDateStr, SCHEDULE_INDEX, Globals.ROW_TYPES.DETAIL, periodYearString, scheduledDateStr, pmt, deposit, withdrawal, interestAccrued, principalPaid, null, balance, priorDate.getMonth() + 1, priorDate.getFullYear(), priorDate, priorDate.valueOf()]);
+		schedule.push(this.createDetailRow(sortDateStr, periodYearString, scheduledDateStr, pmt, deposit, withdrawal, interestAccrued, principalPaid, balance, priorDate));
 
 		// process 1st cash flow as special case...may not be regular length period
 		L = 1;
@@ -387,12 +352,33 @@ export class AutoLoanCalculation {
 		deposit = null;
 
 		// 1 period of interest
-		interestAccrued = Utils.roundNumber(this.calcInterest(periodicRate, balance, periods));
-		principalPaid = Utils.roundNumber(pmt - interestAccrued);
-		balance = Utils.roundNumber(balance + interestAccrued + obj.cf);
+		({ interestAccrued, principalPaid, balance } = this.calculatePaymentRowAmounts(periodicRate, balance, periods, pmt, obj.cf, false));
 
-		schedule.push([sortDateStr, SCHEDULE_INDEX, Globals.ROW_TYPES.DETAIL, periodYearString, scheduledDateStr, pmt, deposit, withdrawal, interestAccrued, principalPaid, null, balance, transDate.getMonth() + 1, transDate.getFullYear(), transDate, transDate.valueOf()]);
+		schedule.push(this.createDetailRow(sortDateStr, periodYearString, scheduledDateStr, pmt, deposit, withdrawal, interestAccrued, principalPaid, balance, transDate));
 
+
+		return { schedule, balance, pmt, deposit, withdrawal, priorDate, transDate, nYears };
+	}
+
+	static initLoanScheduleData (obj, periodicRate) {
+		const result = this.buildLoanScheduleData(obj, periodicRate);
+
+		if (result.message !== null) {
+			Utils.showMessageModal(result.message);
+		}
+		return result.schedule;
+	}
+
+	static buildLoanScheduleData (obj, periodicRate) {
+		const MAX_BALANCE = 99999999999995.50;
+		const THIRD_CASH_FLOW = 2; // zero base
+		let L, balance, pmt, deposit, withdrawal, scheduledDateStr, sortDateStr, periodYearString, periods, nYears = 1, interestAccrued = 0, principalPaid = 0, trans = [], priorDate = new Date(0), transDate = new Date(0), schedule = [];
+
+		this.initDates(obj);
+
+		this.initializeScheduleSummary(obj);
+
+		({ schedule, balance, pmt, deposit, withdrawal, priorDate, transDate, nYears } = this.createInitialScheduleRows(obj, periodicRate));
 
 		// process from the third cash flow to the end
 		L = THIRD_CASH_FLOW;
@@ -412,42 +398,29 @@ export class AutoLoanCalculation {
 			periodYearString = L + ':' + nYears;
 
 			// 1 period of interest
-			interestAccrued = Utils.roundNumber(this.calcInterest(periodicRate, balance, periods));
-			interestAccrued = Utils.roundNumber(interestAccrued);
-			principalPaid = Utils.roundNumber(pmt - interestAccrued);
-			balance = Utils.roundNumber(balance + interestAccrued + obj.cf);
+			({ interestAccrued, principalPaid, balance } = this.calculatePaymentRowAmounts(periodicRate, balance, periods, pmt, obj.cf, true));
 
 			// record type 1, detail schedule row
-			schedule.push([sortDateStr, SCHEDULE_INDEX, Globals.ROW_TYPES.DETAIL, periodYearString, scheduledDateStr, pmt, deposit, withdrawal, interestAccrued, principalPaid, null, balance, transDate.getMonth() + 1, transDate.getFullYear(), transDate, transDate.valueOf()]);
+			schedule.push(this.createDetailRow(sortDateStr, periodYearString, scheduledDateStr, pmt, deposit, withdrawal, interestAccrued, principalPaid, balance, transDate));
 
 			// [KT] 11/13/2016 - add arbitrary overflow check, 99 trillion
 			if (Math.abs(balance) > MAX_BALANCE) {
 				// 'Internal limit reached. Balance exceeds +/- 99 trillion.'
-				Utils.showMessageModal('<p>' + autoStrings.strs.s100 + '</p>');
-				schedule = [];
-				return schedule;
+				return { schedule: [], message: '<p>' + autoStrings.strs.s100 + '</p>' };
 			}
 			L += 1;
 
 		} while (L <= obj.n && balance > 0);
 
-		trans = schedule[schedule.length - 1];
-		this.summary.unadjustedBalance = trans[BAL];
-		this.summary.cf[SCHEDULE_INDEX] = trans[CF]; // prior to any rounding
-		trans[CF] = trans[CF] + this.summary.unadjustedBalance;
-		trans[BAL] = trans[BAL] - this.summary.unadjustedBalance;
-		trans[PRIN] = trans[PRIN] + this.summary.unadjustedBalance;
-		this.summary.totalNDebits[SCHEDULE_INDEX] = L - 1;
-		this.summary.totalNCredits[SCHEDULE_INDEX] = 1;
-		this.summary.lastDebitDateStr[SCHEDULE_INDEX] = schedule[0][DATE_STR]; // loan date
-		this.summary.lastCreditDateStr[SCHEDULE_INDEX] = trans[DATE_STR];
+		trans = this.adjustFinalPayment(schedule);
+		this.updateScheduleSummary(schedule, trans, L);
 
 		if (schedule.length > 0) {
 			this.insertSubTotals(schedule);
 		}
-		return schedule;
+		return { schedule, message: null };
 
-	} // initLoanScheduleArray(obj, periodicRate)
+	} // buildLoanScheduleData(obj, periodicRate)
 
 
 	/**
@@ -481,15 +454,3 @@ export class AutoLoanCalculation {
 
 // ECMAScript 2022 (ES13): This release included the introduction of static class fields
 // If we need better browser support, declare static properties outside the class definition
-// LoanCalculation.auto_loan_params = {
-// 	nominalRate: null,
-// 	n: null,
-// 	cf: null,
-// 	pv: null,
-// 	fv: null,
-// 	pmtMthd: null,
-// 	amortMthd: null,
-// 	oDate: null,
-// 	fDate: null,
-// 	lDate: null
-// };

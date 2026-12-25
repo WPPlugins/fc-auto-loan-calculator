@@ -1,19 +1,19 @@
 /**
  * -----------------------------------------------------------------------------
- * (c) 2016-2025 Pine Grove Software, LLC -- All rights reserved.
+ * (c) 2016-2026 Pine Grove Software, LLC -- All rights reserved.
  * Contact: webmaster@AccurateCalculators.com
- * License: Commercial
+ * License: GPL2
  * www.AccurateCalculators.com
  * -----------------------------------------------------------------------------
- * interface for HTML  auto loan calculator plus plugin
+ * interface for HTML  auto loan calculator plugin
  * -----------------------------------------------------------------------------
  */
 
 /**
- * @preserve Copyright 2016-2025 Pine Grove Software, LLC
+ * @preserve Copyright 2016-2026 Pine Grove Software, LLC
  * AccurateCalculators.com
- * License: Commercial
- * interface.AUTO-LOAN-PLUS.gpl.js
+ * License: GPL2
+ * interface.AUTO-LOAN.gpl.js
  */
 
 
@@ -58,6 +58,50 @@ import { HtmlAutoLoanSchedule as ls } from '../schedules/sch.AUTO-LOAN.gpl.js';
 // charts
 import { AutoLoanCharts } from '../charting/ch.AUTO-LOAN.gpl.js';
 
+/** Value-based validation preserves the legacy messages and first failing rule. */
+export function validatePurchaseInputs (obj) {
+	const PENNY = 0.01;
+
+	if (obj.price !== 0 && obj.downPmt !== 0 && obj.pv !== 0 && Math.abs(obj.pv - (obj.price - obj.downPmt)) > PENNY) {
+		return '<p>' + autoStrings.strs.s4011 + '</p><p>' + autoStrings.strs.s4021 + '</p>';
+	}
+	const unknowns = Number(obj.price === 0) + Number(obj.downPmt === 0) + Number(obj.pv === 0);
+
+	return unknowns > 1 ? '<p>' + autoStrings.strs.s4031 + '</p><p>' + autoStrings.strs.s4021 + '</p>' : null;
+}
+
+/** Mutates the same parameters, returning editor updates in the original order. */
+export function resolvePurchaseAmounts (obj) {
+	const writes = [];
+
+	if (obj.pv === 0) {
+		obj.pv = Utils.roundNumber(obj.price - obj.downPmt);
+		writes.push(['pvInput', obj.pv]);
+	}
+	if (obj.downPmt === 0) {
+		obj.downPmt = obj.price - obj.pv;
+		writes.push(['dwnPmtInput', Math.round(obj.downPmt)]);
+	}
+	if (obj.price === 0) {
+		obj.price = Utils.roundNumber(obj.pv + obj.downPmt);
+		writes.push(['priceInput', obj.price]);
+	}
+	return writes;
+}
+
+export function validateCalculationParams (obj) {
+	return obj.pv === 0 || obj.n === 0 || obj.nominalRate === 0 ? '<p>' + autoStrings.strs.s4051 + '</p>' : null;
+}
+
+export function deriveDisplayedTotals (schedule) {
+	if (schedule.length === 0) {
+		return null;
+	}
+	const last = schedule[schedule.length - 1];
+
+	return { payments: last[5], interest: last[8] };
+}
+
 export class AutoLoanCalculatorHtmlInterface {
 
 	static priceInput = null;
@@ -99,7 +143,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	];
 
 
-	static initializeModalEvents() {
+	static initializeModalEvents () {
 
 		// Set up show/hide event handlers for the RPT modal
 		const rptModalElement = document.getElementById('RPT');
@@ -131,7 +175,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	}
 
 
-	static onRPTModalClosing() {
+	static onRPTModalClosing () {
 		const rptModalElement = document.getElementById('RPT');
 
 		if (document.activeElement instanceof HTMLElement) {
@@ -148,7 +192,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	}
 
 
-	static onCHARTModalClosing() {
+	static onCHARTModalClosing () {
 		const chartModalElement = document.getElementById('CHART');
 
 		if (document.activeElement instanceof HTMLElement) {
@@ -164,8 +208,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	}
 
 
-	static clearResults() {
-		document.getElementById('selPmtMthd-al').value = Globals.PMT_METHOD.ARREARS;
+	static clearResults () {
 		document.getElementById('edPmt-al').value = Utils.formatNumericValueWithSym(0.0);
 		document.getElementById('edDwnPmtPct-al').value = Utils.formatNumericValueWithSym(0.0, Locales.rateConventions, 1);
 		document.getElementById('edInterest-al').value = Utils.formatNumericValueWithSym(0.0);
@@ -176,7 +219,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * clearGUI() -- reset GUI's values
 	 */
-	static clearGUI() {
+	static clearGUI () {
 		// main window
 		this.priceInput.setValue(0.0);
 		this.dwnPmtInput.setValue(0.0);
@@ -188,7 +231,7 @@ export class AutoLoanCalculatorHtmlInterface {
 
 
 	// print the calculator `div` element
-	static print() {
+	static print () {
 		Utils.printCalculator('autoloan-plugin'); // print the calculator via ID
 	}
 
@@ -198,7 +241,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * Show the modal.
 	 * @param {*} modal
 	 */
-	static showCURRENCYDATEModal(modal) {
+	static showCURRENCYDATEModal (modal) {
 		const ccyModalElement = document.getElementById('CURRENCYDATE');
 
 		ccyModalElement.activeContext = this;
@@ -212,7 +255,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * showHLPModal() -- open help modal
 	 * @param {*} modal
 	 */
-	static showHLPModal(modal) {
+	static showHLPModal (modal) {
 		let txt = '';
 
 		const hlpModalElement = document.getElementById('HLP');
@@ -241,7 +284,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * modal close, remove the text
 	 * @param {*} modal
 	 */
-	static onHLPModalClosing() {
+	static onHLPModalClosing () {
 		const hlpModalElement = document.getElementById('HLP');
 
 		if (document.activeElement instanceof HTMLElement) {
@@ -260,8 +303,8 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * onCURRENCYDATESaveClick() -- save button click event handler
 	 */
-	static onCURRENCYDATESaveClick() {
-		// const ccyModalElement = document.getElementById('CURRENCYDATE');
+	static onCURRENCYDATESaveClick () {
+
 		let ccy_format = document.getElementById('ccy-select').value;
 		let date_format = document.getElementById('date-select').value;
 		let isCcyFormatChanged = (this.current_ccy_format !== ccy_format);
@@ -275,7 +318,7 @@ export class AutoLoanCalculatorHtmlInterface {
 		if (isDateFormatChanged) {
 			Locales.resetDateConventions(date_format);
 		}
-		// }
+
 
 		// Having this outside the activeContext test allows all plugins on a page to have their conventions updated.
 		if (isCcyFormatChanged) {
@@ -289,20 +332,20 @@ export class AutoLoanCalculatorHtmlInterface {
 	} // onCURRENCYDATESaveClick
 
 
-	static onCURRENCYDATEModalOpening() {
+	static onCURRENCYDATEModalOpening () {
 		this.current_ccy_format = document.getElementById('ccy-select').value;
 		this.current_date_format = document.getElementById('date-select').value;
 	}
 
 
-	static onCURRENCYDATEModalClosing() {
+	static onCURRENCYDATEModalClosing () {
 		if (document.activeElement instanceof HTMLElement) {
 			document.activeElement.blur();
 		}
 	}
 
 
-	static onCURRENCYDATEModalClosed() {
+	static onCURRENCYDATEModalClosed () {
 		const ccyModalElement = document.getElementById('CURRENCYDATE');
 
 		if (ccyModalElement.activeContext === this) {
@@ -314,7 +357,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * onRPTPrintClick() -- print button click event handler
 	 */
-	static onRPTPrintClick() {
+	static onRPTPrintClick () {
 		Utils.printSchedule('rptFrame');
 	}
 
@@ -323,7 +366,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * onMSGCloseClick() -- close button click event handler
 	 * clear the message content
 	 */
-	static onMSGCloseClick() {
+	static onMSGCloseClick () {
 		const modalBody = document.getElementById('msg-content');
 
 		modalBody.innerHTML = '';
@@ -334,112 +377,52 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * getInputs() -- get user inputs and initialize obj equation interface object
 	 */
-	static getInputs() {
-		const PENNY = 0.01;
-		let selPmtMthd, nunknowns = 0;
-
-		let obj = JSON.parse(JSON.stringify(alc.auto_loan_params));
+	static readPurchaseInputs () {
+		const obj = JSON.parse(JSON.stringify(alc.auto_loan_params));
 
 		obj.price = this.priceInput.getNumber();
 		obj.downPmt = this.dwnPmtInput.getNumber();
 		obj.pv = this.pvInput.getNumber();
+		return obj;
+	}
 
-		// can we calculate the amount of the loan? Validate inputs
-		if (obj.price !== 0 && obj.downPmt !== 0 && obj.pv !== 0) {
-			// Are the inputs valid? They may have already been calculated
-			// pr - downPmt === loan amount, if the calculated loan amount is more than 0.01 greater than the input's loan amount, then fail.
-			if (Math.abs(obj.pv - (obj.price - obj.downPmt)) > PENNY) {
-				// alert('One of the following: "Price", "Down Payment Amount" or "Loan Amount" must be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
-				Utils.showMessageModal('<p>' + autoStrings.strs.s4011 + '</p><p>' + autoStrings.strs.s4021 + '</p>');
-				return null;
-			}
+	static writeResolvedAmounts (writes) {
+		for (const [editor, value] of writes) {
+			this[editor].setValue(value);
 		}
+	}
 
-		// are there too many unknowns?
-		if (obj.price === 0) {
-			nunknowns += 1;
-		}
-		if (obj.downPmt === 0) {
-			nunknowns += 1;
-		}
-		if (obj.pv === 0) {
-			nunknowns += 1;
-		}
-		if (nunknowns > 1) {
-			// alert('Only one of the following: "Price", "Down Payment Percent" or "Loan Amount" can be "0".\n\nYou may use our general purpose loan calculator if you don\'t want to consider purchase price.');
-			Utils.showMessageModal('<p>' + autoStrings.strs.s4031 + '</p><p>' + autoStrings.strs.s4021 + '</p>');
-			return null;
-		}
-
-		if (obj.pv === 0) {
-			obj.pv = Utils.roundNumber(obj.price - obj.downPmt);
-			this.pvInput.setValue(obj.pv);
-		}
-
-		if (obj.downPmt === 0) {
-			obj.downPmt = obj.price - obj.pv;
-			this.dwnPmtInput.setValue(Math.round(obj.downPmt));
-		}
-
-		if (obj.price === 0) {
-			obj.price = Utils.roundNumber(obj.pv + obj.downPmt);
-			this.priceInput.setValue(obj.price);
-		}
-
+	static buildCalculationParams (obj) {
 		obj.pctDown = Utils.roundNumber((1 - (obj.pv / obj.price)) * 100, Locales.moneyConventions.precision);
 		obj.n = this.numPmtsInput.getNumber();
-
 		obj.nominalRate = this.rateInput.getNumber() / 100;
-
 		obj.cf = 0;
-
-		// cash flow's payment frequency
 		obj.pmtFreq = Globals.PMT_FREQUENCY.MONTHLY;
-
-		// cash flow's compound frequency
 		obj.cmpFreq = Globals.CMP_FREQUENCY.MONTHLY;
-
-		selPmtMthd = document.getElementById('selPmtMthd-al');
-		obj.pmtMthd = parseInt(selPmtMthd.value, 10);
+		obj.pmtMthd = parseInt(document.getElementById('selPmtMthd-al').value, 10);
 		obj.amortMthd = Globals.AMORT_MTHD.AM_NORMAL;
-
 		return obj;
+	}
 
-	} // getInputs()
+	static getInputs () {
+		const obj = this.readPurchaseInputs();
+		const message = validatePurchaseInputs(obj);
+
+		if (message !== null) {
+			Utils.showMessageModal(message);
+			return null;
+		}
+		const writes = resolvePurchaseAmounts(obj);
+
+		this.writeResolvedAmounts(writes);
+		return this.buildCalculationParams(obj);
+	}
 
 
 	/**
 	 * calc() -- initialize CashInputs data structures for equation classes
 	 */
-	static calc() {
-		const CF = 5, INT = 8;
-		let totPI, totI, nUnknowns = 0;
-
-		this.clearResults();
-
-		let obj = this.getInputs();
-
-		if (obj === null) {
-			return []; // empty schedule
-		}
-
-		if (obj.pv === 0) {
-			nUnknowns += 1;
-		}
-		if (obj.n === 0) {
-			nUnknowns += 1;
-		}
-		if (obj.nominalRate === 0) {
-			nUnknowns += 1;
-		}
-
-		if (nUnknowns > 0) {
-			// 'Only one of the following: "Price", "Down Payment" or "Loan Amount" can be "0".'
-			// 'There are too many unknown values.'
-			Utils.showMessageModal('<p>' + autoStrings.strs.s4051 + '</p>');
-			return null;
-		}
-
+	static calculatePaymentAndSchedule (obj) {
 		if (obj.cf === 0) {
 			obj.cf = -Utils.roundNumber(alc.calc(obj));
 			if (obj.cf !== Infinity) {
@@ -448,28 +431,38 @@ export class AutoLoanCalculatorHtmlInterface {
 				obj.cf = 0;
 			}
 		}
-
 		obj.pctDown = Utils.roundNumber(obj.downPmt / obj.price * 100, 1);
-
-		// schedule array
 		this.schedule = alc.sourceScheduleData;
+	}
 
-		if (this.schedule.length > 0) {
-			totPI = this.schedule[this.schedule.length - 1][CF];
-			totI = this.schedule[this.schedule.length - 1][INT];
-
-			// results to GUI
-			if (obj.cf !== 0) {
-				document.getElementById('edDwnPmtPct-al').value = Utils.formatNumericValueWithSym(obj.pctDown, Locales.rateConventions, 1);
-				document.getElementById('edInterest-al').value = Utils.formatNumericValueWithSym(totI);
-				document.getElementById('edTotalPI-al').value = Utils.formatNumericValueWithSym(totPI);
-			}
+	static renderCalculationResults (obj, totals) {
+		if (totals !== null && obj.cf !== 0) {
+			document.getElementById('edDwnPmtPct-al').value = Utils.formatNumericValueWithSym(obj.pctDown, Locales.rateConventions, 1);
+			document.getElementById('edInterest-al').value = Utils.formatNumericValueWithSym(totals.interest);
+			document.getElementById('edTotalPI-al').value = Utils.formatNumericValueWithSym(totals.payments);
 		}
+	}
+
+	static calc () {
+		this.clearResults();
+		const obj = this.getInputs();
+
+		if (obj === null) {
+			return [];
+		}
+		const message = validateCalculationParams(obj);
+
+		if (message !== null) {
+			Utils.showMessageModal(message);
+			return null;
+		}
+		this.calculatePaymentAndSchedule(obj);
+		this.renderCalculationResults(obj, deriveDisplayedTotals(this.schedule));
 		return this.schedule;
-	} // calc()
+	}
 
 
-	static showSchedule() {
+	static showSchedule () {
 		const rptModalElement = document.getElementById('RPT');
 
 		rptModalElement.activeContext = this;
@@ -494,7 +487,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	} // showSchedule
 
 
-	static showCharts() {
+	static showCharts () {
 		this.displayScheduleData = [];
 
 		let schedule = this.calc();
@@ -522,12 +515,9 @@ export class AutoLoanCalculatorHtmlInterface {
 	 * @memberof AutoLoanCalculatorHtmlInterface
 	 * @returns {void}
 	 */
-	static initInputs() {
+	static initInputs () {
 
-		// for development purposes, use constants
-		// this.pvInput.setValue(DEFAULT_AMOUNT);
-		// this.numPmtsInput.setValue(DEFAULT_NUM_PAYMENTS);
-		// this.rateInput.setValue(DEFAULT_RATE);
+
 
 		this.priceInput.setValue(parseFloat(document.getElementById('edPrice-al').value) || 0);
 		this.dwnPmtInput.setValue(parseFloat(document.getElementById('edDwnPmt-al').value) || 0);
@@ -543,10 +533,7 @@ export class AutoLoanCalculatorHtmlInterface {
 	/**
 	 * init() -- init the GUI
 	 */
-	static initGUI() {
-
-		// create new editors per GUI requirements
-		// main window
+	static createNumericEditors () {
 		this.priceInput = new NE('edPrice-al', Locales.moneyConventions, Locales.moneyConventions.precision);
 		this.dwnPmtInput = new NE('edDwnPmt-al', Locales.moneyConventions, Locales.moneyConventions.precision);
 		this.pvInput = new NE('edPV-al', Locales.moneyConventions, Locales.moneyConventions.precision);
@@ -555,6 +542,9 @@ export class AutoLoanCalculatorHtmlInterface {
 		this.rateInput = new NE('edRate-al', Locales.rateConventions, Locales.rateConventions.precision);
 		this.rateInput.isRateEditor = true;
 
+	}
+
+	static bindCalculatorEvents () {
 		// add click event handlers
 		Utils.addEventListenerToElement('click', 'btnCalc-al', this.calc, this);
 		Utils.addEventListenerToElement('click', 'btnClear-al', this.clearGUI, this);
@@ -563,45 +553,51 @@ export class AutoLoanCalculatorHtmlInterface {
 		// add change event handlers
 		Utils.addEventListenerToElement('change', 'selPmtMthd-al', Utils.updateSelectedAttribute, this);
 
-		Modals.initializeModals(this.modalConfigs);
+	}
+
+	static initializeSharedDialogs () {
+		Modals.initializeModals(this.modalConfigs, { forwardFallbackContext: true });
 		this.initializeModalEvents();
+	}
 
+	static initGUI () {
+		this.createNumericEditors();
+		this.bindCalculatorEvents();
+		this.initializeSharedDialogs();
 		Utils.initTooltips();
-
 		this.initInputs();
-
-		// Initialize the zoom buttons with specific IDs
 		Utils.setupZoomButtons('shrink-al', 'grow-al', 'original-al');
-
-	} // initGUI
+	}
 
 } // class AutoLoanCalculatorHtmlInterface
 
 
-// Initialize when the DOM is fully loaded
-document.addEventListener('DOMContentLoaded', function () {
-	// don't try to initialize the wrong plugin
-	if (!document.getElementById('autoloan-plugin')) {
-		return;
-	}
-
-	// 08/05/2025 v2.1
-	// explicitly to make the plugin compatible with Elementor, but probably works for making it compatible with other themes too.
+export function prepareModalPlacement () {
 	document.querySelectorAll('.modal').forEach(function (modal) {
 		if (modal.parentElement !== document.body) {
 			document.body.appendChild(modal);
 		}
 	});
+}
 
-	// 08/05/2025 v2.1
+export function bindBackdropStyling () {
 	document.addEventListener('shown.bs.modal', function () {
-		// Find the last backdrop element added to the DOM
 		const backdrop = document.querySelector('.modal-backdrop:last-of-type');
 
 		if (backdrop) {
 			backdrop.classList.add('ac-modal-backdrop');
 		}
 	});
+}
 
+export function initializeAutoLoanCalculator () {
+	if (!document.getElementById('autoloan-plugin')) {
+		return;
+	}
+	prepareModalPlacement();
+	bindBackdropStyling();
 	AutoLoanCalculatorHtmlInterface.initGUI();
-});
+}
+
+// Retain the existing startup timing; future callers can reuse the named entry.
+document.addEventListener('DOMContentLoaded', initializeAutoLoanCalculator);

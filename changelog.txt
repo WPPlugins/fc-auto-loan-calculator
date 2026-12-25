@@ -1,4 +1,15 @@
 == Changelog ==
+= 3.0 =
+* Added optional native WordPress block support, with sidebar controls for auto loan defaults, layout, branding, currency/date conventions, and appearance. Requires WordPress 6.3 or later.
+* Fixed legacy widget/settings form field names and security-token validation so default values, branding, and appearance settings save correctly.
+* Fixed dialog initialization in browsers without requestIdleCallback: the fallback now preserves calculator callback context and initialization callbacks.
+* Added translation support for block editor controls and messages using the existing translation text domain.
+* Corrected the plugin homepage URL in structured metadata to point to the base Auto Loan Calculator rather than Auto Loan Calculator Plus.
+* Removed obsolete commented-out code and unused update-check constants; corrected GPL license notices in source and generated assets.
+= 2.1.1 (development milestone) =
+These changes are being held for a future release with native WordPress block support.
+* Refactored the JavaScript and PHP into smaller functions and separate modules to support block integration.
+* Bug fix: Calc now preserves the selected start-of-period or end-of-period payment method. Previously, clicking Calc reset the selection to end-of-period.
 = 2.0.0 =
 * Improved design responsiveness, particularly at smaller screen sizes.
 * Added dozens of easily configurable display and style options. No programming required.

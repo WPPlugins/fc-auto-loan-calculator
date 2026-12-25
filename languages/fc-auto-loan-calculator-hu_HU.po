@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Visszaállítás"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "A kalkulátor előnézete"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "A számításhoz, valamint a jelentések, diagramok és párbeszédablakok megnyitásához használja az oldal előnézetét."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "A kalkulátor előnézetét nem sikerült betölteni."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Újrapróbálkozás"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Oldalanként csak egy autóhitel-kalkulátort használjon. Egy másik blokk vagy rövidkód is található."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Oldalanként csak egy autóhitel-kalkulátort használjon, a sablonokban és oldalsávokban lévőket is beleértve."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Hagyja az árat, az önerőt vagy a hitelösszeget nullán a kiszámításához, vagy adjon meg egymással összhangban lévő értékeket."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Elrendezés"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Alapértelmezett dátumformátum"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Nagyon kicsi"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Kicsi"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Közepes"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Nagy"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Hitelértékek"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Elrendezés és láthatóság"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Márkajelzés"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Pénznem és dátum"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Autóhitel-kalkulátor fizetési ütemezésekkel és diagramokkal."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Autóhitel Kalkulátor"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Autóhitel-kalkulátor fizetési ütemezésekkel és diagramokkal."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "HH/NN/ÉÉÉÉ"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "NN/HH/ÉÉÉÉ"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "ÉÉÉÉ-HH-NN"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "NN.HH.ÉÉÉÉ"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "NN-HH-ÉÉÉÉ"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "ÉÉÉÉ.HH.NN"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "ÉÉÉÉ/HH/NN"

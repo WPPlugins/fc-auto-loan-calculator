@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "nl_NL",
+        "plural-forms": "nplurals=2; plural=(n != 1);"
+      },
+      "Reset": [
+        "Herstellen"
+      ],
+      "Calculator preview": [
+        "Rekenmachinevoorbeeld"
+      ],
+      "The calculator preview could not be loaded.": [
+        "Het rekenmachinevoorbeeld kon niet worden geladen."
+      ],
+      "Retry": [
+        "Opnieuw proberen"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Gebruik slechts één autoleningcalculator per pagina. Er is een ander blok of een shortcode gevonden."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Laat de prijs, aanbetaling of het leenbedrag op nul staan om dit te berekenen, of voer overeenkomende waarden in."
+      ],
+      "Automatic": [
+        "Automatisch"
+      ],
+      "Layout": [
+        "Indeling"
+      ],
+      "Default price": [
+        "Standaard prijs"
+      ],
+      "Default down payment": [
+        "Standaard aanbetaling"
+      ],
+      "Default loan amount": [
+        "Standaard leenbedrag"
+      ],
+      "Default number of months": [
+        "Standaard aantal maanden"
+      ],
+      "Default interest rate": [
+        "Standaard rentepercentage"
+      ],
+      "Load custom style sheet?": [
+        "Laad eigen stijlblad?"
+      ],
+      "Link to": [
+        "Link naar"
+      ],
+      "Add Your Brand Name": [
+        "Voeg uw merknaam toe"
+      ],
+      "Hide the resize buttons?": [
+        "De knoppen voor formaatwijziging verbergen?"
+      ],
+      "Hide international conventions?": [
+        "Internationale conventies verbergen?"
+      ],
+      "Hide the Payment Method?": [
+        "De betaaltiming verbergen?"
+      ],
+      "Set a default currency?": [
+        "Een standaard valuta instellen?"
+      ],
+      "Default Date Format": [
+        "Standaard datumnotatie"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Zeer klein"
+      ],
+      "Small": [
+        "Klein"
+      ],
+      "Medium": [
+        "Middelgroot"
+      ],
+      "Large": [
+        "Groot"
+      ],
+      "MM/DD/YYYY": [
+        "MM/DD/JJJJ"
+      ],
+      "DD/MM/YYYY": [
+        "DD/MM/JJJJ"
+      ],
+      "YYYY-MM-DD": [
+        "JJJJ-MM-DD"
+      ],
+      "DD.MM.YYYY": [
+        "DD.MM.JJJJ"
+      ],
+      "DD-MM-YYYY": [
+        "DD-MM-JJJJ"
+      ],
+      "YYYY.MM.DD": [
+        "JJJJ.MM.DD"
+      ],
+      "YYYY/MM/DD": [
+        "JJJJ/MM/DD"
+      ],
+      "Loan values": [
+        "Leningwaarden"
+      ],
+      "Layout and visibility": [
+        "Indeling en zichtbaarheid"
+      ],
+      "Branding": [
+        "Merknaam"
+      ],
+      "Currency and date": [
+        "Valuta en datum"
+      ],
+      "Style options.": [
+        "Stijlopties."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Autolening Calculator"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Autoleningcalculator met betalingsschema’s en grafieken."
+      ]
+    }
+  }
+}

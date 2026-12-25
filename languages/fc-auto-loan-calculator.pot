@@ -1002,3 +1002,121 @@ msgstr ""
 #. Author URI of the plugin/theme
 msgid "https://AccurateCalculators.com"
 msgstr ""
+
+#: src/block/index.js
+msgid "Reset"
+msgstr ""
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr ""
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr ""
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr ""
+
+#: src/block/index.js
+msgid "Retry"
+msgstr ""
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr ""
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr ""
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr ""
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr ""
+
+#: src/block/index.js
+msgid "Layout"
+msgstr ""
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr ""
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr ""
+
+#: src/block/index.js
+msgid "Small"
+msgstr ""
+
+#: src/block/index.js
+msgid "Medium"
+msgstr ""
+
+#: src/block/index.js
+msgid "Large"
+msgstr ""
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr ""
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr ""
+
+#: src/block/index.js
+msgid "Branding"
+msgstr ""
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr ""
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr ""
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr ""
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr ""
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr ""
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr ""
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr ""
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr ""
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr ""
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr ""
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr ""

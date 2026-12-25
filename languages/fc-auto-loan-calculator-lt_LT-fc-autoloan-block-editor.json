@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "lt_LT",
+        "plural-forms": "nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);"
+      },
+      "Reset": [
+        "Atkurti"
+      ],
+      "Calculator preview": [
+        "Skaičiuoklės peržiūra"
+      ],
+      "The calculator preview could not be loaded.": [
+        "Nepavyko įkelti skaičiuoklės peržiūros."
+      ],
+      "Retry": [
+        "Bandyti dar kartą"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Puslapyje naudokite tik vieną automobilio paskolos skaičiuoklę. Rastas kitas blokas arba trumpasis kodas."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Kainą, pradinį įnašą arba paskolos sumą palikite lygią nuliui, kad ji būtų apskaičiuota, arba įveskite suderintas reikšmes."
+      ],
+      "Automatic": [
+        "Automatiškai"
+      ],
+      "Layout": [
+        "Išdėstymas"
+      ],
+      "Default price": [
+        "Numatytoji kaina"
+      ],
+      "Default down payment": [
+        "Numatytasis pradinis įnašas"
+      ],
+      "Default loan amount": [
+        "Numatytoji paskolos suma"
+      ],
+      "Default number of months": [
+        "Numatytasis mėnesių skaičius"
+      ],
+      "Default interest rate": [
+        "Numatytoji palūkanų norma"
+      ],
+      "Load custom style sheet?": [
+        "Įkelti pasirinktinį stiliaus lapą?"
+      ],
+      "Link to": [
+        "Nuoroda į"
+      ],
+      "Add Your Brand Name": [
+        "Pridėkite savo prekės ženklą"
+      ],
+      "Hide the resize buttons?": [
+        "Paslėpti dydžio keitimo mygtukus?"
+      ],
+      "Hide international conventions?": [
+        "Paslėpti tarptautines konvencijas?"
+      ],
+      "Hide the Payment Method?": [
+        "Slėpti mokėjimo momentas?"
+      ],
+      "Set a default currency?": [
+        "Nustatyti numatytąją valiutą?"
+      ],
+      "Default Date Format": [
+        "Numatytasis datos formatas"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Labai mažas"
+      ],
+      "Small": [
+        "Mažas"
+      ],
+      "Medium": [
+        "Vidutinis"
+      ],
+      "Large": [
+        "Didelis"
+      ],
+      "MM/DD/YYYY": [
+        "MM/DD/MMMM"
+      ],
+      "DD/MM/YYYY": [
+        "DD/MM/MMMM"
+      ],
+      "YYYY-MM-DD": [
+        "MMMM-MM-DD"
+      ],
+      "DD.MM.YYYY": [
+        "DD.MM.MMMM"
+      ],
+      "DD-MM-YYYY": [
+        "DD-MM-MMMM"
+      ],
+      "YYYY.MM.DD": [
+        "MMMM.MM.DD"
+      ],
+      "YYYY/MM/DD": [
+        "MMMM/MM/DD"
+      ],
+      "Loan values": [
+        "Paskolos reikšmės"
+      ],
+      "Layout and visibility": [
+        "Išdėstymas ir matomumas"
+      ],
+      "Branding": [
+        "Prekės ženklas"
+      ],
+      "Currency and date": [
+        "Valiuta ir data"
+      ],
+      "Style options.": [
+        "Stiliaus parinktys."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Automobilio Paskolos Skaičiuoklė"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Automobilio paskolos skaičiuoklė su mokėjimų grafikais ir diagramomis."
+      ]
+    }
+  }
+}

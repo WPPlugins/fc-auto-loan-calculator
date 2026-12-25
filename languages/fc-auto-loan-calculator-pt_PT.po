@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Repor"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "Pré-visualização da calculadora"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "Utilize a pré-visualização da página para calcular e abrir relatórios, gráficos e caixas de diálogo."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "Não foi possível carregar a pré-visualização da calculadora."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Tentar novamente"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Utilize apenas uma calculadora de crédito automóvel por página. Foi encontrado outro bloco ou código curto."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Utilize apenas uma calculadora de crédito automóvel por página, incluindo as dos modelos ou barras laterais."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Deixe o preço, a entrada ou o montante do empréstimo a zero para o calcular, ou introduza valores coerentes."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automático"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Disposição"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Formato de data predefinido"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Muito pequeno"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Pequeno"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Médio"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Grande"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Valores do empréstimo"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Disposição e visibilidade"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Marca"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Moeda e data"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Calculadora de crédito automóvel com planos de pagamento e gráficos."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Calculadora de Empréstimo Automóvel"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Calculadora de crédito automóvel com planos de pagamento e gráficos."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "MM/DD/AAAA"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/AAAA"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "AAAA-MM-DD"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.AAAA"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-AAAA"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "AAAA.MM.DD"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "AAAA/MM/DD"

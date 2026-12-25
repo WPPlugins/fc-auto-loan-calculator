@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Palauta"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "Laskurin esikatselu"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "Käytä sivun esikatselua laskemiseen sekä raporttien, kaavioiden ja valintaikkunoiden avaamiseen."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "Laskurin esikatselua ei voitu ladata."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Käytä vain yhtä autolainalaskuria sivua kohden. Toinen lohko tai lyhytkoodi löytyi."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Käytä vain yhtä autolainalaskuria sivua kohden, myös sivupohjissa ja sivupalkeissa."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Jätä hinta, käsiraha tai lainasumma nollaksi, jotta se lasketaan, tai anna keskenään yhteensopivat arvot."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automaattinen"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Asettelu"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Päivämäärän oletusmuoto"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Erittäin pieni"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Pieni"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Keskikokoinen"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Suuri"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Lainan arvot"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Asettelu ja näkyvyys"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Brändäys"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Valuutta ja päivämäärä"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Autolainalaskuri, jossa on maksuaikataulut ja kaaviot."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Autolainalaskuri"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Autolainalaskuri, jossa on maksuaikataulut ja kaaviot."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "KK/PP/VVVV"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "PP/KK/VVVV"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "VVVV-KK-PP"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "PP.KK.VVVV"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "PP-KK-VVVV"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "VVVV.KK.PP"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "VVVV/KK/PP"

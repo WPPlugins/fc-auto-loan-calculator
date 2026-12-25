@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "ro_RO",
+        "plural-forms": "nplurals=3; plural=(n == 1 ? 0 : n == 0 || (n % 100 > 0 && n % 100 < 20) ? 1 : 2);"
+      },
+      "Reset": [
+        "Resetează"
+      ],
+      "Calculator preview": [
+        "Previzualizarea calculatorului"
+      ],
+      "The calculator preview could not be loaded.": [
+        "Previzualizarea calculatorului nu a putut fi încărcată."
+      ],
+      "Retry": [
+        "Reîncearcă"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Folosiți un singur calculator de credit auto pe pagină. A fost găsit un alt bloc sau cod scurt."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Lăsați prețul, avansul sau valoarea creditului la zero pentru a o calcula sau introduceți valori compatibile."
+      ],
+      "Automatic": [
+        "Automat"
+      ],
+      "Layout": [
+        "Aspect"
+      ],
+      "Default price": [
+        "Preț implicit"
+      ],
+      "Default down payment": [
+        "Avans implicit"
+      ],
+      "Default loan amount": [
+        "Suma implicită a împrumutului"
+      ],
+      "Default number of months": [
+        "Numărul implicit de luni"
+      ],
+      "Default interest rate": [
+        "Rata dobânzii implicite"
+      ],
+      "Load custom style sheet?": [
+        "Încărcați o foaie de stil personalizată?"
+      ],
+      "Link to": [
+        "Link către"
+      ],
+      "Add Your Brand Name": [
+        "Adăugați numele mărcii dvs"
+      ],
+      "Hide the resize buttons?": [
+        "Ascundeți butoanele de redimensionare?"
+      ],
+      "Hide international conventions?": [
+        "Ascunde convențiile internaționale?"
+      ],
+      "Hide the Payment Method?": [
+        "Ascundeți momentul efectuării?"
+      ],
+      "Set a default currency?": [
+        "Setați o monedă implicită?"
+      ],
+      "Default Date Format": [
+        "Formatul implicit al datei"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Foarte mic"
+      ],
+      "Small": [
+        "Mic"
+      ],
+      "Medium": [
+        "Mediu"
+      ],
+      "Large": [
+        "Mare"
+      ],
+      "MM/DD/YYYY": [
+        "LL/ZZ/AAAA"
+      ],
+      "DD/MM/YYYY": [
+        "ZZ/LL/AAAA"
+      ],
+      "YYYY-MM-DD": [
+        "AAAA-LL-ZZ"
+      ],
+      "DD.MM.YYYY": [
+        "ZZ.LL.AAAA"
+      ],
+      "DD-MM-YYYY": [
+        "ZZ-LL-AAAA"
+      ],
+      "YYYY.MM.DD": [
+        "AAAA.LL.ZZ"
+      ],
+      "YYYY/MM/DD": [
+        "AAAA/LL/ZZ"
+      ],
+      "Loan values": [
+        "Valorile creditului"
+      ],
+      "Layout and visibility": [
+        "Aspect și vizibilitate"
+      ],
+      "Branding": [
+        "Marcă"
+      ],
+      "Currency and date": [
+        "Monedă și dată"
+      ],
+      "Style options.": [
+        "Opțiuni de stil."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Calculator Credit Auto"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Calculator de credit auto cu grafice și planuri de plată."
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "pl_PL",
+        "plural-forms": "nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);"
+      },
+      "Reset": [
+        "Resetuj"
+      ],
+      "Calculator preview": [
+        "Podgląd kalkulatora"
+      ],
+      "The calculator preview could not be loaded.": [
+        "Nie udało się wczytać podglądu kalkulatora."
+      ],
+      "Retry": [
+        "Spróbuj ponownie"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Używaj tylko jednego kalkulatora kredytu samochodowego na stronie. Znaleziono inny blok lub krótki kod."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Pozostaw cenę, wpłatę własną lub kwotę kredytu równą zero, aby ją obliczyć, albo podaj spójne wartości."
+      ],
+      "Automatic": [
+        "Automatycznie"
+      ],
+      "Layout": [
+        "Układ"
+      ],
+      "Default price": [
+        "Domyślna cena"
+      ],
+      "Default down payment": [
+        "Domyślny wkład własny"
+      ],
+      "Default loan amount": [
+        "Domyślna kwota kredytu"
+      ],
+      "Default number of months": [
+        "Domyślna liczba miesięcy"
+      ],
+      "Default interest rate": [
+        "Domyślna stopa procentowa"
+      ],
+      "Load custom style sheet?": [
+        "Załadować własny arkusz stylów?"
+      ],
+      "Link to": [
+        "Link do"
+      ],
+      "Add Your Brand Name": [
+        "Dodaj nazwę swojej marki"
+      ],
+      "Hide the resize buttons?": [
+        "Ukryć przyciski zmiany rozmiaru?"
+      ],
+      "Hide international conventions?": [
+        "Ukryć międzynarodowe konwencje?"
+      ],
+      "Hide the Payment Method?": [
+        "Ukryć czas płatności?"
+      ],
+      "Set a default currency?": [
+        "Ustawić domyślną walutę?"
+      ],
+      "Default Date Format": [
+        "Domyślny format daty"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Bardzo mały"
+      ],
+      "Small": [
+        "Mały"
+      ],
+      "Medium": [
+        "Średni"
+      ],
+      "Large": [
+        "Duży"
+      ],
+      "MM/DD/YYYY": [
+        "MM/DD/RRRR"
+      ],
+      "DD/MM/YYYY": [
+        "DD/MM/RRRR"
+      ],
+      "YYYY-MM-DD": [
+        "RRRR-MM-DD"
+      ],
+      "DD.MM.YYYY": [
+        "DD.MM.RRRR"
+      ],
+      "DD-MM-YYYY": [
+        "DD-MM-RRRR"
+      ],
+      "YYYY.MM.DD": [
+        "RRRR.MM.DD"
+      ],
+      "YYYY/MM/DD": [
+        "RRRR/MM/DD"
+      ],
+      "Loan values": [
+        "Wartości kredytu"
+      ],
+      "Layout and visibility": [
+        "Układ i widoczność"
+      ],
+      "Branding": [
+        "Marka"
+      ],
+      "Currency and date": [
+        "Waluta i data"
+      ],
+      "Style options.": [
+        "Opcje stylu."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Kalkulator Kredytu Samochodowego"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Kalkulator kredytu samochodowego z harmonogramami spłat i wykresami."
+      ]
+    }
+  }
+}

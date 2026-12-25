@@ -26,7 +26,9 @@ const
 	PRIN = 9,
 	BAL = 11,
 	YEAR = 13,
-	THOUSANDS = 1000;
+	THOUSANDS = 1000,
+	TENTHS = 10,
+	FINAL_TOTAL_ROWS = 2;
 
 // color constants for charts
 const
@@ -34,12 +36,9 @@ const
 	PRIMARY_COLOR = 'rgba(40, 167, 69, 1)',
 	// Complementary Shade (Lighter Green)
 	SECONDARY_COLOR = 'rgba(102, 201, 122, 1)';
-	// Analogous (Blue)
-	// THIRD_COLOR = 'rgba(40, 120, 167, 1)',
-	// Analogous (Yellow)
-	// FOURTH_COLOR = 'rgba(229, 194, 57, 1)',
-	// Complementary (Red)
-	// FIFTH_COLOR = 'rgba(204, 61, 61, 1)';
+
+
+
 
 export class AutoLoanCharts {
 
@@ -87,11 +86,11 @@ export class AutoLoanCharts {
 		this.category = [];
 	}
 
-	static initAnnualTotalChart () {
+	static buildAnnualChartConfig (data = this) {
 
 		// stacked bar showing annual totals, line show annual payments
 		let annualBarChartData = {
-			labels: this.category, // year labels for x-axis
+			labels: data.category, // year labels for x-axis
 			datasets: [{
 				type: 'line',
 				// 'Payment',
@@ -99,33 +98,30 @@ export class AutoLoanCharts {
 				borderWidth: 1, // width in pixels
 				borderColor: 'rgba(51,51,51,0.5)', // line color
 				pointBackgroundColor: 'rgba(0,0,0,0.75)',
-				data: this.annual_pmt // annual total payment
+				data: data.annual_pmt // annual total payment
 			}, {
 				type: 'bar',
 				// 'Principal',
 				label: autoStrings.strs.s223,
 				backgroundColor: PRIMARY_COLOR,
-				data: this.annual_prin // annual principal totals
+				data: data.annual_prin // annual principal totals
 			}, {
 				type: 'bar',
 				// 'Interest',
 				label: autoStrings.strs.s222,
 				backgroundColor: SECONDARY_COLOR,
-				data: this.annual_int // annual interest totals
+				data: data.annual_int // annual interest totals
 			}]
 		};
 
-		// get a canvas to draw on
-		var ctx = document.getElementById('canvas1').getContext('2d');
-
-		// allocate and initialize a chart
-		this.annualTotals = new this.Chart(ctx, {
+		// Build configuration separately from canvas mounting.
+		return {
 			data: annualBarChartData,
 			options: {
 				plugins: {
 					title: {
 						display: true,
-						text: this.chart0Title
+						text: data.chart0Title
 					}
 				},
 				tooltips: {
@@ -152,15 +148,21 @@ export class AutoLoanCharts {
 					}
 				}
 			}
-		});
+		};
 
-	} // initAnnualTotalChart
+	} // buildAnnualChartConfig
+
+	static initAnnualTotalChart () {
+		const ctx = document.getElementById('canvas1').getContext('2d');
+
+		this.annualTotals = new this.Chart(ctx, this.buildAnnualChartConfig());
+	}
 
 
-	static initAccumulatedTotalChart () {
+	static buildAccumulatedChartConfig (data = this) {
 		// stacked bar showing annual totals, lines show annual payments and balance
 		let runningBarChartData = {
-			labels: this.category, // years along the x-axis
+			labels: data.category, // years along the x-axis
 			datasets: [{
 				type: 'line',
 				yAxisID: 'y-axis-1',
@@ -169,7 +171,7 @@ export class AutoLoanCharts {
 				borderWidth: 1, // width in pixels
 				borderColor: 'rgba(151,187,205,0.5)', // line color
 				pointBackgroundColor: 'rgba(0,0,0,0.75)',
-				data: this.bal
+				data: data.bal
 			}, {
 				type: 'line',
 				// 'Payment',
@@ -178,35 +180,32 @@ export class AutoLoanCharts {
 				borderWidth: 1, // width in pixels
 				borderColor: 'rgba(51,51,51,0.5)', // line color
 				pointBackgroundColor: 'rgba(0,0,0,0.75)',
-				data: this.running_pmt
+				data: data.running_pmt
 			}, {
 				yAxisID: 'y-axis-0',
 				// 'Principal',
 				label: autoStrings.strs.s223,
 				backgroundColor: PRIMARY_COLOR,
-				data: this.running_prin
+				data: data.running_prin
 			}, {
 				yAxisID: 'y-axis-0',
 				// 'Interest',
 				label: autoStrings.strs.s222,
 				backgroundColor: SECONDARY_COLOR,
-				data: this.running_int
+				data: data.running_int
 			}]
 
 		};
 
-		// get a canvas to draw on
-		var ctx = document.getElementById('canvas2').getContext('2d');
-
-		// allocate and initialize a chart
-		this.runningTotals = new this.Chart(ctx, {
+		// Build configuration separately from canvas mounting.
+		return {
 			type: 'bar',
 			data: runningBarChartData,
 			options: {
 				plugins: {
 					title: {
 						display: true,
-						text: this.chart1Title
+						text: data.chart1Title
 					}
 				},
 				tooltips: {
@@ -228,7 +227,7 @@ export class AutoLoanCharts {
 						position: 'left',
 						ticks: {
 							beginAtZero: true,
-							suggestedMax: this.running_pmt[this.running_pmt.length - 1],
+							suggestedMax: data.running_pmt[data.running_pmt.length - 1],
 							callback: function (label) {
 								return Utils.formatNumericValueWithSym(label / THOUSANDS, Locales.moneyConventions, 0) + AutoLoanCharts.kStr;
 							}
@@ -244,9 +243,15 @@ export class AutoLoanCharts {
 					}
 				}
 			}
-		});
+		};
 
-	} // initAccumulatedTotalChart
+	} // buildAccumulatedChartConfig
+
+	static initAccumulatedTotalChart () {
+		const ctx = document.getElementById('canvas2').getContext('2d');
+
+		this.runningTotals = new this.Chart(ctx, this.buildAccumulatedChartConfig());
+	}
 
 
 	/**
@@ -256,8 +261,8 @@ export class AutoLoanCharts {
 	 * 3. Check for Last Element: If this is the last dataset item, calculate the discrepancy between cumulativePercentage and 100.
 	 * 4. Apply Adjustment: Add the discrepancy to the last segment’s percentage to ensure the total equals exactly 100%.
 	 */
-	static initPIPieChart () {
-		let pieDataArray = [this.prin, this.interest];
+	static buildPieChartConfig (data = this) {
+		let pieDataArray = [data.prin, data.interest];
 		// 'Total Principal', 'Total Interest'
 		let pieLabelArray = [autoStrings.strs.s226, autoStrings.strs.s227];
 		let pieColorArray = [PRIMARY_COLOR, SECONDARY_COLOR];
@@ -277,7 +282,7 @@ export class AutoLoanCharts {
 				plugins: {
 					title: {
 						display: true,
-						text: this.chart2Title
+						text: data.chart2Title
 					},
 					tooltip: {
 						callbacks: {
@@ -291,7 +296,7 @@ export class AutoLoanCharts {
 									if (AutoLoanCharts.payments > 0) {
 										// Calculate exact percentage for this slice
 										let exactPercentage = (context.parsed / AutoLoanCharts.payments * 100);
-										let roundedPercentage = Math.round(exactPercentage * 10) / 10; // Round to nearest tenth
+										let roundedPercentage = Math.round(exactPercentage * TENTHS) / TENTHS; // Round to nearest tenth
 
 										// Track cumulative percentage
 										cumulativePercentage += roundedPercentage;
@@ -315,17 +320,18 @@ export class AutoLoanCharts {
 			}
 		};
 
-		// get a canvas to draw on
-		var ctx = document.getElementById('canvas3').getContext('2d');
+		return config;
+	}
 
-		// allocate and initialize a chart
-		this.totalsPie = new this.Chart(ctx, config);
+	static initPIPieChart () {
+		const ctx = document.getElementById('canvas3').getContext('2d');
 
-	} // initPIPieChart
+		this.totalsPie = new this.Chart(ctx, this.buildPieChartConfig());
+	}
 
 
 	// initialize data structures needed for conventional loan charts
-	static createLoanCharts (schedule) {
+	static deriveChartData (schedule, data = this) {
 		const ELEVEN = 11;
 		const THREE = 3;
 		let L, i, j, transaction, bal;
@@ -335,27 +341,27 @@ export class AutoLoanCharts {
 		L = schedule.length - 1;
 		// [KT] 11/13/2016 - check array is populated
 		if (schedule.length > 0) {
-			this.years = schedule[L][YEAR] - schedule[0][YEAR] + 1;
+			data.years = schedule[L][YEAR] - schedule[0][YEAR] + 1;
 
 			for (i = 0; i <= L; i += 1) {
 				transaction = schedule[i];
 				if (transaction[ROW_TYPE] === Globals.ROW_TYPES.ANNUAL_TOTALS) {
 					// if annual payments and year has no payment (when loan is originated), do not include.
-					this.annual_pmt.push(Math.round(transaction[CF]));
-					this.annual_int.push(Math.round(transaction[INT]));
-					this.annual_prin.push(Math.round(transaction[PRIN]));
+					data.annual_pmt.push(Math.round(transaction[CF]));
+					data.annual_int.push(Math.round(transaction[INT]));
+					data.annual_prin.push(Math.round(transaction[PRIN]));
 					// if less than or equal to 11 years or divisible by 3, show calendar year label
-					if ((this.years <= ELEVEN) || (j % THREE === 0) || j === 0) {
-						this.category.push(transaction[YEAR]);
+					if ((data.years <= ELEVEN) || (j % THREE === 0) || j === 0) {
+						data.category.push(transaction[YEAR]);
 					} else {
-						this.category.push('');
+						data.category.push('');
 					}
 					j += 1;
 				} else if (transaction[ROW_TYPE] === Globals.ROW_TYPES.RUNNING_TOTALS) {
-					this.running_pmt.push(Math.round(transaction[CF]));
-					this.running_int.push(Math.round(transaction[INT]));
-					this.running_prin.push(Math.round(transaction[PRIN]));
-					this.bal.push(bal);
+					data.running_pmt.push(Math.round(transaction[CF]));
+					data.running_int.push(Math.round(transaction[INT]));
+					data.running_prin.push(Math.round(transaction[PRIN]));
+					data.bal.push(bal);
 				} else {
 					// balance from a normal transaction
 					bal = Math.round(transaction[BAL]);
@@ -364,28 +370,37 @@ export class AutoLoanCharts {
 
 			// init data for pie chart
 			transaction = schedule[L];
-			this.interest = transaction[INT];
-			this.prin = transaction[PRIN];
-			this.payments = transaction[CF];
+			data.interest = transaction[INT];
+			data.prin = transaction[PRIN];
+			data.payments = transaction[CF];
 
 			transaction = schedule[0];
-			this.strDate = transaction[DATE_STR];  // EQ.dateMath.customDateStrFromDate(transaction.dTransDate);
+			data.strDate = transaction[DATE_STR];  // EQ.dateMath.customDateStrFromDate(transaction.dTransDate);
 			// last transaction date
-			transaction = schedule[L - 2];
-			this.strDate2 = transaction[DATE_STR];
+			transaction = schedule[L - FINAL_TOTAL_ROWS];
+			data.strDate2 = transaction[DATE_STR];
 
 			// Annual Principal and Interest Totals
-			this.chart0Title = autoStrings.strs.s229;
+			data.chart0Title = autoStrings.strs.s229;
 			// Accumulated Principal and Interest with Remaining Balance
-			this.chart1Title = autoStrings.strs.s230;
+			data.chart1Title = autoStrings.strs.s230;
 			// Total Principal and Interest
-			this.chart2Title = autoStrings.strs.s231;
+			data.chart2Title = autoStrings.strs.s231;
 		} // L > 0
 
+		return data;
+	}
+
+	static mountCharts () {
 		this.initAnnualTotalChart();
 		this.initAccumulatedTotalChart();
 		this.initPIPieChart();
-	} // createLoanCharts
+	}
+
+	static createLoanCharts (schedule) {
+		this.deriveChartData(schedule);
+		this.mountCharts();
+	}
 
 
 	static async showCharts (schedule) {

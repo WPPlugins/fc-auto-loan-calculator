@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "accurate-calculators/auto-loan",
+  "title": "AC Auto Loan Calculator",
+  "category": "widgets",
+  "icon": "calculator",
+  "description": "Auto loan calculator with payment schedules and charts.",
+  "textdomain": "fc-auto-loan-calculator",
+  "supports": {
+    "multiple": false,
+    "html": false,
+    "customClassName": false
+  },
+  "editorScript": "fc-autoloan-block-editor",
+  "editorStyle": "fc-autoloan-block-editor-style"
+}

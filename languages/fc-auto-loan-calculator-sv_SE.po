@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Återställ"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "Förhandsvisning av kalkylator"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "Använd sidans förhandsvisning för att beräkna och öppna rapporter, diagram och dialogrutor."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "Kalkylatorns förhandsvisning kunde inte läsas in."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Försök igen"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Använd bara en billånskalkylator per sida. Ett annat block eller en kortkod hittades."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Använd bara en billånskalkylator per sida, inklusive kalkylatorer i mallar eller sidopaneler."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Lämna priset, kontantinsatsen eller lånebeloppet på noll för att beräkna värdet, eller ange samstämmiga värden."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automatiskt"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Layout"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Standarddatumformat"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Mycket liten"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Liten"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Mellan"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Stor"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Lånevärden"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Layout och synlighet"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Varumärke"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Valuta och datum"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Billånskalkylator med betalningsplaner och diagram."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Billån Kalkylator"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Billånskalkylator med betalningsplaner och diagram."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "MM/DD/ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "ÅÅÅÅ-MM-DD"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "ÅÅÅÅ.MM.DD"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "ÅÅÅÅ/MM/DD"

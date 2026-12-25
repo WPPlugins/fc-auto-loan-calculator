@@ -102,8 +102,9 @@ class Modals {
 	 * This method processes modal configurations in chunks to avoid blocking the main thread,
 	 * using `requestIdleCallback` if available, or a fallback approach if not.
 	 * @param {Array<{modalId: string, initModal: {buttonId: string, modalElementId: string, callback: function}, eventHandlers: Array<{elementId: string, eventType: string, callback: function}>}>} modalConfigs - The array of modal configurations.
+	 * @param {{forwardFallbackContext?: boolean}} options Base-only opt-in to forward all initializer arguments.
 	 */
-	static initializeModals (modalConfigs) {
+	static initializeModals (modalConfigs, { forwardFallbackContext = false } = {}) {
 		let index = 0;
 
 		this.modals = {};
@@ -140,7 +141,12 @@ class Modals {
 				if (config.initModal) {
 					const { buttonId, modalElementId, callback } = config.initModal;
 
-					Modals.initializeModal(buttonId, modalElementId, callback);
+					// Base callers opt in; preserve existing Plus fallback behavior.
+					if (forwardFallbackContext) {
+						Modals.initializeModal(buttonId, modalElementId, callback, config.initModal.context, config.initModal.initCallback);
+					} else {
+						Modals.initializeModal(buttonId, modalElementId, callback);
+					}
 				}
 				Modals.initializeModalEvents(config.modalId, config.eventHandlers);
 				setTimeout(processNextModalFallback, 0);

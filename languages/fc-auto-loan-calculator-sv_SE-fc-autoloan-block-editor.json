@@ -1,0 +1,201 @@
+{
+  "domain": "fc-auto-loan-calculator",
+  "locale_data": {
+    "fc-auto-loan-calculator": {
+      "": {
+        "domain": "fc-auto-loan-calculator",
+        "lang": "sv_SE",
+        "plural-forms": "nplurals=2; plural=(n != 1);"
+      },
+      "Reset": [
+        "Återställ"
+      ],
+      "Calculator preview": [
+        "Förhandsvisning av kalkylator"
+      ],
+      "The calculator preview could not be loaded.": [
+        "Kalkylatorns förhandsvisning kunde inte läsas in."
+      ],
+      "Retry": [
+        "Försök igen"
+      ],
+      "Use only one auto loan calculator per page. Another block or shortcode was found.": [
+        "Använd bara en billånskalkylator per sida. Ett annat block eller en kortkod hittades."
+      ],
+      "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values.": [
+        "Lämna priset, kontantinsatsen eller lånebeloppet på noll för att beräkna värdet, eller ange samstämmiga värden."
+      ],
+      "Automatic": [
+        "Automatiskt"
+      ],
+      "Layout": [
+        "Layout"
+      ],
+      "Default price": [
+        "Standardpris"
+      ],
+      "Default down payment": [
+        "Standardkontantinsats"
+      ],
+      "Default loan amount": [
+        "Standardlånebelopp"
+      ],
+      "Default number of months": [
+        "Standardantal månader"
+      ],
+      "Default interest rate": [
+        "Standardränta"
+      ],
+      "Load custom style sheet?": [
+        "Ladda in anpassade stilmallar?"
+      ],
+      "Link to": [
+        "Länk till"
+      ],
+      "Add Your Brand Name": [
+        "Lägg till ditt varumärke"
+      ],
+      "Hide the resize buttons?": [
+        "Dölj knapparna för att ändra storlek?"
+      ],
+      "Hide international conventions?": [
+        "Dölj internationella konventioner?"
+      ],
+      "Hide the Payment Method?": [
+        "Dölj tidpunkt för betalning?"
+      ],
+      "Set a default currency?": [
+        "Ange en standardvaluta?"
+      ],
+      "Default Date Format": [
+        "Standarddatumformat"
+      ],
+      "op_theme_base_font_size": [
+        "op_theme_base_font_size"
+      ],
+      "op_theme_primary_color": [
+        "op_theme_primary_color"
+      ],
+      "op_theme_primary_color_hover": [
+        "op_theme_primary_color_hover"
+      ],
+      "op_theme_primary_color_light": [
+        "op_theme_primary_color_light"
+      ],
+      "op_theme_primary_color_text": [
+        "op_theme_primary_color_text"
+      ],
+      "op_theme_primary_color_text_inverse": [
+        "op_theme_primary_color_text_inverse"
+      ],
+      "op_theme_background_muted": [
+        "op_theme_background_muted"
+      ],
+      "op_theme_background_color_disabled": [
+        "op_theme_background_color_disabled"
+      ],
+      "op_theme_background_calculator_color": [
+        "op_theme_background_calculator_color"
+      ],
+      "op_theme_background_modal_color": [
+        "op_theme_background_modal_color"
+      ],
+      "op_theme_border_color": [
+        "op_theme_border_color"
+      ],
+      "op_theme_text_color": [
+        "op_theme_text_color"
+      ],
+      "op_theme_tooltip_text_color": [
+        "op_theme_tooltip_text_color"
+      ],
+      "op_theme_shadow_color": [
+        "op_theme_shadow_color"
+      ],
+      "op_theme_primary_font_family_stack": [
+        "op_theme_primary_font_family_stack"
+      ],
+      "op_theme_mono_font_family_stack": [
+        "op_theme_mono_font_family_stack"
+      ],
+      "op_calculator_min_width_tiny": [
+        "op_calculator_min_width_tiny"
+      ],
+      "op_calculator_max_width_tiny": [
+        "op_calculator_max_width_tiny"
+      ],
+      "op_calculator_min_width_small": [
+        "op_calculator_min_width_small"
+      ],
+      "op_calculator_max_width_small": [
+        "op_calculator_max_width_small"
+      ],
+      "op_calculator_min_width_medium": [
+        "op_calculator_min_width_medium"
+      ],
+      "op_calculator_max_width_medium": [
+        "op_calculator_max_width_medium"
+      ],
+      "op_calculator_min_width_large": [
+        "op_calculator_min_width_large"
+      ],
+      "op_calculator_max_width_large": [
+        "op_calculator_max_width_large"
+      ],
+      "Tiny": [
+        "Mycket liten"
+      ],
+      "Small": [
+        "Liten"
+      ],
+      "Medium": [
+        "Mellan"
+      ],
+      "Large": [
+        "Stor"
+      ],
+      "MM/DD/YYYY": [
+        "MM/DD/ÅÅÅÅ"
+      ],
+      "DD/MM/YYYY": [
+        "DD/MM/ÅÅÅÅ"
+      ],
+      "YYYY-MM-DD": [
+        "ÅÅÅÅ-MM-DD"
+      ],
+      "DD.MM.YYYY": [
+        "DD.MM.ÅÅÅÅ"
+      ],
+      "DD-MM-YYYY": [
+        "DD-MM-ÅÅÅÅ"
+      ],
+      "YYYY.MM.DD": [
+        "ÅÅÅÅ.MM.DD"
+      ],
+      "YYYY/MM/DD": [
+        "ÅÅÅÅ/MM/DD"
+      ],
+      "Loan values": [
+        "Lånevärden"
+      ],
+      "Layout and visibility": [
+        "Layout och synlighet"
+      ],
+      "Branding": [
+        "Varumärke"
+      ],
+      "Currency and date": [
+        "Valuta och datum"
+      ],
+      "Style options.": [
+        "Stilalternativ."
+      ],
+      "AC Auto Loan Calculator": [
+        "AC Billån Kalkylator"
+      ],
+      "Auto loan calculator with payment schedules and charts.": [
+        "Billånskalkylator med betalningsplaner och diagram."
+      ]
+    }
+  }
+}

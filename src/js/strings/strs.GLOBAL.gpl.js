@@ -62,38 +62,4 @@ export class GlobalStrings {
 		};
 	}
 
-	// We can 'force' the translation data to be loaded by calling this method.
-	// Useful for debugging if WordPress does not load them.
-	// static fetchTranslations () {
-	// 	const jsonUrl = 'http://localhost:8100/wp-content/plugins/ac-loan-calculator-plus/languages/ac-loan-calculator-de_DE-ac-i18n-hack.json';
-
-	// 	console.log('Starting to fetch translations...');
-
-	// 	return fetch(jsonUrl)
-	// 		.then(response => {
-	// 			// console.log('Fetch completed. Checking response status...');
-	// 			if (!response.ok) {
-	// 				// console.error(`Failed to load translations: ${response.statusText}`);
-	// 				throw new Error(`Failed to load translations: ${response.statusText}`);
-	// 			}
-	// 			return response.json();
-	// 		})
-	// 		.then(data => {
-	// 			// console.log('Fetched translation data:', data);
-
-	// 			if (data && data.locale_data && data.locale_data.messages) {
-	// 				setLocaleData(data.locale_data.messages, '__TEXT_DOMAIN__');
-	// 				console.log('Translation data applied successfully.');
-	// 			} else {
-	// 				// console.error('Invalid translation data structure.');
-	// 			}
-
-	// 			console.log(__('Please use the backspace key to delete.', '__TEXT_DOMAIN__'));
-	// 		})
-	// 		.catch(error => {
-	// 			console.error('Error fetching the JSON file:', error);
-	// 		});
-	// }
 }
-
-// GlobalStrings.fetchTranslations();

@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Resetează"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "Previzualizarea calculatorului"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "Folosiți previzualizarea paginii pentru a calcula și a deschide rapoarte, grafice și casete de dialog."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "Previzualizarea calculatorului nu a putut fi încărcată."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Reîncearcă"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Folosiți un singur calculator de credit auto pe pagină. A fost găsit un alt bloc sau cod scurt."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Folosiți un singur calculator de credit auto pe pagină, inclusiv în șabloane sau bare laterale."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Lăsați prețul, avansul sau valoarea creditului la zero pentru a o calcula sau introduceți valori compatibile."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automat"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Aspect"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Formatul implicit al datei"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Foarte mic"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Mic"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Mediu"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Mare"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Valorile creditului"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Aspect și vizibilitate"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Marcă"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Monedă și dată"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Calculator de credit auto cu grafice și planuri de plată."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Calculator Credit Auto"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Calculator de credit auto cu grafice și planuri de plată."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "LL/ZZ/AAAA"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "ZZ/LL/AAAA"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "AAAA-LL-ZZ"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "ZZ.LL.AAAA"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "ZZ-LL-AAAA"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "AAAA.LL.ZZ"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "AAAA/LL/ZZ"

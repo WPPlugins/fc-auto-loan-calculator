@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Atkurti"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "Skaičiuoklės peržiūra"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "Naudokite puslapio peržiūrą skaičiavimams atlikti ir ataskaitoms, diagramoms bei dialogo langams atidaryti."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "Nepavyko įkelti skaičiuoklės peržiūros."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Bandyti dar kartą"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Puslapyje naudokite tik vieną automobilio paskolos skaičiuoklę. Rastas kitas blokas arba trumpasis kodas."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Puslapyje naudokite tik vieną automobilio paskolos skaičiuoklę, įskaitant esančias šablonuose ar šoninėse juostose."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Kainą, pradinį įnašą arba paskolos sumą palikite lygią nuliui, kad ji būtų apskaičiuota, arba įveskite suderintas reikšmes."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automatiškai"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Išdėstymas"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Numatytasis datos formatas"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Labai mažas"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Mažas"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Vidutinis"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Didelis"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Paskolos reikšmės"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Išdėstymas ir matomumas"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Prekės ženklas"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Valiuta ir data"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Automobilio paskolos skaičiuoklė su mokėjimų grafikais ir diagramomis."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Automobilio Paskolos Skaičiuoklė"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Automobilio paskolos skaičiuoklė su mokėjimų grafikais ir diagramomis."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "MM/DD/MMMM"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/MMMM"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "MMMM-MM-DD"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.MMMM"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-MMMM"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "MMMM.MM.DD"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "MMMM/MM/DD"

@@ -1,5 +1,5 @@
 /**
- * @preserve Copyright 2016-2025 Pine Grove Software, LLC
+ * @preserve Copyright 2016-2026 Pine Grove Software, LLC
  * AccurateCalculators.com
  * pine-grove.com
  * sch.AUTO-LOAN.gpl.js
@@ -38,10 +38,10 @@ export class HtmlAutoLoanSchedule {
 	// create HTML schedule
 	//
 	static formatLoanSchedule (schedule) {
-		let L, i, strReportPage, strSchedule, rate, pmt, interest, prin, bal, num, freq, strDate, strDateFirst, strDateLast, periodYear, totalInterest, totalPI, transaction, roundingMsg, website, strUnadjustedBal;
+		return this.formatLoanScheduleWithSummary(schedule, alc.summary);
+	}
 
-		website = Globals.COPYRIGHT_HOLDER_DOMAIN;
-
+	static initializeReportDocument () {
 		// print preview
 		this.strOpenTag = '<!DOCTYPE html>';
 		this.strHTMLHead = '<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1">';
@@ -58,139 +58,171 @@ export class HtmlAutoLoanSchedule {
 		// closing div is for .wrapper
 		this.strCloseTags = '</div></body></html>';
 
-		strReportPage = new sb();
-		strSchedule = new sb();
-		L = schedule.length - 1;
+	}
 
-		// [KT] 11/13/2016 - check for populated array
-		if (schedule.length > 0) {
-			transaction = schedule[0];
-			strDate = transaction[DATE_STR];
-			bal = Utils.formatNumericValueWithSym(transaction[BAL], Locales.moneyConventions);
-			rate = Utils.formatNumericValueWithSym(alc.summary.nominalRate[SCHEDULE_INDEX] * 100, Locales.rateConventions, Locales.rateConventions.precision);
+	static buildReportSummary (schedule, summary) {
+		let transaction, i, strUnadjustedBal, bal, rate, strDate, strDateFirst, pmt, freq, totalInterest, totalPI, strDateLast, num, roundingMsg;
 
-
-			// [KT] - 11/11/2016 - array index = 1 may not be first payment. Might be total rows after initial loan event in Dec.
-			i = 1;
-			do {
-				transaction = schedule[i]; // first cash flow
-				strDateFirst = transaction[DATE_STR];
-				i += 1;
-			} while (strDateFirst === null && i < schedule.length);
+		transaction = schedule[0];
+		strDate = transaction[DATE_STR];
+		bal = Utils.formatNumericValueWithSym(transaction[BAL], Locales.moneyConventions);
+		rate = Utils.formatNumericValueWithSym(summary.nominalRate[SCHEDULE_INDEX] * 100, Locales.rateConventions, Locales.rateConventions.precision);
 
 
-			pmt = Utils.formatNumericValueWithSym(transaction[CF], Locales.moneyConventions);
-			freq = autoLoanStrings.strs.s416a; // monthly
+		// [KT] - 11/11/2016 - array index = 1 may not be first payment. Might be total rows after initial loan event in Dec.
+		i = 1;
+		do {
+			transaction = schedule[i]; // first cash flow
+			strDateFirst = transaction[DATE_STR];
+			i += 1;
+		} while (strDateFirst === null && i < schedule.length);
 
-			transaction = schedule[schedule.length - 1]; // running total details
-			totalInterest = Utils.formatNumericValueWithSym(transaction[INT], Locales.moneyConventions);
-			totalPI = Utils.formatNumericValueWithSym(transaction[CF], Locales.moneyConventions);
-			// last cash flow details
-			strDateLast = alc.summary.lastCreditDateStr[SCHEDULE_INDEX];
-			num = Utils.formatNumericValueWithSym(alc.summary.totalNDebits[SCHEDULE_INDEX], Locales.numConventions, 0);
 
-			strUnadjustedBal = Utils.formatNumericValueWithSym(alc.summary.unadjustedBalance, Locales.moneyConventions);
-			if (alc.summary.unadjustedBalance < 0.0) {
-				// Last payment amount decreased by ' + strUnadjustedBal + ' due to rounding
-				roundingMsg = autoLoanStrings.strs.s202 + ' ' + strUnadjustedBal + ' ' + autoLoanStrings.strs.s203;
-			} else if (alc.summary.unadjustedBalance > 0.0) {
-				// Last payment amount increased by ' + strUnadjustedBal + ' due to rounding
-				roundingMsg = autoLoanStrings.strs.s204 + ' ' + strUnadjustedBal + ' ' + autoLoanStrings.strs.s203;
-			} else {
-				roundingMsg = '';
-			}
+		pmt = Utils.formatNumericValueWithSym(transaction[CF], Locales.moneyConventions);
+		freq = autoLoanStrings.strs.s416a; // monthly
 
-			strSchedule.append('<table>');
-			strSchedule.append('<thead>');
-			// Loan Summary
-			strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">' + autoLoanStrings.strs.s2051 + '</td></tr>');
+		transaction = schedule[schedule.length - 1]; // running total details
+		totalInterest = Utils.formatNumericValueWithSym(transaction[INT], Locales.moneyConventions);
+		totalPI = Utils.formatNumericValueWithSym(transaction[CF], Locales.moneyConventions);
+		// last cash flow details
+		strDateLast = summary.lastCreditDateStr[SCHEDULE_INDEX];
+		num = Utils.formatNumericValueWithSym(summary.totalNDebits[SCHEDULE_INDEX], Locales.numConventions, 0);
+
+		strUnadjustedBal = Utils.formatNumericValueWithSym(summary.unadjustedBalance, Locales.moneyConventions);
+		if (summary.unadjustedBalance < 0.0) {
+			// Last payment amount decreased by ' + strUnadjustedBal + ' due to rounding
+			roundingMsg = autoLoanStrings.strs.s202 + ' ' + strUnadjustedBal + ' ' + autoLoanStrings.strs.s203;
+		} else if (summary.unadjustedBalance > 0.0) {
+			// Last payment amount increased by ' + strUnadjustedBal + ' due to rounding
+			roundingMsg = autoLoanStrings.strs.s204 + ' ' + strUnadjustedBal + ' ' + autoLoanStrings.strs.s203;
+		} else {
+			roundingMsg = '';
+		}
+
+		return { bal, rate, strDate, strDateFirst, pmt, freq, totalInterest, totalPI, strDateLast, num, roundingMsg };
+	}
+
+	static renderSummaryTable (view) {
+		const { bal, rate, strDate, strDateFirst, pmt, freq, totalInterest, totalPI, strDateLast, num } = view;
+		const strSchedule = new sb();
+
+		strSchedule.append('<table>');
+		strSchedule.append('<thead>');
+		// Loan Summary
+		strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">' + autoLoanStrings.strs.s2051 + '</td></tr>');
+		strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
+		strSchedule.append('</thead>');
+
+		strSchedule.append('<tbody>');
+		// strSchedule.append('<tr><td class="label hCell">Loan Amount:</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Number of Payments:</td><td class="right">' + num + '</td></tr>');
+		strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s208 + ':</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s209 + ':</td><td class="right">' + num + '</td></tr>');
+
+		// strSchedule.append('<tr><td class="label hCell">Annual Interest Rate:</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Periodic Payment:</td><td class="right">' + pmt + '</td></tr>');
+		strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s210 + ':</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s211 + ':</td><td class="right">' + pmt + '</td></tr>');
+
+		// strSchedule.append('<tr><td class="label hCell">Loan Date:</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">1st Payment Due:</td><td class="right">' + strDateFirst + '</td></tr>');
+		strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s212 + ':</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s213 + ':</td><td class="right">' + strDateFirst + '</td></tr>');
+
+		// strSchedule.append('<tr><td class="label hCell">Payment Frequency:</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Last Payment Due:</td><td class="right">' + strDateLast + '</td></tr>');
+		strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s214 + ':</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s215 + ':</td><td class="right">' + strDateLast + '</td></tr>');
+
+		// strSchedule.append('<tr><td class="label hCell">Total Interest Due:</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Total All Payments:</td><td class="right">' + totalPI + '</td></tr>');
+		strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s216 + ':</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s217 + ':</td><td class="right">' + totalPI + '</td></tr>');
+
+		strSchedule.append('</tbody>');
+		strSchedule.append('</table>');
+
+		return strSchedule.toString();
+	}
+
+	static formatScheduleRow (transaction, index) {
+		const strSchedule = new sb();
+		let periodYear, strDate, pmt, interest, prin, bal;
+
+		if (index > 0) {
+			periodYear = transaction[PER_STR];
+		} else {
+			// Loan:
+			periodYear = autoLoanStrings.strs.s232 + ':';
+		}
+
+		strDate = transaction[DATE_STR];
+		pmt = Utils.formatNumericValueWithSym(transaction[CF], Locales.numConventions);
+		interest = Utils.formatNumericValueWithSym(transaction[INT], Locales.numConventions);
+		prin = Utils.formatNumericValueWithSym(transaction[PRIN], Locales.numConventions);
+		bal = Utils.formatNumericValueWithSym(transaction[BAL], Locales.numConventions);
+
+		if (transaction[ROW_TYPE] === Globals.ROW_TYPES.DETAIL) {
+			strSchedule.append('<tr><td>' + periodYear + '</td><td class="center">' + strDate + '</td><td class="right">' + pmt + '</td><td class="right">' + interest + '</td><td class="right">' + prin + '</td><td class="right">' + bal + '</td></tr>');
+
+
+		} else if (transaction[ROW_TYPE] === Globals.ROW_TYPES.ANNUAL_TOTALS) {
+			// with line
+			strSchedule.append('<tr class="totals medium"><td class="right" colspan="2">' + periodYear + '</td><td class="right brder">' + pmt + '</td><td class="right brder">' + interest + '</td><td class="right brder">' + prin + '</td><td></td></tr>');
+
+		} else {
+			strSchedule.append('<tr class="totals medium"><td class="right" colspan="2">' + periodYear + '</td><td class="right">' + pmt + '</td><td class="right">' + interest + '</td><td class="right">' + prin + '</td><td></td></tr>');
+
+			// empty row
 			strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
-			strSchedule.append('</thead>');
 
-			strSchedule.append('<tbody>');
-			// strSchedule.append('<tr><td class="label hCell">Loan Amount:</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Number of Payments:</td><td class="right">' + num + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s208 + ':</td><td class="right">' + bal + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s209 + ':</td><td class="right">' + num + '</td></tr>');
+		}
 
-			// strSchedule.append('<tr><td class="label hCell">Annual Interest Rate:</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Periodic Payment:</td><td class="right">' + pmt + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s210 + ':</td><td class="right">' + rate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s211 + ':</td><td class="right">' + pmt + '</td></tr>');
+		return strSchedule.toString();
+	}
 
-			// strSchedule.append('<tr><td class="label hCell">Loan Date:</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">1st Payment Due:</td><td class="right">' + strDateFirst + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s212 + ':</td><td class="right">' + strDate + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s213 + ':</td><td class="right">' + strDateFirst + '</td></tr>');
+	static renderScheduleRows (schedule) {
+		const strSchedule = new sb();
 
-			// strSchedule.append('<tr><td class="label hCell">Payment Frequency:</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Last Payment Due:</td><td class="right">' + strDateLast + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s214 + ':</td><td class="right">' + freq + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s215 + ':</td><td class="right">' + strDateLast + '</td></tr>');
+		//c: cell
+		strSchedule.append('<table id="rpt">');
+		strSchedule.append('<thead>');
+		// strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">Payment Schedule</td></tr>');
+		strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">' + autoLoanStrings.strs.s218 + '</td></tr>');
+		strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
 
-			// strSchedule.append('<tr><td class="label hCell">Total Interest Due:</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">Total All Payments:</td><td class="right">' + totalPI + '</td></tr>');
-			strSchedule.append('<tr><td class="label hCell">' + autoLoanStrings.strs.s216 + ':</td><td class="right">' + totalInterest + '</td><td class="spcr">&nbsp;</td><td class="spcr">&nbsp;</td><td class="label hCell">' + autoLoanStrings.strs.s217 + ':</td><td class="right">' + totalPI + '</td></tr>');
+		// strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/Year</td><td class="rpt6colnarrow center">Date</td><td class="rpt6col right">Payment</td><td class="rpt6col right">Interest</td><td class="rpt6col right">Principal</td><td class="rpt6colwide right">Balance</td></tr>');
+		strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/' + autoLoanStrings.strs.s219 + '</td><td class="rpt6colnarrow center">' + autoLoanStrings.strs.s220 + '</td><td class="rpt6col right">' + autoLoanStrings.strs.s221 + '</td><td class="rpt6col right">' + autoLoanStrings.strs.s222 + '</td><td class="rpt6col right">' + autoLoanStrings.strs.s223 + '</td><td class="rpt6colwide right">' + autoLoanStrings.strs.s224 + '</td></tr>');
 
-			strSchedule.append('</tbody>');
-			strSchedule.append('</table>');
+		strSchedule.append('</thead>');
 
-			//c: cell
-			strSchedule.append('<table id="rpt">');
-			strSchedule.append('<thead>');
-			// strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">Payment Schedule</td></tr>');
-			strSchedule.append('<tr class="label rpt_title center bold i"><td colspan="6">' + autoLoanStrings.strs.s218 + '</td></tr>');
-			strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
+		strSchedule.append('<tbody>');
 
-			// strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/Year</td><td class="rpt6colnarrow center">Date</td><td class="rpt6col right">Payment</td><td class="rpt6col right">Interest</td><td class="rpt6col right">Principal</td><td class="rpt6colwide right">Balance</td></tr>');
-			strSchedule.append('<tr class="label cHead"><td class="rpt6colvnarrow">#/' + autoLoanStrings.strs.s219 + '</td><td class="rpt6colnarrow center">' + autoLoanStrings.strs.s220 + '</td><td class="rpt6col right">' + autoLoanStrings.strs.s221 + '</td><td class="rpt6col right">' + autoLoanStrings.strs.s222 + '</td><td class="rpt6col right">' + autoLoanStrings.strs.s223 + '</td><td class="rpt6colwide right">' + autoLoanStrings.strs.s224 + '</td></tr>');
+		// don't skip header row
+		for (let i = 0; i < schedule.length; i += 1) {
+			strSchedule.append(this.formatScheduleRow(schedule[i], i));
+		}
 
-			strSchedule.append('</thead>');
+		strSchedule.append('</tbody>');
+		strSchedule.append('</table>');
+		return strSchedule.toString();
+	}
 
-			strSchedule.append('<tbody>');
+	static renderReportDocument (content) {
+		const strReportPage = new sb();
 
-			// don't skip header row
-			for (i = 0; i <= L; i += 1) {
-				transaction = schedule[i];
-				if (i > 0) {
-					periodYear = transaction[PER_STR];
-				} else {
-					// Loan:
-					periodYear = autoLoanStrings.strs.s232 + ':';
-				}
-
-				strDate = transaction[DATE_STR];
-				pmt = Utils.formatNumericValueWithSym(transaction[CF], Locales.numConventions);
-				interest = Utils.formatNumericValueWithSym(transaction[INT], Locales.numConventions);
-				prin = Utils.formatNumericValueWithSym(transaction[PRIN], Locales.numConventions);
-				bal = Utils.formatNumericValueWithSym(transaction[BAL], Locales.numConventions);
-
-				if (transaction[ROW_TYPE] === Globals.ROW_TYPES.DETAIL) {
-					strSchedule.append('<tr><td>' + periodYear + '</td><td class="center">' + strDate + '</td><td class="right">' + pmt + '</td><td class="right">' + interest + '</td><td class="right">' + prin + '</td><td class="right">' + bal + '</td></tr>');
-
-
-				} else if (transaction[ROW_TYPE] === Globals.ROW_TYPES.ANNUAL_TOTALS) {
-					// with line
-					strSchedule.append('<tr class="totals medium"><td class="right" colspan="2">' + periodYear + '</td><td class="right brder">' + pmt + '</td><td class="right brder">' + interest + '</td><td class="right brder">' + prin + '</td><td></td></tr>');
-
-				} else {
-					strSchedule.append('<tr class="totals medium"><td class="right" colspan="2">' + periodYear + '</td><td class="right">' + pmt + '</td><td class="right">' + interest + '</td><td class="right">' + prin + '</td><td></td></tr>');
-
-					// empty row
-					strSchedule.append('<tr class="empty"><td colspan="6"></td></tr>');
-
-				}
-
-			} // for
-
-			strSchedule.append('</tbody>');
-			strSchedule.append('</table>');
-			strSchedule.append('<div class="footer-msg"><span>' + roundingMsg + '</span><span class="fr">' + website + '</span></div>');
-
-		} // L !== 0
-
-
-		// build report
 		strReportPage.append(this.strOpenTag);
 		strReportPage.append(this.strHTMLHead);
 		strReportPage.append(this.strHTMLTitle);
 		strReportPage.append(this.strStyleScreen);
 		strReportPage.append(this.strBodyOpen);
-		strReportPage.append(strSchedule.toString());
+		strReportPage.append(content);
 		strReportPage.append(this.strCloseTags);
+		return strReportPage.toString();
+	}
 
-		return strReportPage.toString(); // a schedule formatted as a valid web page
+	static formatLoanScheduleWithSummary (schedule, summary) {
+		this.initializeReportDocument();
+		const strSchedule = new sb();
 
-	}; // formatLoanSchedule
+		if (schedule.length > 0) {
+			const view = this.buildReportSummary(schedule, summary);
+
+			strSchedule.append(this.renderSummaryTable(view));
+			strSchedule.append(this.renderScheduleRows(schedule));
+			strSchedule.append('<div class="footer-msg"><span>' + view.roundingMsg + '</span><span class="fr">' + Globals.COPYRIGHT_HOLDER_DOMAIN + '</span></div>');
+		}
+		return this.renderReportDocument(strSchedule.toString());
+	}
+
 }

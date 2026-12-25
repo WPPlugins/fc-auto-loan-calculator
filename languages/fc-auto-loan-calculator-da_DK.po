@@ -1188,3 +1188,121 @@ msgstr "AccurateCalculators.com"
 msgid "https://AccurateCalculators.com"
 msgstr "https://AccurateCalculators.com"
 
+
+#: src/block/index.js
+msgid "Reset"
+msgstr "Nulstil"
+
+#: src/block/index.js
+msgid "Calculator preview"
+msgstr "Forhåndsvisning af beregner"
+
+#: src/block/index.js
+msgid "Use the page preview to calculate and open reports, charts, and dialogs."
+msgstr "Brug sidens forhåndsvisning til at beregne og åbne rapporter, diagrammer og dialogbokse."
+
+#: src/block/index.js
+msgid "The calculator preview could not be loaded."
+msgstr "Beregnerens forhåndsvisning kunne ikke indlæses."
+
+#: src/block/index.js
+msgid "Retry"
+msgstr "Prøv igen"
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page. Another block or shortcode was found."
+msgstr "Brug kun én billånsberegner pr. side. En anden blok eller kortkode blev fundet."
+
+#: src/block/index.js
+msgid "Use only one auto loan calculator per page, including calculators in templates or sidebars."
+msgstr "Brug kun én billånsberegner pr. side, inklusive beregnere i skabeloner eller sidepaneler."
+
+#: src/block/index.js
+msgid "Leave one of price, down payment, or loan amount at zero for the calculator to determine it, or supply consistent values."
+msgstr "Lad pris, udbetaling eller lånebeløb stå på nul for at beregne værdien, eller angiv sammenhængende værdier."
+
+#: src/block/index.js
+msgid "Automatic"
+msgstr "Automatisk"
+
+#: src/block/index.js
+msgid "Layout"
+msgstr "Layout"
+
+#: src/block/index.js
+msgid "Default Date Format"
+msgstr "Standarddatoformat"
+
+#: src/block/index.js
+msgid "Tiny"
+msgstr "Meget lille"
+
+#: src/block/index.js
+msgid "Small"
+msgstr "Lille"
+
+#: src/block/index.js
+msgid "Medium"
+msgstr "Mellem"
+
+#: src/block/index.js
+msgid "Large"
+msgstr "Stor"
+
+#: src/block/index.js
+msgid "Loan values"
+msgstr "Låneværdier"
+
+#: src/block/index.js
+msgid "Layout and visibility"
+msgstr "Layout og synlighed"
+
+#: src/block/index.js
+msgid "Branding"
+msgstr "Branding"
+
+#: src/block/index.js
+msgid "Currency and date"
+msgstr "Valuta og dato"
+
+#: src/block/index.js
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Billånsberegner med betalingsplaner og diagrammer."
+
+#: src/block/index.js
+msgctxt "block title"
+msgid "AC Auto Loan Calculator"
+msgstr "AC Billånberegner"
+
+#: src/block/index.js
+msgctxt "block description"
+msgid "Auto loan calculator with payment schedules and charts."
+msgstr "Billånsberegner med betalingsplaner og diagrammer."
+
+#: src/block/index.js
+msgid "MM/DD/YYYY"
+msgstr "MM/DD/ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "YYYY-MM-DD"
+msgstr "ÅÅÅÅ-MM-DD"
+
+#: src/block/index.js
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-ÅÅÅÅ"
+
+#: src/block/index.js
+msgid "YYYY.MM.DD"
+msgstr "ÅÅÅÅ.MM.DD"
+
+#: src/block/index.js
+msgid "YYYY/MM/DD"
+msgstr "ÅÅÅÅ/MM/DD"
